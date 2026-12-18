@@ -1,0 +1,33 @@
+{
+ "note": "Ticks copied from the claude.ai tracker on Dec 18, 2026. Used only when no shared sheet is set and this browser has none.",
+ "jobs": {
+  "R01": {
+   "at": 1797625660000,
+   "by": "",
+   "done": true,
+   "note": "SendCutSend batch 1 pallet on site Dec 18 (per Sam/coordinator)."
+  },
+  "S02": {
+   "at": 1797626786000,
+   "by": "",
+   "done": true,
+   "note": "Sam, Dec 18: gas and wire are bought; helmets and welding gear on hand."
+  },
+  "S03": {
+   "at": 1797557673000,
+   "by": "",
+   "done": true,
+   "note": "Done per Sam, Dec 17 7:34 PM CT: electrician fitted the plug for the 480 V single-phase receptacle."
+  },
+  "S21": {
+   "at": 1797625244713,
+   "by": "crew",
+   "done": true
+  },
+  "S22": {
+   "at": 1797625235465,
+   "by": "crew",
+   "done": true
+  }
+ }
+}

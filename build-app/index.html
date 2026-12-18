@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shamir V2 build: what to do next</title>
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/controls/OrbitControls.js":"./vendor/three/OrbitControls.js"}}</script>
+</head>
+<body>
+<div class="banner" id="banner" hidden></div>
+<header><div class="in">
+ <div class="hrow"><h1>Shamir V2 build: what to do next</h1><span id="sync" class="sync">…</span><button id="gear" class="gear" title="Your name and the shared sheet link">⚙</button></div>
+ <p class="sub">Every build job on the 3D model. One welder, many free hands: the Now tab shows who can do what at the same time. Tap the square to mark a job done; the next jobs unlock by themselves.</p>
+ <div class="metro" id="metro"></div>
+ <div class="kp" id="kp"></div>
+</div>
+<nav id="nav">
+ <button data-v="now" class="on">Now</button>
+ <button data-v="job">3D jobs</button>
+ <button data-v="welder">Welder queue</button>
+ <button data-v="all">All jobs</button>
+ <button data-v="welds">Weld list</button>
+ <button data-v="waiting">Waiting on</button>
+ <button data-v="dates">Dates</button>
+ <button data-v="parts">Every part</button>
+ <button data-v="open">Open questions</button>
+</nav>
+</header>
+<main id="main"><p class="mut">Loading the job list and the 3D model…</p></main>
+<div id="work" hidden>
+ <aside id="left"></aside>
+ <section id="stagewrap">
+  <div id="stage"><canvas id="c"></canvas><div id="loading">Loading the Fusion model…</div><div id="tip" hidden></div>
+   <div id="tools"><button class="btn" id="fit">Fit view</button></div>
+  </div>
+  <div id="playbar" hidden>
+   <div class="pbrow"><button class="btn" id="prevJob" title="Previous job">⏮</button><button class="btn" id="pp" title="Play / pause">❚❚</button><button class="btn" id="restart" title="Start over">↺</button><button class="btn" id="nextJob" title="Next job">⏭</button>
+    <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Animation position"><select id="spd" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><span id="sublab" class="mut"></span></div>
+   <div id="steps"></div>
+  </div>
+ </section>
+ <aside id="right"></aside>
+</div>
+<dialog id="settings"><form method="dialog">
+ <h2>Settings</h2>
+ <label>Your name (shown on jobs you tick)<input id="sName"></label>
+ <label>Shared sheet link (Apps Script web app URL)<input id="sUrl" placeholder="https://script.google.com/macros/s/…/exec"></label>
+ <p class="small mut" id="sUrlDefault"></p>
+ <p class="small mut">Leave the link empty to use the built-in one. Without any link, ticks are saved only in this browser.</p>
+ <div class="drow"><button value="cancel" class="btn">Cancel</button><button id="sSave" value="ok" class="btn pri">Save</button></div>
+</form></dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

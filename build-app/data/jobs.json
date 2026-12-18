@@ -1,0 +1,5319 @@
+{
+"phases": [
+{
+"k": "S",
+"n": "0. Lab setup and safety",
+"d": "Everything that has to be true before the first arc."
+},
+{
+"k": "F",
+"n": "1. Fixtures",
+"d": "Build these while waiting for parts. They hold each weldment square so the job shop only cleans up."
+},
+{
+"k": "R",
+"n": "2. Receiving and metal prep",
+"d": "Count, mark, measure, deburr, degrease and grind every part before it goes near the weld table."
+},
+{
+"k": "U",
+"n": "3. Sub-welds (stubs)",
+"d": "Small welds that must be done before the stubs go through the bulkhead box."
+},
+{
+"k": "B",
+"n": "4. Bulkhead box",
+"d": "The box that holds the bearings. Critical path: it has to go to the job shop for boring."
+},
+{
+"k": "G",
+"n": "5. Centre wedge CH-110",
+"d": "AR400 blade on a laminated base."
+},
+{
+"k": "T",
+"n": "6. Thrust box",
+"d": "Rear box of the shell with the socket ring the first jacking pipe seats in."
+},
+{
+"k": "K",
+"n": "7. Seal carrier and rear cover weldments",
+"d": "Both are water barriers and go to the job shop for finish turning."
+},
+{
+"k": "C",
+"n": "8. Cutterhead (Daniel's arms, batch 2)",
+"d": "Laminated bar, paddles, gussets, hub stack, mount blocks, pilot ring, then drilling and tapping."
+},
+{
+"k": "J",
+"n": "9. Job shop round trip and inspection",
+"d": "Box bore, spindle, spacer, end plate, carrier and cover come back and get checked."
+},
+{
+"k": "M",
+"n": "10. Shell frame",
+"d": "Thrust box and bulkhead box joined by 8 tubes and 2 ring plates on fixture F4."
+},
+{
+"k": "A",
+"n": "11. Spindle cartridge and cutterhead assembly",
+"d": "Bearings, greasing, seals, cutterhead, wedge and cutters."
+},
+{
+"k": "D",
+"n": "12. Drive bay (on hold: gearbox decision)",
+"d": "Motor mount, coupling, motor, hoses. Must be done before the skin closes the shell."
+},
+{
+"k": "Z",
+"n": "13. Close the shell",
+"d": "Front ring, skin, runners. Skin goes on LAST."
+},
+{
+"k": "X",
+"n": "14. Dry tests",
+"d": "Spin, thrust, torque reaction, conditioning flow, E-stop, proof load."
+},
+{
+"k": "P",
+"n": "15. Jacking pipes (batch 4, after the dry tests)",
+"d": "Pin blocks into the 14 pipes. Not needed for the dry tests."
+}
+],
+"jobs": [
+{
+"id": "S01",
+"ph": "S",
+"lane": "X",
+"t": "Miller Multimatic 255 welder delivered (FedEx 386897441742)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Sign for it. Check the box for damage before signing.",
+"Contents should include the MDX-250 gun, stick holder, work clamp, .035/.045 drive rolls and the Ar/CO2 flowgauge regulator (no gas cylinder, no plug on the cord)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "2026-12-18",
+"hold": false,
+"opt": false
+},
+{
+"id": "S02",
+"ph": "S",
+"lane": "X",
+"t": "Shielding gas and wire on hand (BOM-338, Airgas: not bought yet)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"1 x C25 (75% Ar / 25% CO2) cylinder, CGA-580 valve.",
+"1 x 33 lb spool ER70S-6, 0.035 in.",
+"0.035 contact tips (a box of 10+). Harbor Freight order 133369299 also has tips and wire.",
+"Spare nozzle and anti-spatter (gel or spray)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "BOM-338 is still 'Awaiting purchase'. No gas = no welding at all. Buy it with the next order.",
+"safety": "",
+"eta": "2026-12-18",
+"hold": false,
+"opt": false
+},
+{
+"id": "S03",
+"ph": "S",
+"lane": "X",
+"t": "Electrician fits a plug for the lab's 480 V single-phase receptacle",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"The Multimatic 255 (907728) is the Auto-Line model, rated 208 to 575 V single-phase (Miller spec sheet DC12.9), so it runs on the lab's 480 V. Its cord comes with no plug.",
+"Confirm the weld receptacle at grid 10, row J is SINGLE-phase 480 V (not three-phase) and within cable reach of the weld table.",
+"Electrician fits the matching plug to the welder cord.",
+"Included with the welder: flowgauge regulator, MDX-250 gun, stick holder, work clamp."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Cord has no plug. Needs an electrician, and the receptacle must be single-phase.",
+"safety": "",
+"eta": "2026-12-18",
+"hold": false,
+"opt": false
+},
+{
+"id": "S04",
+"ph": "S",
+"lane": "X",
+"t": "Extinguishers, first aid and eyewash on site (BOM-204)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"2 more ABC extinguishers (1 is on order), a first aid kit, the eyewash station.",
+"One extinguisher within 10 ft of the weld table, one by the grinder bench."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "2026-12-18",
+"hold": false,
+"opt": false
+},
+{
+"id": "S05",
+"ph": "S",
+"lane": "X",
+"t": "Grinding and cut-off consumables on hand (BOM-216 items are ON HOLD)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"2 or more 4-1/2 in angle grinders with guards.",
+"Flap discs 60 and 80 grit (at least 20), cut-off wheels 0.045 in (10+), knotted wire cup brush, hard grinding wheels for tack prep.",
+"Carbide burr set and a set of files (flat, half-round) for deburring.",
+"Sam has to release the BOM-216 grinding lines or confirm the lab already has these."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Every metal-prep job depends on these. BOM-216 grinding/cut-off items are still on hold.",
+"safety": "",
+"eta": "2026-12-18",
+"hold": false,
+"opt": false
+},
+{
+"id": "S06",
+"ph": "S",
+"lane": "X",
+"t": "Measuring and shimming kit on hand",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Feeler gauge set 0.0015 to 0.025 in (on the buy list).",
+"Steel shim stock 0.001 to 0.010 in (BOM-240).",
+"Calipers 0-6 and 0-12 in, 24 in pi tape (BOM-183), 12 and 24 in squares, 4 ft straightedge, dial indicator with mag base.",
+"Fillet weld gauge set (1/8 to 1/2 in) to check every weld size.",
+"Temperature sticks (Tempilstik 150, 200, 300, 400 F) or an IR thermometer, for preheat and for heating the bearing cones.",
+"Inside measurement for the 250 mm bore: a bore gauge or telescoping gauges plus a 9-10 in micrometer. If the lab has none, ask the job shop to write the measured bore on the ticket."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "2026-12-18",
+"hold": false,
+"opt": false
+},
+{
+"id": "S07",
+"ph": "S",
+"lane": "X",
+"t": "Prep and assembly consumables on hand",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Acetone and lint-free rags, paint markers (white and yellow), soapstone, centre punch, scribe.",
+"Bearing grease: NLGI 2 lithium-complex EP, about 2 lb (grade is still an open item in the design, see Open questions).",
+"Anti-seize, blue threadlocker (Loctite 243), PTFE pipe-thread paste, light machine oil, cutting/tapping oil.",
+"1/32 in gasket sheet (rear cover), closed-cell EPDM gasket tape 1/8 x 1 in (skin lap seam), sealant for the skin-to-front-ring butt joint."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Grease grade and the skin sealant have not been chosen in the design records.",
+"safety": "",
+"eta": "2026-12-18",
+"hold": false,
+"opt": false
+},
+{
+"id": "S08",
+"ph": "S",
+"lane": "X",
+"t": "Torque wrench picked up from the Union in Austin (Abolox AB126999)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"It was delivered to the Union on W 24th St on Dec 17 instead of the Bastrop lab. Someone has to collect it.",
+"Also check the lab has a 3/8 in drive wrench for the small bolts (5 to 30 ft-lb)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "2026-12-21",
+"hold": false,
+"opt": false
+},
+{
+"id": "S09",
+"ph": "S",
+"lane": "X",
+"t": "Taps, drills and cutters on hand",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Taps (plug and bottoming) + tap wrenches: 1/4-20, 3/8-16, 1/2-13. Matching drills: #7 (0.201), 5/16, 27/64. Clearance drills: 0.266 (H), 0.413 (Z) for the M10 holes, 17/32.",
+"82 deg countersink for 1/4-20 flat heads (runners).",
+"Annular cutter about 1-5/16 in for the mag drill (socket-ring pin blocks, and later the pipe front blocks). Check the exact size against the SH-117 pin hole.",
+"1/2 in drill (breather port) and 5/8 in drill (0.62 in intake-jet port)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "2026-12-18",
+"hold": false,
+"opt": false
+},
+{
+"id": "S10",
+"ph": "S",
+"lane": "X",
+"t": "Plasma table (Langmuir) set up and cutting",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Needed for the AR400 wedge blade and the 6 o'clock notch in intermediate ring 1.",
+"Test-cut 1/2 in scrap and check kerf and bevel."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "2026-12-21",
+"hold": false,
+"opt": false
+},
+{
+"id": "S11",
+"ph": "S",
+"lane": "X",
+"t": "Hoist on site (Global 29524293)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Hoist due Dec 22, gantry crane Jan 11. Until then use the forklift or 3-4 people for anything over 50 lb."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "2026-12-22",
+"hold": false,
+"opt": false
+},
+{
+"id": "S20",
+"ph": "S",
+"lane": "H",
+"t": "Set up the hot-work zone and fire watch",
+"hrs": 1.5,
+"ppl": 2,
+"dep": [
+"S04"
+],
+"steps": [
+"Put up the welding screens between the hot-work zone (NE corner) and the classroom wall.",
+"Clear or cover everything that burns within 35 ft (cardboard, rags, wood, solvents). Store acetone outside the zone.",
+"Name one fire watch per shift. They stay 30 minutes after the last weld.",
+"Mark the floor lane to exit 009 and keep it clear."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "No hot work until this is done and an extinguisher is in reach.",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "S21",
+"ph": "S",
+"lane": "H",
+"t": "Ventilation: roll-up door open and fans pulling fumes out",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [],
+"steps": [
+"BOM-211 fume extractor is on hold, so open the roll-up door and set 2 fans to pull air across the weld table toward the door, not past the welder's face.",
+"Check: smoke from a test bead drifts away from the welder."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "S22",
+"ph": "S",
+"lane": "H",
+"t": "Everyone who welds or grinds reads and signs the SOPs",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Welding and grinding SOPs are in the Safety Documentation folder.",
+"PPE per person: auto-darkening helmet, leather gloves, FR jacket or cotton (no synthetics), safety glasses under the helmet, hearing protection for grinding, face shield for the grinder."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "S23",
+"ph": "S",
+"lane": "H",
+"t": "Set up the welder",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [
+"S01",
+"S02",
+"S03"
+],
+"steps": [
+"Chain the gas cylinder upright to a wall or cart. Crack the valve briefly to blow dust out before fitting the flowgauge.",
+"Fit the flowgauge, set 25 to 30 CFH.",
+"Load the 0.035 ER70S-6 spool, 0.035 V-groove drive rolls, 0.035 tip, set tension so the wire slips if you pinch it at the tip.",
+"Polarity DCEP (electrode positive) for solid wire.",
+"Work clamp on the weld table, clean bare metal under it."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "Gas cylinder chained at all times.",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "S25",
+"ph": "S",
+"lane": "W",
+"t": "Test welds and settings on scrap",
+"hrs": 2.0,
+"ppl": 1,
+"dep": [
+"S23",
+"S20",
+"S21",
+"S22",
+"S04",
+"S05"
+],
+"steps": [
+"On 1/2 in scrap tee joints, run horizontal fillets at 3/16, 1/4 and 5/16 in (5/16 is the largest single pass).",
+"Run a 1/8 in seal weld of 1/2 NPS pipe scrap through a hole in 1/2 in plate (that is what the stubs will be).",
+"Break test one 1/4 in fillet: hammer the upright plate over and look at the root. It must be fused into the corner, no unfused root.",
+"Write the volts and wire speed that worked for each size on a card taped to the welder."
+],
+"check": "Fillet gauge confirms each size; break test shows root fusion.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "F01",
+"ph": "F",
+"lane": "H",
+"t": "F1 weld table datum: check and fix flatness",
+"hrs": 2,
+"ppl": 2,
+"dep": [],
+"steps": [
+"Lay the 4 ft straightedge across the table in 6 directions over the work area (about 24 x 24 in).",
+"Feeler under it. Grind high spots or shim low spots until a 1/32 in (0.031) blade does not pass anywhere.",
+"Mark the centre of the work area and scribe two lines at 90 deg through it. Mark 8 lines at 22.5 + k x 45 deg (the tube lines) so plates can be clocked."
+],
+"check": "No gap over 1/32 in under the straightedge.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "F02",
+"ph": "F",
+"lane": "H",
+"t": "F2 box clamp set",
+"hrs": 1,
+"ppl": 1,
+"dep": [],
+"steps": [
+"4 deep-throat C-clamps (5 in or more throat), or 4 lengths of all-thread with nuts and big washers that pass through the plate bores.",
+"Pad the jaws with scrap so they don't mark the plates."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "F03",
+"ph": "F",
+"lane": "H",
+"t": "F3 centring discs (hub ring and socket ring)",
+"hrs": 3,
+"ppl": 1,
+"dep": [
+"R06"
+],
+"steps": [
+"Disc A (hub ring on the rear bulkhead plate): 3/4 in plywood, turned on a router circle jig. Lower step a slip fit in the SH-112 bore (220 mm = 8.661 in), upper step a slip fit in the hub ring's MEASURED ID (from job R06).",
+"Disc B (socket ring on SH-117): lower step a slip fit in the SH-117 bore (13.48 in), upper step a slip fit in the 20 in pipe ID (about 19.25 in; measure the actual ring).",
+"Mark the 12 o'clock on each disc."
+],
+"check": "Each step slides in with no visible play.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "F04",
+"ph": "F",
+"lane": "H",
+"t": "F4 vertical frame stand and ring-plate spacers",
+"hrs": 3,
+"ppl": 2,
+"dep": [],
+"steps": [
+"Uses F1 as the base: thrust box face down, bulkhead box on top later.",
+"Make 8 spacer blocks (wood or steel) that hold intermediate ring plate SH-105 #1 and #2 at their stations along the tubes: CAD Z 18.128 and Z 24.939 in, which is 6.561 and 13.372 in behind the rear face of the bulkhead rear plate (Z 11.567).",
+"Check in the CAD whether those Z values are the ring plate's front or rear face before cutting the spacers.",
+"Plumb line or a laser line down the bore centre to check the two boxes are concentric."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Ring plate station Z values come from the CAD; confirm which face they refer to before cutting spacers.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "F05",
+"ph": "F",
+"lane": "H",
+"t": "F5 cutterhead squaring fixture",
+"hrs": 2,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Angle plate or a big machinist square clamped to F1 so the paddle plates stand square (within 1/2 deg) to the bar.",
+"A \u00d85.000 mandrel (bar or pipe turned or picked to slip in the 5.06 in ID) to stack the 8 CH-113 hub rings on, standing up from the bar centre.",
+"A centring template for the CH-112 pilot ring on the bar's rear face (laser or plywood)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "F06",
+"ph": "F",
+"lane": "H",
+"t": "F6 mount-block stack clamp",
+"hrs": 1,
+"ppl": 1,
+"dep": [],
+"steps": [
+"A 0.75 in spacer bar to set the two gaps in each 4-slice stack.",
+"Two 1/2-13 bolts or a bar clamp plus an angle block. Best fixture: bolt a real cutter on the 27 deg seat so the slices line up to it."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "F07",
+"ph": "F",
+"lane": "H",
+"t": "F7 skin roll template R 10.0 in",
+"hrs": 1,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Plywood arc, R 10.0 in on the inside, about 24 in long, to check the rolled skin panels along their length."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R01",
+"ph": "R",
+"lane": "X",
+"t": "Laser batch 1 delivered (SendCutSend SG477173, FedEx Freight PRO 300477002540)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"1 pallet, 370 lb, NO liftgate booked: have the forklift ready or 3 people to hand-unload. Someone must sign."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "2026-12-18",
+"hold": false,
+"opt": false
+},
+{
+"id": "R02",
+"ph": "R",
+"lane": "H",
+"t": "Receive laser batch 1: count and check every part",
+"hrs": 2,
+"ppl": 3,
+"dep": [
+"R01"
+],
+"steps": [
+"Count against the BOM-233 DXF list (19 lines): SH-103, SH-112, SH-104, SH-117, SH-105 x2, SH-116 x16, SH-114 x8, SH-106 x4, SH-120 x2, SH-108 skin blanks x2, CH-103 slices x16, CH-110 base layers, CH-112 pilot ring, and the SH-107 laser layers (not used now, keep them).",
+"Caliper the thickness of each part type. Check plate flatness with the straightedge (1/32 in).",
+"Check hole positions on the big plates with the 1/8 in drill templates.",
+"Photograph the parts, log the date received in the Master BOM."
+],
+"check": "Every line counted; anything missing or wrong reported to Sam the same day.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R03",
+"ph": "R",
+"lane": "H",
+"t": "Mark every laser part with its part number and orientation",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"R02"
+],
+"steps": [
+"Paint-marker the part number on every part. SH-103, SH-112, SH-104 and both SH-105 are all \u00d819.88 in and look alike; SH-117 is \u00d820.00. Mark them before anything else.",
+"On every plate mark FRONT FACE and 12 o'clock (breather side on the bulkhead plates).",
+"Bag and label the CH-103 slices (16) and CH-110 layers so they don't get lost."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R04",
+"ph": "R",
+"lane": "H",
+"t": "Receive HSS and bar from Speedy Metals",
+"hrs": 1,
+"ppl": 1,
+"dep": [],
+"steps": [
+"BOM-001: 8 tubes at 20.50 in, 8 struts at 4.65 in, 8 struts at 3.10 in (HSS 2x2x1/4).",
+"BOM-225 grate flat bar 1/4 x 1/2; BOM-230 2-1/2 in square bar for pin blocks.",
+"Find the mill cert: the tubes should be A500 Gr C (most stock is dual B/C). Tell Sam if it says Gr B only."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R05",
+"ph": "R",
+"lane": "H",
+"t": "Receive and tag the pipe",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [],
+"steps": [
+"BOM-005 3 NPS Sch 40 (on site Dec 17, one piece already cut to 10-1/8 in), BOM-007 10 NPS XH x 5 in (on site Dec 17), BOM-006 1/2 NPS, BOM-008 2 NPS, BOM-236 8 NPS, BOM-226 1/4 NPS, BOM-227 1/2 NPT half coupling.",
+"Tag each piece with its BOM number and part use."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R06",
+"ph": "R",
+"lane": "H",
+"t": "Measure the hub ring pipe (BOM-007)",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"R05"
+],
+"steps": [
+"ID at 12, 3, 6 and 9 o'clock at BOTH ends (8 readings). OD 10.75 in. Wall at 4 places.",
+"Look for deep pitting inside (it is 'less than prime' stock with no mill cert)."
+],
+"check": "Every ID 9.78 in or less is good. Any ID over 9.80 in: STOP and tell Sam before anything else (the 250 mm bore may not clean up).",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "R07",
+"ph": "R",
+"lane": "X",
+"t": "Job shop PO placed (BOM-235)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Covers: hub ring facing, box bore 250 J7 + 220/252 bores + seal faces, CH-106 spindle, CH-107, CH-108 and CH-109 finish turning, CH-111. See the Outside Shop Work doc, tab 1.",
+"Ask the shop to confirm whether they tap the 12 carrier and 8 rear-cover holes or we do."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "No PO yet. This gates the whole bulkhead box, spindle and W2.",
+"safety": "",
+"eta": "2026-12-18",
+"hold": false,
+"opt": false
+},
+{
+"id": "R08",
+"ph": "R",
+"lane": "H",
+"t": "Number, square-check and dress all 24 HSS pieces",
+"hrs": 3,
+"ppl": 2,
+"dep": [
+"R04",
+"S05"
+],
+"steps": [
+"Number the frame tubes 1-8, bulkhead struts B1-B8, thrust-box struts S1-S8. Mark which end is UP.",
+"Stand a machinist square on 2 adjacent side faces at each end and look under the blade. If a 0.004 in blade passes at one corner, dress only that high corner with a flap disc and re-check.",
+"Knock off the saw burrs inside and out so each end sits on its face, not on a lip."
+],
+"check": "0.004 in blade does not pass under the square at any end.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R09",
+"ph": "R",
+"lane": "H",
+"t": "Measure every HSS piece and record",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"R08"
+],
+"steps": [
+"Caliper each piece at all 4 corners. Write the readings on the piece and in the shim record sheet (Frame shim and tack procedure doc).",
+"The longest of each set sets the gap. Write the longest bulkhead strut length big: the job shop faces the hub ring to it."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R10",
+"ph": "R",
+"lane": "H",
+"t": "Take the hub ring to the job shop for facing",
+"hrs": 2,
+"ppl": 1,
+"dep": [
+"R06",
+"R07",
+"R09"
+],
+"steps": [
+"Give the shop the longest bulkhead strut length from R09. Ask for both ends faced square, length = that number, +0.000/-0.001 in.",
+"Pass on the ID readings from R06."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R11",
+"ph": "R",
+"lane": "X",
+"t": "Hub ring back from the job shop, faced",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [
+"R10"
+],
+"steps": [],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "2026-12-22",
+"hold": false,
+"opt": false
+},
+{
+"id": "R12",
+"ph": "R",
+"lane": "H",
+"t": "Grind weld zones on all 24 HSS pieces",
+"hrs": 3,
+"ppl": 2,
+"dep": [
+"R08",
+"S05"
+],
+"steps": [
+"Flap disc (60-80 grit) to bright metal 1 in back from every weld line, both sides. Mill scale, laser oxide, paint and oil all cause porosity. On HSS: 1 in back from both ends, all 4 faces.",
+"Do not grind the end faces themselves (they are the bearing faces)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R13",
+"ph": "R",
+"lane": "H",
+"t": "Deburr all laser parts",
+"hrs": 3,
+"ppl": 2,
+"dep": [
+"R02",
+"S05"
+],
+"steps": [
+"File or flap-disc the dross off the bottom edge of every cut and every hole.",
+"Break sharp edges lightly (do not round the plate ODs that the skin sits on)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R14",
+"ph": "R",
+"lane": "H",
+"t": "Degrease the laser parts (pickled and oiled steel)",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"R13"
+],
+"steps": [
+"SendCutSend HRPO plate comes oiled. Wipe both faces of every part with acetone.",
+"Keep the cleaned parts off the floor, covered."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R15",
+"ph": "R",
+"lane": "H",
+"t": "Tap the 12 seal-carrier holes in SH-103 (3/8-16)",
+"hrs": 2,
+"ppl": 1,
+"dep": [
+"R14",
+"S09"
+],
+"steps": [
+"First measure one hole. If it is 5/16 in (0.3125, the tap drill) tap it. If it is bigger (clearance) or missing, STOP and tell Sam.",
+"Put SH-103 flat on the drill press table. Use the press as a tap guide: tap in the chuck, chuck loose, turn by hand with tapping oil so every thread is square to the face.",
+"Blow out chips. Thread a bolt into each to check."
+],
+"check": "All 12 accept a 3/8-16 bolt by hand.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Skip if the job shop PO includes tapping (see R07).",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R16",
+"ph": "R",
+"lane": "H",
+"t": "Tap the 8 rear-cover holes in SH-112 (1/4-20)",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"R14",
+"S09"
+],
+"steps": [
+"Measure a hole: #7 (0.201 in) means tap 1/4-20. Anything else, STOP and tell Sam.",
+"Same drill-press tap-guide method as R15."
+],
+"check": "All 8 accept a 1/4-20 bolt by hand.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Skip if the job shop taps them (see R07).",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R17",
+"ph": "R",
+"lane": "H",
+"t": "Protect the tapped holes from spatter",
+"hrs": 0.3,
+"ppl": 1,
+"dep": [
+"R15",
+"R16"
+],
+"steps": [
+"Thread a scrap bolt into each tapped hole (or plug with high-temp tape) before the plates go on the weld table. Chase the threads after welding."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R18",
+"ph": "R",
+"lane": "H",
+"t": "Cut and prep the stubs",
+"hrs": 2,
+"ppl": 1,
+"dep": [
+"R05",
+"S05"
+],
+"steps": [
+"Saw 4 nozzle stubs SH-113 from 1/2 NPS at 7.10 in, the pressure-port stub SH-124 from 1/4 NPS at 7.10 in, the breather SH-122 from 2 NPS at 10.10 in (skip if already cut).",
+"Outtake SH-109: use the 3 NPS piece cut to 10-1/8 in. Leave it long; it is trimmed at fit-up.",
+"Deburr ID and OD. Flap disc (60-80 grit) to bright metal 1 in back from every weld line, both sides. Mill scale, laser oxide, paint and oil all cause porosity. On each stub grind a band where it passes through each plate."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R19",
+"ph": "R",
+"lane": "H",
+"t": "Cut and prep the grate bars",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"R04",
+"S05"
+],
+"steps": [
+"Cut 2 bars of 1/4 x 1/2 flat (BOM-225) to fit across the outtake stub bore (3.068 in ID) as chords at their positions, so the 3 openings are 0.856 in wide.",
+"Deburr, grind the ends bright."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R20",
+"ph": "R",
+"lane": "H",
+"t": "Grind weld zones on the bulkhead box plates and ribs",
+"hrs": 2,
+"ppl": 2,
+"dep": [
+"R14",
+"S05"
+],
+"steps": [
+"Flap disc (60-80 grit) to bright metal 1 in back from every weld line, both sides. Mill scale, laser oxide, paint and oil all cause porosity.",
+"SH-103 and SH-112: 8 strut footprints, 16 rib lines, a 1 in band around the hub ring position, and around each stub hole.",
+"SH-116 ribs x16: the 3 edges that get welded (laser oxide on the edges must come off)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R21",
+"ph": "R",
+"lane": "H",
+"t": "Grind weld zones on the hub ring",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"R11",
+"S05"
+],
+"steps": [
+"Grind the OD bright 1 in back from each end. Do not touch the faced ends.",
+"Measure its faced length and compare to the longest bulkhead strut (within 0.001 in)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R22",
+"ph": "R",
+"lane": "H",
+"t": "Lay out the strut and rib positions on both bulkhead plates",
+"hrs": 1.5,
+"ppl": 2,
+"dep": [
+"R20"
+],
+"steps": [
+"Tube lines (machine clock, seen from the front, clockwise from 12 o'clock = breather): line 1 = 22.5 deg, 2 = 67.5, 3 = 112.5, 4 = 157.5, 5 = 202.5, 6 = 247.5, 7 = 292.5, 8 = 337.5. Tube centre radius R 8.864 in. Opposite pairs: 1-5, 3-7, 2-6, 4-8.",
+"Use the breather hole (12 o'clock) and outtake hole (6 o'clock) as the clock reference on each plate.",
+"Scribe each 2 x 2 in strut footprint centred on R 8.864 in on its tube line, and the paired rib lines either side of each tube line from R 5.43 to R 7.75 in. Centre-punch the corners.",
+"Do the SAME layout on both plates and check the two match by laying one on the other (front faces out)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R23",
+"ph": "R",
+"lane": "H",
+"t": "Grind weld zones on the thrust box parts",
+"hrs": 2,
+"ppl": 2,
+"dep": [
+"R14",
+"S05"
+],
+"steps": [
+"Flap disc (60-80 grit) to bright metal 1 in back from every weld line, both sides. Mill scale, laser oxide, paint and oil all cause porosity.",
+"SH-117 and SH-104: 8 strut footprints, band lines, gusset lines, socket ring circle on SH-117 rear face, nut pads around the 2 pin holes on SH-117's inside face.",
+"SH-114 bands x8 and SH-106 gussets x4: welded edges."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R24",
+"ph": "R",
+"lane": "H",
+"t": "Lay out the thrust box strut, band and gusset positions",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"R23"
+],
+"steps": [
+"Tube lines (machine clock, seen from the front, clockwise from 12 o'clock = breather): line 1 = 22.5 deg, 2 = 67.5, 3 = 112.5, 4 = 157.5, 5 = 202.5, 6 = 247.5, 7 = 292.5, 8 = 337.5. Tube centre radius R 8.864 in. Opposite pairs: 1-5, 3-7, 2-6, 4-8.",
+"Struts on SH-117 and SH-104 at R 8.864 on the 8 tube lines. Bands between struts with ends 0.083 in clear of the struts. Gussets from the ring-plate ID to the band face (positions from the CAD).",
+"Pin holes on SH-117 are at 3 and 9 o'clock: they set the clock."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "U01",
+"ph": "U",
+"lane": "H",
+"t": "Breather stub: drill the \u00d80.50 flush-port hole",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"R18",
+"S09"
+],
+"steps": [
+"Position from the CAD (BRE-COUP on SH-122): it sits on the drive-bay end, behind the rear plate, upstream of the duckbill. Measure from the CAD before drilling.",
+"Centre-punch, drill \u00d80.50 on the drill press with the stub in a V-block. Deburr inside and out."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "U02",
+"ph": "U",
+"lane": "W",
+"t": "Weld the 1/2 NPT half coupling to the breather stub",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"U01",
+"S25"
+],
+"steps": [
+"Grind the coupling's weld end bright. Centre it over the hole.",
+"Coat the threads with anti-spatter (don't screw a plug in while welding: it can seize).",
+"Tack 2 places, then weld all round."
+],
+"check": "Thread clean (a 1/2 NPT plug starts by hand). Look down the stub: no weld or burr inside the bore.",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Half coupling to SH-122 breather stub",
+"s": "1/8 in fillet, all round, seal",
+"n": "1 joint"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "U03",
+"ph": "U",
+"lane": "H",
+"t": "Clamp the grate bars into the outtake stub",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"R18",
+"R19"
+],
+"steps": [
+"Bars flush with the FRONT end of the stub, turned tangential (parallel to the paddle sweep), with 0.856 in gaps set by spacer blocks."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "U04",
+"ph": "U",
+"lane": "W",
+"t": "Weld the grate bars",
+"hrs": 0.7,
+"ppl": 1,
+"dep": [
+"U03",
+"S25"
+],
+"steps": [
+"Weld each bar end to the stub bore on both faces.",
+"Grind any weld standing proud of the FRONT face flush: the cutterhead paddles pass 0.25 in in front of this face."
+],
+"check": "Front face flat across the stub and bars; gaps still 0.856 in.",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Grate bar ends to SH-109 bore (2 bars x 2 ends)",
+"s": "1/8 in fillet, both faces",
+"n": "8 short welds"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "U05",
+"ph": "U",
+"lane": "H",
+"t": "Intake-jet lateral: cope the pipe and drill the port",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"R18",
+"S09"
+],
+"steps": [
+"Cope one end of the 1/2 NPS lateral to fit the 3.5 in stub OD at 45 deg (grinder, file or hand plasma). Position along the stub from the CAD.",
+"Drill the \u00d80.62 port through the stub wall at 45 deg, stub in a V-block tilted 45 deg on the drill press (or mag drill).",
+"Deburr the port inside the stub."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "U06",
+"ph": "U",
+"lane": "W",
+"t": "Seal-weld the intake-jet lateral to the outtake stub",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"U05",
+"U04"
+],
+"steps": [
+"Tack 3 places, then weld all round.",
+"Run a 5/8 drill through the port afterwards to clear any weld that dripped in."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "1/2 NPS lateral to SH-109 outtake stub",
+"s": "1/8 in fillet, all round, seal",
+"n": "1 joint"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "U07",
+"ph": "U",
+"lane": "H",
+"t": "Inspect the sub-welds",
+"hrs": 0.3,
+"ppl": 1,
+"dep": [
+"U02",
+"U06"
+],
+"steps": [
+"Wire-brush, fillet-gauge each weld, look for pinholes or cracks. Grind out and re-weld any pinhole (these are water barriers)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "B01",
+"ph": "B",
+"lane": "H",
+"t": "Fit-up: rear plate, hub ring and struts on F1",
+"hrs": 1.5,
+"ppl": 2,
+"dep": [
+"F01",
+"F03",
+"R21",
+"R22",
+"R12",
+"R17",
+"R09"
+],
+"steps": [
+"SH-112 flat on F1, REAR face down, clocked to the table lines.",
+"Disc A (F3) in the bore; stand the faced hub ring SH-115 on it so it is centred.",
+"Stand the 8 struts B1-B8 on their footprints, numbered end up as marked."
+],
+"check": "Hub ring OD runout to the plate OD within 1/32 in at 4 places (tape or caliper).",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B02",
+"ph": "B",
+"lane": "H",
+"t": "Fit-up: front plate on top, clock and clamp",
+"hrs": 1,
+"ppl": 3,
+"dep": [
+"B01"
+],
+"steps": [
+"Lower SH-103 (FRONT face up) onto the struts and ring.",
+"Clock it to SH-112: slide the breather stub and the outtake stub through both plates as alignment pins.",
+"Clamp with F2 at 4 places, light pressure."
+],
+"check": "Plate gap measured at 8 places is within 0.005 in of each other.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B03",
+"ph": "B",
+"lane": "H",
+"t": "Shim every strut and the hub ring to bear",
+"hrs": 1.5,
+"ppl": 2,
+"dep": [
+"B02",
+"S06"
+],
+"steps": [
+"Feeler each strut top at all 4 sides and the hub ring at 4 places. Record the biggest blade that enters on the record sheet.",
+"Stack full 2 x 2 in steel shims to that reading and slide them in. No strips or part pads.",
+"Re-check: a 0.002 in blade must not enter at any strut. These struts are short, so a gap here costs almost as much as at the thrust-box struts."
+],
+"check": "0.002 in blade does not enter at any strut or at the hub ring.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "0.002 in target for the bulkhead struts is my recommendation (same reason as the thrust-box struts). The build plan only says plate gap within 0.005 in.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B04",
+"ph": "B",
+"lane": "H",
+"t": "Gun-reach trial before any tack",
+"hrs": 0.3,
+"ppl": 1,
+"dep": [
+"B03"
+],
+"steps": [
+"With the welder's gun (no arc), try to reach every joint inside the 4.65 in slot between the plates: rib-to-hub-ring, rib-to-plate, hub-ring-to-plate and the inner face of each strut.",
+"Note which joints can't be reached with the box rear-down. Those are done after the box is flipped (B10). If a joint can't be reached in either position, STOP and tell Sam."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B05",
+"ph": "B",
+"lane": "W",
+"t": "Tack the struts and hub ring",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"B04",
+"S25"
+],
+"steps": [
+"Tacks: 3/4 to 1 in long, same wire and settings as the final weld, ground at the ends (feather) so the final pass blends over them.",
+"Struts: 2 tacks per end on opposite flats, top and bottom, in opposite pairs 1-5, 3-7, 2-6, 4-8.",
+"Hub ring: preheat the joint area to 200 F (temp stick) first: this pipe has no mill cert and Sam asked for preheat. Then 4 tacks per plate at 12, 6, 3, 9 o'clock."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Struts B1-B8 to SH-103 and SH-112",
+"s": "Tacks only",
+"n": "32 tacks"
+},
+{
+"j": "Hub ring SH-115 to both plates",
+"s": "Tacks only, 200 F preheat",
+"n": "8 tacks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B06",
+"ph": "B",
+"lane": "H",
+"t": "Re-feeler after tacking",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"B05"
+],
+"steps": [
+"Feeler all 8 struts again. If any gap opened past 0.002 in: break that tack, re-shim, re-tack."
+],
+"check": "0.002 in blade does not enter anywhere.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "B07",
+"ph": "B",
+"lane": "H",
+"t": "Fit the 16 ribs",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"B06"
+],
+"steps": [
+"Slide the ribs in as pairs on each tube line, on the scribed lines, from the hub ring OD to the strut.",
+"Check each rib touches the hub ring and both plates; a gap over 1/16 in gets the gap added to the fillet leg."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B08",
+"ph": "B",
+"lane": "W",
+"t": "Tack the 16 ribs",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"B07"
+],
+"steps": [
+"Tacks: 3/4 to 1 in long, same wire and settings as the final weld, ground at the ends (feather) so the final pass blends over them.",
+"2 tacks per rib: one at the hub ring, one at a plate. Work in opposite pairs of lines."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Ribs SH-116 to hub ring and plates",
+"s": "Tacks only",
+"n": "32 tacks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B09",
+"ph": "B",
+"lane": "W",
+"t": "Weld ribs on lines 1 and 5: rib to hub ring",
+"hrs": 1.2,
+"ppl": 1,
+"dep": [
+"B08"
+],
+"steps": [
+"Hub ring area preheated to 200 F before each weld (temp stick).",
+"Weld each rib to the hub ring on both sides, full depth (4.57 in, vertical-up in the slot). Start at the rear plate end.",
+"Let the joint cool to hand-warm before the next weld in the sequence.",
+"Check the plate gap at 4 places after this step. If it closed more than 0.005 in anywhere, tell Sam before going on."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Ribs on lines 1 and 5 (4 ribs) to hub ring SH-115",
+"s": "1/4 in fillet, both sides, full depth",
+"n": "8 welds x 4.57 in"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B10",
+"ph": "B",
+"lane": "W",
+"t": "Weld ribs on lines 3 and 7: rib to hub ring",
+"hrs": 1.2,
+"ppl": 1,
+"dep": [
+"B09"
+],
+"steps": [
+"Hub ring area preheated to 200 F before each weld (temp stick).",
+"Weld each rib to the hub ring on both sides, full depth (4.57 in, vertical-up in the slot). Start at the rear plate end.",
+"Let the joint cool to hand-warm before the next weld in the sequence.",
+"Check the plate gap at 4 places after this step. If it closed more than 0.005 in anywhere, tell Sam before going on."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Ribs on lines 3 and 7 (4 ribs) to hub ring SH-115",
+"s": "1/4 in fillet, both sides, full depth",
+"n": "8 welds x 4.57 in"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B11",
+"ph": "B",
+"lane": "W",
+"t": "Weld ribs on lines 2 and 6: rib to hub ring",
+"hrs": 1.2,
+"ppl": 1,
+"dep": [
+"B10"
+],
+"steps": [
+"Hub ring area preheated to 200 F before each weld (temp stick).",
+"Weld each rib to the hub ring on both sides, full depth (4.57 in, vertical-up in the slot). Start at the rear plate end.",
+"Let the joint cool to hand-warm before the next weld in the sequence.",
+"Check the plate gap at 4 places after this step. If it closed more than 0.005 in anywhere, tell Sam before going on."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Ribs on lines 2 and 6 (4 ribs) to hub ring SH-115",
+"s": "1/4 in fillet, both sides, full depth",
+"n": "8 welds x 4.57 in"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B12",
+"ph": "B",
+"lane": "W",
+"t": "Weld ribs on lines 4 and 8: rib to hub ring",
+"hrs": 1.2,
+"ppl": 1,
+"dep": [
+"B11"
+],
+"steps": [
+"Hub ring area preheated to 200 F before each weld (temp stick).",
+"Weld each rib to the hub ring on both sides, full depth (4.57 in, vertical-up in the slot). Start at the rear plate end.",
+"Let the joint cool to hand-warm before the next weld in the sequence.",
+"Check the plate gap at 4 places after this step. If it closed more than 0.005 in anywhere, tell Sam before going on."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Ribs on lines 4 and 8 (4 ribs) to hub ring SH-115",
+"s": "1/4 in fillet, both sides, full depth",
+"n": "8 welds x 4.57 in"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B13",
+"ph": "B",
+"lane": "W",
+"t": "Rear plate joints with the box rear-down (all reachable)",
+"hrs": 3,
+"ppl": 1,
+"dep": [
+"B12"
+],
+"steps": [
+"Box still rear plate down. Weld every joint at the REAR plate that the gun reached in B04, in opposite pairs of lines (1-5, 3-7, 2-6, 4-8):",
+"1) Ribs to SH-112, 1/4 in both sides, full 2.33 in.",
+"2) Hub ring to SH-112, 1/4 in on the OD only, in 4 quarters (12-3, 6-9, 3-6, 9-12), 200 F preheat.",
+"3) Struts to SH-112, 3/16 in all round.",
+"Let the joint cool to hand-warm before the next weld in the sequence. Check the plate gap at 8 places after each pair of lines."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "16 ribs to rear plate SH-112",
+"s": "1/4 in fillet, both sides, full length (2.33 in)",
+"n": "32 welds"
+},
+{
+"j": "Hub ring to rear plate SH-112",
+"s": "1/4 in fillet, OD side only (bore is machined later)",
+"n": "1 ring weld in 4 quarters"
+},
+{
+"j": "8 struts to rear plate SH-112",
+"s": "3/16 in fillet, all round",
+"n": "8 x 8 in"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B14",
+"ph": "B",
+"lane": "H",
+"t": "Flip the box front-plate down",
+"hrs": 0.5,
+"ppl": 4,
+"dep": [
+"B13"
+],
+"steps": [
+"Let it cool. Lift with 4 people or the hoist (about 150 lb). Set it on F1 front plate down on clean scrap strips so the front face is not marked.",
+"Keep the clamps on."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "Lift with legs, gloves on, hot metal marked HOT.",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B15",
+"ph": "B",
+"lane": "W",
+"t": "Front plate joints with the box front-down",
+"hrs": 3,
+"ppl": 1,
+"dep": [
+"B14"
+],
+"steps": [
+"Same order at the FRONT plate, in opposite pairs of lines:",
+"1) Ribs to SH-103, 1/4 in both sides, full 2.33 in.",
+"2) Hub ring to SH-103, 1/4 in on the OD only, 4 quarters, 200 F preheat.",
+"3) Struts to SH-103, 3/16 in all round.",
+"Also finish any rear-plate joints that could not be reached in B13 (flip back if needed).",
+"Let the joint cool to hand-warm before the next weld in the sequence. Check the gap at 8 places after each pair."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "16 ribs to front plate SH-103",
+"s": "1/4 in fillet, both sides, full length (2.33 in)",
+"n": "32 welds"
+},
+{
+"j": "Hub ring to front plate SH-103",
+"s": "1/4 in fillet, OD side only",
+"n": "1 ring weld in 4 quarters"
+},
+{
+"j": "8 struts to front plate SH-103",
+"s": "3/16 in fillet, all round",
+"n": "8 x 8 in"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B16",
+"ph": "B",
+"lane": "H",
+"t": "Fit the stubs through both plates",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"B15",
+"U07",
+"R18"
+],
+"steps": [
+"Breather SH-122 at 12 o'clock (coupling on the drive-bay end), outtake SH-109 at 6 o'clock (grate at the FRONT, lateral where the CAD shows it), 4 nozzle stubs SH-113 at 270, 315, 45 and 90 deg, pressure-port stub SH-124 at 135 deg.",
+"Every stub ends FLUSH with the front face of SH-103 (Z 6.0). Set it with a straightedge across the face.",
+"Mark and trim the drive-bay ends to the CAD length (outtake and breather to Z 16.07)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B17",
+"ph": "B",
+"lane": "W",
+"t": "Seal-weld the stubs at both plates",
+"hrs": 2,
+"ppl": 1,
+"dep": [
+"B16"
+],
+"steps": [
+"Tack each stub, then weld all round at the front plate and at the rear plate.",
+"Grind the front-face welds flush or smooth (muck side)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Outtake stub SH-109 to SH-103 and SH-112",
+"s": "3/16 in fillet, all round, seal",
+"n": "2 joints"
+},
+{
+"j": "Breather stub SH-122 to both plates",
+"s": "1/8 in fillet, all round, seal",
+"n": "2 joints"
+},
+{
+"j": "4 nozzle stubs SH-113 to both plates",
+"s": "1/8 in fillet, all round, seal",
+"n": "8 joints"
+},
+{
+"j": "Pressure-port stub SH-124 to both plates",
+"s": "1/8 in fillet, all round, seal",
+"n": "2 joints"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B18",
+"ph": "B",
+"lane": "H",
+"t": "Clean and inspect every bulkhead box weld",
+"hrs": 1.5,
+"ppl": 2,
+"dep": [
+"B17"
+],
+"steps": [
+"Wire-brush off the glass (silicate) islands and spatter. Chase the tapped holes.",
+"Fillet-gauge every weld. Look for cracks, undercut, porosity, unfilled craters. Mark repairs in yellow and have the welder fix them.",
+"Seal welds: no pinholes anywhere."
+],
+"check": "Every weld at or over its size; no cracks or pinholes.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "B19",
+"ph": "B",
+"lane": "H",
+"t": "W1 hold point: measure, record, photograph",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"B18"
+],
+"steps": [
+"Plate parallelism: gap at 8 places. Front face flatness with the straightedge in 4 directions. Write it on the record sheet.",
+"Photograph the box from both sides and every weld group.",
+"Coat the bare machined-to-be areas with light oil so they don't rust before the shop."
+],
+"check": "This is gate W1.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "B20",
+"ph": "B",
+"lane": "H",
+"t": "Take the box to the job shop",
+"hrs": 3,
+"ppl": 2,
+"dep": [
+"B19",
+"R07"
+],
+"steps": [
+"Strap it to a pallet, forklift it onto the truck.",
+"Hand over: the record sheet, the RFQ line 2 drawing (bore 250 mm J7, 220 mm rear bore, 252 mm front bore, seal faces), and ask them to confirm the J7 band on the return ticket."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "G01",
+"ph": "G",
+"lane": "X",
+"t": "AR400 plate for the CH-110 blade on hand (BOM-320)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "BOM-320 is 'Needs sourcing'. A 1/2 in AR400 piece about 8 x 4 in is enough.",
+"safety": "",
+"eta": "2026-12-28",
+"hold": false,
+"opt": false
+},
+{
+"id": "G02",
+"ph": "G",
+"lane": "H",
+"t": "Plasma-cut the AR400 wedge blade and grind the chamfers",
+"hrs": 2,
+"ppl": 1,
+"dep": [
+"G01",
+"S10"
+],
+"steps": [
+"Cut the blade profile from the CH-110 blade DXF (Documents\\Shamir V2 As-Ordered...\\Waterjet batch 1, still valid for the blade).",
+"Grind the 4 edge chamfers by hand to the drawing. AR400 is hard: use a hard grinding wheel, not a flap disc, and expect it to take a while.",
+"Grind the weld edge bright."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "G03",
+"ph": "G",
+"lane": "H",
+"t": "Prep the wedge base layers",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"R14"
+],
+"steps": [
+"Deburr the 1/2 in and 1/4 in CH-110 base layers, grind the weld zones bright, check the 4 countersinks (17/32 holes, \u00d80.938 countersink) are clean.",
+"Stack them and clamp in line (pins or bolts through the countersunk holes)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "G04",
+"ph": "G",
+"lane": "W",
+"t": "Weld the AR400 blade to the base",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"G02",
+"G03",
+"S25"
+],
+"steps": [
+"Preheat per the AR400 plate maker's data sheet (typically 200 to 300 F for 1/2 in; check the sheet). Check with temp sticks.",
+"Low-hydrogen practice: dry, clean wire; no moisture on the parts.",
+"Weld both sides, full 7.5 in length, with end returns. Weld the base layers to each other at their edges if the drawing shows it.",
+"Let it cool SLOWLY (wrap in a welding blanket). Fast cooling cracks AR400."
+],
+"check": "No cracks at the toes after it cools (look with a light at a low angle).",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "CH-110 AR400 blade to base and strip",
+"s": "5/16 in fillet, both sides, full 7.5 in, end returns, preheated",
+"n": "2 welds + 4 returns"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "G05",
+"ph": "G",
+"lane": "W",
+"t": "Hardface the 4 chamfered edges of the wedge",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"G04"
+],
+"steps": [
+"Hardfacing wire/rod per BOM-029. Thin passes along each chamfered edge.",
+"Let cool slowly."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Check BOM-029 hardfacing consumable is on hand.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "G06",
+"ph": "G",
+"lane": "H",
+"t": "Inspect the wedge, clean the countersinks",
+"hrs": 0.3,
+"ppl": 1,
+"dep": [
+"G05"
+],
+"steps": [
+"Countersinks still clean and a 1/2-13 FHCS sits flush. No cracks."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "T01",
+"ph": "T",
+"lane": "H",
+"t": "Drill the 2 socket-ring pin blocks (clearance, Sam's pick)",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"R04",
+"S09"
+],
+"steps": [
+"Saw 2 blocks of the 2-1/2 in square bar to 2.50 in long. Deburr, grind all faces bright.",
+"Drill a clearance hole through each, about \u00d81-5/16 in (match the SH-117 pin hole: measure it first), with the mag drill and annular cutter. Hole centre 1.019 in from the block's inner face, so that it lines up with the SH-117 pin hole once the block sits on the bore.",
+"Deburr both ends of each hole."
+],
+"check": "A 1-1/4 in bolt passes through freely.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "T02",
+"ph": "T",
+"lane": "H",
+"t": "Fit the 2 heavy hex nuts over the SH-117 pin holes",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"R23",
+"R03"
+],
+"steps": [
+"Run a 1-1/4-7 bolt through each pin hole from the REAR face and thread a heavy hex nut (BOM-237) on the INSIDE face, snug. The bolt holds the nut square and centred.",
+"Coat the bolt threads with anti-spatter."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "T03",
+"ph": "T",
+"lane": "W",
+"t": "Weld the 2 nuts inside SH-117 (do first: unreachable later)",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"T02",
+"S25"
+],
+"steps": [
+"Weld each nut to the inside face of SH-117 around its flats. Keep weld off the threads.",
+"Back the bolts out while still warm, then run them in and out again by hand."
+],
+"check": "Bolt runs in by hand through both nuts.",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "2 heavy hex nuts 1-1/4-7 to SH-117 inside face",
+"s": "1/4 in fillet around the nut (size not in the schedule: confirm)",
+"n": "2 nuts"
+}
+],
+"flag": "Weld size for the nuts is not in the weld schedule. 1/4 in all round is my suggestion; confirm with Sam.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "T04",
+"ph": "T",
+"lane": "H",
+"t": "Fit-up: SH-117, struts and SH-104 on F1",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"T03",
+"R24",
+"R12",
+"R09",
+"F01",
+"F02"
+],
+"steps": [
+"SH-117 down on F1, INSIDE face (nuts) up.",
+"Stand struts S1-S8 on their footprints, then lower SH-104 on top. Clamp lightly with F2."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "T05",
+"ph": "T",
+"lane": "H",
+"t": "Shim the thrust-box struts (0.002 in)",
+"hrs": 1.5,
+"ppl": 2,
+"dep": [
+"T04",
+"S06"
+],
+"steps": [
+"Feeler each strut top at all 4 sides, record the biggest blade that enters.",
+"Stack full 2 x 2 in shims to that reading. Re-check: 0.002 in must not enter anywhere. These are the most gap-sensitive struts in the machine."
+],
+"check": "0.002 in blade does not enter at any strut.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "T06",
+"ph": "T",
+"lane": "W",
+"t": "Tack the thrust-box struts",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"T05"
+],
+"steps": [
+"Tacks: 3/4 to 1 in long, same wire and settings as the final weld, ground at the ends (feather) so the final pass blends over them.",
+"2 tacks per end on opposite flats, opposite pairs S1-S5, S3-S7, S2-S6, S4-S8."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Struts S1-S8 to SH-104 and SH-117",
+"s": "Tacks only",
+"n": "32 tacks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "T07",
+"ph": "T",
+"lane": "H",
+"t": "Re-feeler the struts after tacking",
+"hrs": 0.3,
+"ppl": 1,
+"dep": [
+"T06"
+],
+"steps": [
+"If any gap opened past 0.002 in: break the tack, re-shim, re-tack."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "T08",
+"ph": "T",
+"lane": "W",
+"t": "Weld the thrust-box struts",
+"hrs": 2.5,
+"ppl": 1,
+"dep": [
+"T07"
+],
+"steps": [
+"Opposite pairs S1-S5, S3-S7, S2-S6, S4-S8. Both ends of each strut, all round.",
+"Joints you can't reach at the bottom: flip the box (2 people) and do them from the other side.",
+"Let the joint cool to hand-warm before the next weld in the sequence."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "8 struts SH-111 to SH-104 and SH-117",
+"s": "3/16 in fillet, all round",
+"n": "16 ends x 8 in"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "T09",
+"ph": "T",
+"lane": "H",
+"t": "Fit the 8 bands and 4 gussets",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"T08"
+],
+"steps": [
+"Bands SH-114 between the struts, ends 0.083 in clear of the struts (use a 5/64 drill bit as a feeler). They are welded to the plates only, never to the struts.",
+"Gussets SH-106 from the ring-plate ID to the band face, at their CAD positions."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "T10",
+"ph": "T",
+"lane": "W",
+"t": "Weld the bands and gussets",
+"hrs": 3,
+"ppl": 1,
+"dep": [
+"T09"
+],
+"steps": [
+"Tack all, then weld in opposite pairs around the box. Bands to both plates along both edges. Gussets to both plates and to the band face.",
+"Let the joint cool to hand-warm before the next weld in the sequence."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "8 bands SH-114 to SH-104 and SH-117",
+"s": "3/16 in fillet (AISC minimum governs)",
+"n": "32 welds x 5.25 in"
+},
+{
+"j": "4 gussets SH-106 to plates and band face",
+"s": "3/16 in fillet",
+"n": "12 welds"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "T11",
+"ph": "T",
+"lane": "X",
+"t": "Cierra pipe pieces delivered (BOM-031)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"14 pipes at 18.00 in, 1 socket ring at 3.00 in, and (Sam's Dec 17 pick) one 2.00 in front ring.",
+"Cierra is paid by ACH through the university; the school pays on Dec 30, so delivery is after that."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "The 2.00 in front-ring cut has to be ADDED to the Cierra cut list (see Z01). If Cierra can't, cut it in the lab from the drop.",
+"safety": "",
+"eta": "2027-01-04",
+"hold": false,
+"opt": false
+},
+{
+"id": "T12",
+"ph": "T",
+"lane": "H",
+"t": "Prep the socket ring",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"T11",
+"S05"
+],
+"steps": [
+"Check the 3.00 in ring: ends square within 1/32 in (it is used as cut). Deburr.",
+"Flap disc (60-80 grit) to bright metal 1 in back from every weld line, both sides. Mill scale, laser oxide, paint and oil all cause porosity. OD at the plate end; inside at the 2 pin-block spots (3 and 9 o'clock)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "T13",
+"ph": "T",
+"lane": "H",
+"t": "Fit the socket ring and pin blocks on SH-117",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"T12",
+"T10",
+"T01",
+"F03"
+],
+"steps": [
+"Flip the box so SH-117's REAR face is up. Disc B (F3) centres the ring on the SH-117 bore.",
+"Set the 2 pin blocks inside the ring at 3 and 9 o'clock, flush on SH-117 over the pin holes. Run a 1-1/4-7 bolt through block, plate and into the welded nut to line them up.",
+"Measure the gap between each block's flat face and the curved bore at the centre (about 0.08 in expected)."
+],
+"check": "Ring runout to the SH-117 OD within 1/32 in. Bolts run through both blocks into the nuts.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "T14",
+"ph": "T",
+"lane": "W",
+"t": "Weld the socket ring and pin blocks",
+"hrs": 2.5,
+"ppl": 1,
+"dep": [
+"T13"
+],
+"steps": [
+"Tack the ring at 4 places, then weld its OD to SH-117 all round. Leave the INSIDE clear: it is the pipe spigot seat.",
+"Pin blocks: weld to the ring bore (2 x 2.5 in sides + 2.5 in along the bore) and to the SH-117 face. Where the block-to-bore gap at the centre is over 1/16 in, add the gap to the leg (so about 3/8 in there).",
+"Keep the bolts in while welding so the holes stay lined up (anti-spatter on them)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Socket ring SH-118 OD to SH-117",
+"s": "1/4 in fillet, OD all round",
+"n": "1 ring weld"
+},
+{
+"j": "2 pin blocks to the socket ring bore",
+"s": "5/16 in fillet (+ gap where over 1/16 in), both faces",
+"n": "2 blocks"
+},
+{
+"j": "2 pin blocks to SH-117 face",
+"s": "5/16 in fillet",
+"n": "2 blocks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "T15",
+"ph": "T",
+"lane": "H",
+"t": "Clean and inspect the thrust box",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"T14"
+],
+"steps": [
+"Wire-brush, fillet-gauge every weld, mark repairs.",
+"Bolts still run in by hand through both pin blocks into the nuts.",
+"Record the box's end faces flatness (straightedge across SH-104)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "K01",
+"ph": "K",
+"lane": "X",
+"t": "CH-108 and CH-109 weldment plates ordered and on site",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"CH-108: 3/4 in flange \u00d812 (waterjet), 1-1/2 in hub ring \u00d87.125 (waterjet), 1/2 in spigot ring (laser).",
+"CH-109: 1/4 in flange (10.5 OD, 8.661 hole), 1/2 in end disc (8.625 OD, 2.495 hole), laser. DXFs in Documents\\Shamir V2 DXF\\Batch 2 - CH-108 CH-109 weldment parts (Daniel to confirm)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Never ordered. Both have to go to the job shop with the box, so this is on the critical path.",
+"safety": "",
+"eta": "2026-12-28",
+"hold": false,
+"opt": false
+},
+{
+"id": "K02",
+"ph": "K",
+"lane": "H",
+"t": "Cut the CH-109 cup wall from the 8 in pipe",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"R05",
+"S05"
+],
+"steps": [
+"Saw 2.0 in off the 8 NPS Sch 40 pipe (BOM-236). Ends square within 1/32 in. Deburr, grind weld zones bright."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "K03",
+"ph": "K",
+"lane": "H",
+"t": "Prep and fit the CH-108 seal carrier parts",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"K01",
+"S05"
+],
+"steps": [
+"Deburr, degrease, grind weld zones bright on the flange, hub ring and spigot ring.",
+"Stack them concentric (turn a plywood centring plug or use the bolt holes) and clamp."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "K04",
+"ph": "K",
+"lane": "W",
+"t": "Weld the CH-108 seal carrier",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"K03",
+"S25"
+],
+"steps": [
+"Tack at 4 places, check concentric, then weld continuous. It is a water barrier: no pinholes, no stops without overlapping the restart.",
+"Let it cool before unclamping."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "CH-108 hub ring to flange, spigot ring to flange",
+"s": "Continuous fillet, size NOT in the schedule",
+"n": "2 ring welds"
+}
+],
+"flag": "Weld size for CH-108 is not set (build plan open item 10). Get it from Daniel or Sam before welding.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "K05",
+"ph": "K",
+"lane": "H",
+"t": "Fit the CH-109 rear cover parts",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"K01",
+"K02"
+],
+"steps": [
+"Pipe cup through the flange hole (slip fit), end disc on the other end, both concentric, clamp."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "K06",
+"ph": "K",
+"lane": "W",
+"t": "Weld the CH-109 rear cover",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"K05",
+"S25"
+],
+"steps": [
+"Tack, check square, weld continuous both rings. Water and grease barrier: no pinholes."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "CH-109 flange to 8 in pipe cup",
+"s": "Continuous fillet, size NOT in the schedule",
+"n": "1 ring weld"
+},
+{
+"j": "CH-109 end disc to pipe cup",
+"s": "Continuous fillet, size NOT in the schedule",
+"n": "1 ring weld"
+}
+],
+"flag": "Weld size not set (build plan open item 10).",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "K07",
+"ph": "K",
+"lane": "H",
+"t": "Leak-check and send CH-108 and CH-109 to the job shop",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"K04",
+"K06",
+"R07"
+],
+"steps": [
+"Dye-penetrant or bright-light check of every weld for pinholes (no pressure test is possible yet); grind out and re-weld any.",
+"Deliver with RFQ lines 5 and 6 (CH-108 spigot and seal bore turned in one setup; CH-109 3.250 in seal bore and flange face)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "C01",
+"ph": "C",
+"lane": "X",
+"t": "Cutterhead batch 2 ordered and on site (BOM-319, SendCutSend $792.74 cart)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Lam A x2, lam B x1, CH-102 paddle plates x4, CH-114 gussets x4, CH-113 hub rings x8, all 1/2 in A36.",
+"The cart is built but NOT ordered. Sam balked at the price and was shown cheaper options."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Not ordered. Also open: CH-113 hub as 8 laser rings or one turned tube from the job shop (Sam hasn't answered).",
+"safety": "",
+"eta": "2026-12-28",
+"hold": false,
+"opt": false
+},
+{
+"id": "C02",
+"ph": "C",
+"lane": "X",
+"t": "Cutterhead weld sizes set (Daniel / Sam)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Missing from the weld schedule: lamination seams, paddle plates to bar and to each other, gussets, hub stack to bar and paddles, pilot ring CH-112.",
+"The CH-000 v27 weld note says: fill the paddle/gusset/hub-ring gaps with weld to Z 3.5, weld return at the paddle tip (R 7.95), stitch the paddle plate pairs."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Build plan open item 10. The welder needs a size on every joint.",
+"safety": "",
+"eta": "2026-12-28",
+"hold": false,
+"opt": false
+},
+{
+"id": "C03",
+"ph": "C",
+"lane": "H",
+"t": "Receive, mark and prep batch 2",
+"hrs": 2,
+"ppl": 2,
+"dep": [
+"C01",
+"S05"
+],
+"steps": [
+"Count and mark every part. Deburr, degrease, grind weld zones bright on all edges that get welded.",
+"Lam A x2 and lam B: grind the faces that touch only at the seam edges (the faces don't need grinding)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "C04",
+"ph": "C",
+"lane": "H",
+"t": "Stack and clamp the 3 bar laminations",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"C03",
+"F05"
+],
+"steps": [
+"Lam A, A, B in order (B is the rear lamination). Line up the 12 \u00d810.5 mm holes with 3 M10 bolts or pins through the stack; clamp every 4 in with C-clamps so there is no gap between plates.",
+"Feeler the seams: no gap over 0.010 in."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "C05",
+"ph": "C",
+"lane": "W",
+"t": "Weld the lamination seams",
+"hrs": 2.5,
+"ppl": 1,
+"dep": [
+"C04",
+"C02",
+"S25"
+],
+"steps": [
+"Weld the outside seams fully (the CH-101 note: seams fully welded). Short alternating runs on opposite sides to keep the bar flat.",
+"Check flatness of the rear face with the straightedge between runs."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "CH-101 lamination seams (2 seams, full perimeter)",
+"s": "Continuous, size per C02",
+"n": "2 seams"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "C06",
+"ph": "C",
+"lane": "H",
+"t": "Stack the 8 CH-113 hub rings on the mandrel",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"C03",
+"F05"
+],
+"steps": [
+"8 rings on the \u00d85.000 mandrel standing up from the bar's front face centre (hub sits Z -0.5 to 3.5). Clamp the stack down."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "C07",
+"ph": "C",
+"lane": "W",
+"t": "Weld the hub ring stack and stack to bar",
+"hrs": 2,
+"ppl": 1,
+"dep": [
+"C05",
+"C06"
+],
+"steps": [
+"Weld the ring-to-ring seams on the OD (rotate around, short runs), then the stack to the bar.",
+"After cooling, check the ID still slips over a \u00d85.000 gauge (the spindle collar). Welding can shrink it."
+],
+"check": "\u00d85.000 gauge slips through the stack.",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "CH-113 ring-to-ring seams (7) and stack to bar",
+"s": "Size per C02",
+"n": "8 ring welds"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "C08",
+"ph": "C",
+"lane": "H",
+"t": "Fit the 4 paddle plates and 4 gussets on F5",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"C07"
+],
+"steps": [
+"2 paddle plates per arm side by side make each 1 in paddle (y \u00b10.5, R 3.21 to 7.95, up to Z 4.62). Gussets either side (y 0.5 to 1.0).",
+"Square to the bar within 1/2 deg with F5."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "C09",
+"ph": "C",
+"lane": "W",
+"t": "Weld the paddles and gussets",
+"hrs": 3,
+"ppl": 1,
+"dep": [
+"C08"
+],
+"steps": [
+"Stitch each paddle plate pair together.",
+"Paddles and gussets to the bar; fill the gap between paddles, gussets and the hub stack with weld up to Z 3.5 (Sam accepted FoS 1.49 on this).",
+"Weld return around the paddle tip at R 7.95 (it is a hot spot).",
+"Alternate arms to balance heat."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Paddle plate pairs stitched",
+"s": "Size per C02",
+"n": "4 plates"
+},
+{
+"j": "Paddles and gussets to bar",
+"s": "Size per C02",
+"n": "2 arms"
+},
+{
+"j": "Gap fill paddle/gusset/hub to Z 3.5",
+"s": "Fill weld",
+"n": "2 arms"
+},
+{
+"j": "Paddle tip return at R 7.95",
+"s": "Return",
+"n": "2 tips"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "C10",
+"ph": "C",
+"lane": "H",
+"t": "Prep and stack the 16 CH-103 mount-block slices in F6",
+"hrs": 1.5,
+"ppl": 2,
+"dep": [
+"C09",
+"R14",
+"F06"
+],
+"steps": [
+"4 slices per block, 4 blocks, centred at \u00b15.25 and \u00b18.75 in. Slices at block-local x -1.75 to -1.25, -0.5 to 0, 0 to 0.5, 1.25 to 1.75 in; the 0.75 in gaps set with the spacer bar.",
+"Roof flat across all 4 slices: check with a straightedge, or bolt a cutter on as the fixture."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "C11",
+"ph": "C",
+"lane": "W",
+"t": "Weld the 4 mount-block stacks to the bar",
+"hrs": 2.5,
+"ppl": 1,
+"dep": [
+"C10"
+],
+"steps": [
+"Tack, then weld each block: the full 4 in on the two outer faces, and only 1.5 in centred (|y| \u2264 0.75 in) on each of the 4 gap faces, so the welds stay clear of the 27 deg bolt holes."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "CH-103 stacks to bar, outer faces",
+"s": "3/16 in fillet, full 4 in",
+"n": "8 welds"
+},
+{
+"j": "CH-103 stacks to bar, gap faces",
+"s": "3/16 in fillet, 1.5 in centred",
+"n": "16 welds"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "C12",
+"ph": "C",
+"lane": "H",
+"t": "Centre the pilot ring CH-112 on the bar's rear face",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"C11",
+"F05"
+],
+"steps": [
+"Deburr, grind bright. Line up its 12 \u00d810.5 mm holes with the bar holes using 3 M10 bolts, centred with the template."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "C13",
+"ph": "C",
+"lane": "W",
+"t": "Weld the pilot ring CH-112",
+"hrs": 0.7,
+"ppl": 1,
+"dep": [
+"C12"
+],
+"steps": [
+"Short alternating welds around the ring to the bar's rear face."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Pilot ring CH-112 to bar rear face",
+"s": "Size per C02",
+"n": "1 ring"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "C14",
+"ph": "C",
+"lane": "H",
+"t": "Clean, inspect and check the rear face for flatness",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"C13"
+],
+"steps": [
+"Wire-brush, fillet-gauge every weld.",
+"Straightedge and feelers across the rear face over the hub: the head joint must seat flat on the spindle face. If it rocks, grind the high spot or send it for a skim."
+],
+"check": "0.004 in blade does not pass under the straightedge over the hub area.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "C15",
+"ph": "C",
+"lane": "H",
+"t": "Drill and tap the 16 cutter holes at 27 deg",
+"hrs": 4,
+"ppl": 2,
+"dep": [
+"C14",
+"S09"
+],
+"steps": [
+"On the drill press with the bar on a 27 deg angle plate (2 setups of 8), drill 27/64 through the mount-block gaps into the bar and tap 1/2-13, at x = \u00b14.375, \u00b16.125, \u00b17.875, \u00b19.625 in.",
+"Use tapping oil, start the tap square in the press, finish by hand.",
+"Only 8 of the 16 holes are used; tap them all anyway."
+],
+"check": "Each hole takes a 1/2-13 bolt by hand; a cutter sits flat on both seats.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "C16",
+"ph": "C",
+"lane": "H",
+"t": "Drill and tap the 4 wedge holes (1/2-13 through)",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"C14",
+"G06",
+"S09"
+],
+"steps": [
+"At (\u00b12.85, \u00b11.25) in from the bar centre. Clamp the finished wedge in place and use its countersunk holes as a drill guide (spot with a 17/32 bit), then drill 27/64 and tap 1/2-13 through."
+],
+"check": "All 4 FHCS sit flush in the wedge.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "C17",
+"ph": "C",
+"lane": "H",
+"t": "Coat the cutters with anti-stick coating",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Scott Wells' advice for the Bastrop clay. Coat the 8 cutters (4 spares too) except the carbide tip and the seat face."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "No coating product is chosen in the records. Sam to pick one.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "J01",
+"ph": "J",
+"lane": "X",
+"t": "Bored box, spindle CH-106, CH-107, CH-111 back from the job shop",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [
+"B20"
+],
+"steps": [],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "2027-01-04",
+"hold": false,
+"opt": false
+},
+{
+"id": "J02",
+"ph": "J",
+"lane": "X",
+"t": "CH-108 and CH-109 back from the job shop",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [
+"K07"
+],
+"steps": [],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "2027-01-06",
+"hold": false,
+"opt": false
+},
+{
+"id": "J03",
+"ph": "J",
+"lane": "H",
+"t": "Inspect the bored box",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"J01",
+"S06"
+],
+"steps": [
+"250 mm bore at 3 depths and 2 angles (90 deg apart). J7 = 250.000 -0.016 / +0.030 mm (9.8419 to 9.8437 in). Write all 6 readings down.",
+"220 mm rear bore and 252 mm front bore, seal faces clean, no burrs. Tapped holes chased if the shop tapped them."
+],
+"check": "All 6 bore readings inside J7. If not: tell Sam before anything else.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "J04",
+"ph": "J",
+"lane": "H",
+"t": "Protect the bore and machined faces from rust",
+"hrs": 0.2,
+"ppl": 1,
+"dep": [
+"J03"
+],
+"steps": [
+"Wipe a thin film of light oil or grease on the bore and seal faces, cover with plastic. Bare machined steel flash-rusts in days."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "J05",
+"ph": "J",
+"lane": "H",
+"t": "Inspect the spindle, spacer and end plate",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"J01"
+],
+"steps": [
+"Spindle: \u00d8140 n6 seats, \u00d85.000 seal collar, 12 M10 taps 22 mm deep, rear stub and keyseat, no nicks. Compare with the shop's measured sizes on the ticket.",
+"CH-107 width and faces, CH-111 holes vs the 6 tapped holes in the spindle end.",
+"Oil and wrap everything."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "J06",
+"ph": "J",
+"lane": "H",
+"t": "Inspect CH-108 and CH-109 from the shop",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"J02"
+],
+"steps": [
+"CH-108: \u00d86.000 seal bore, spigot, O-ring groove, 12 holes line up with SH-103. CH-109: 3.250 in seal bore, flange flat, 8 holes on \u00d89.75 BC.",
+"Oil and wrap."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "M01",
+"ph": "M",
+"lane": "H",
+"t": "Notch intermediate ring plate 1 at 6 o'clock (approved deviation)",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"R03",
+"S10"
+],
+"steps": [
+"On SH-105 ring 1 (the one at Z 18.23, nearest the bulkhead): plasma a \u00d83.75 in hole centred at (0, -6.92) in (straight below the centre), merged into the centre hole, out to about r 8.8 in. It clears the tubes by about 0.2 in. This lets the 3 in muck hose through.",
+"Grind the cut edge smooth (the hose rubs on it)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Sam approved this notch Dec 17. Ring 2 notch waits on the gearbox decision (D01). Not in the CAD yet.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "M02",
+"ph": "M",
+"lane": "X",
+"t": "Ring 2 notch size decided (waits on gearbox decision)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [
+"D01"
+],
+"steps": [],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Ring 2 (Z 24.94) notch size depends on whether a gearbox is added to the BMK6-1000.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "M03",
+"ph": "M",
+"lane": "H",
+"t": "Notch intermediate ring plate 2 (size from M02)",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"M02",
+"S10"
+],
+"steps": [
+"Same method as M01, at 6 o'clock, size from M02.",
+"If the gearbox decision comes after the frame is welded, cut it in place with the hand plasma: shield the tubes and wiring with a steel plate, grind the edge smooth."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "M04",
+"ph": "M",
+"lane": "H",
+"t": "Prep the ring plates",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"M01",
+"R14",
+"S05"
+],
+"steps": [
+"Flap disc (60-80 grit) to bright metal 1 in back from every weld line, both sides. Mill scale, laser oxide, paint and oil all cause porosity. At the 8 tube notches on both faces."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "M05",
+"ph": "M",
+"lane": "H",
+"t": "Frame fit-up on F4: thrust box down, tubes, ring plates",
+"hrs": 2,
+"ppl": 3,
+"dep": [
+"T15",
+"J04",
+"M04",
+"F04",
+"R12",
+"R09"
+],
+"steps": [
+"Thrust box face down on F4 (SH-104 up). The socket ring and pin blocks stick out 3 in below SH-117, so set the box on 4 steel blocks under the SH-117 rim (all the same height, checked flat), not on the ring.",
+"Stand tubes 1-8 on SH-104 at their clocks, UP ends up.",
+"Set the 2 ring plates on the F4 spacers at their stations, tubes in the notches. Ring 1 (notched) is nearest the bulkhead box; both notches at 6 o'clock.",
+"Lower the bulkhead box (rear plate down, onto the tubes) with the hoist or 4 people. The outtake (6 o'clock) lines up with the ring notches."
+],
+"check": "Box-to-box concentric within 1/32 in at 4 clocks (plumb line or laser). Tubes plumb.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "M06",
+"ph": "M",
+"lane": "H",
+"t": "Shim the frame tubes (0.006 in)",
+"hrs": 2,
+"ppl": 2,
+"dep": [
+"M05",
+"S06"
+],
+"steps": [
+"Feeler each tube's top end at all 4 sides. Record.",
+"Shim between each short tube and the bulkhead rear plate: full 2 x 2 in pads, a 16 ga skin offcut as the bulk layer for gaps over 0.060 in.",
+"Re-check: a 0.006 in blade must not enter anywhere."
+],
+"check": "0.006 in blade does not enter at any tube end.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "M07",
+"ph": "M",
+"lane": "W",
+"t": "Tack the frame tubes",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"M06",
+"S25"
+],
+"steps": [
+"Tacks: 3/4 to 1 in long, same wire and settings as the final weld, ground at the ends (feather) so the final pass blends over them.",
+"Top and bottom ends, 2 tacks on opposite flats per end, opposite pairs 1-5, 3-7, 2-6, 4-8."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Tubes SH-101 to SH-104 and SH-112",
+"s": "Tacks only",
+"n": "32 tacks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "M08",
+"ph": "M",
+"lane": "H",
+"t": "Re-feeler the tubes after tacking",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"M07"
+],
+"steps": [
+"If any gap opened past 0.006 in: break the tack, re-shim, re-tack."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "M09",
+"ph": "M",
+"lane": "W",
+"t": "Weld tubes 1 and 5, both ends",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"M08"
+],
+"steps": [
+"All round at the top end and the bottom end of each tube, alternating top and bottom.",
+"Where a shim stack leaves an edge gap over 1/16 in, add the gap to the fillet leg.",
+"Let the joint cool to hand-warm before the next weld in the sequence.",
+"Check concentricity at 4 clocks after this pair."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Tubes 1 and 5 to SH-104 and SH-112",
+"s": "3/16 in fillet, all round",
+"n": "4 ends x 8 in"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "M10",
+"ph": "M",
+"lane": "W",
+"t": "Weld tubes 3 and 7, both ends",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"M09"
+],
+"steps": [
+"All round at the top end and the bottom end of each tube, alternating top and bottom.",
+"Where a shim stack leaves an edge gap over 1/16 in, add the gap to the fillet leg.",
+"Let the joint cool to hand-warm before the next weld in the sequence.",
+"Check concentricity at 4 clocks after this pair."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Tubes 3 and 7 to SH-104 and SH-112",
+"s": "3/16 in fillet, all round",
+"n": "4 ends x 8 in"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "M11",
+"ph": "M",
+"lane": "W",
+"t": "Weld tubes 2 and 6, both ends",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"M10"
+],
+"steps": [
+"All round at the top end and the bottom end of each tube, alternating top and bottom.",
+"Where a shim stack leaves an edge gap over 1/16 in, add the gap to the fillet leg.",
+"Let the joint cool to hand-warm before the next weld in the sequence.",
+"Check concentricity at 4 clocks after this pair."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Tubes 2 and 6 to SH-104 and SH-112",
+"s": "3/16 in fillet, all round",
+"n": "4 ends x 8 in"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "M12",
+"ph": "M",
+"lane": "W",
+"t": "Weld tubes 4 and 8, both ends",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"M11"
+],
+"steps": [
+"All round at the top end and the bottom end of each tube, alternating top and bottom.",
+"Where a shim stack leaves an edge gap over 1/16 in, add the gap to the fillet leg.",
+"Let the joint cool to hand-warm before the next weld in the sequence.",
+"Check concentricity at 4 clocks after this pair."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Tubes 4 and 8 to SH-104 and SH-112",
+"s": "3/16 in fillet, all round",
+"n": "4 ends x 8 in"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "M13",
+"ph": "M",
+"lane": "W",
+"t": "Weld the 2 intermediate ring plates to the tubes",
+"hrs": 2.5,
+"ppl": 1,
+"dep": [
+"M12"
+],
+"steps": [
+"Each ring plate to each tube, both faces of the plate, in opposite pairs."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Ring plates SH-105 x2 to 8 tubes",
+"s": "3/16 in fillet, both faces",
+"n": "32 joints"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "M14",
+"ph": "M",
+"lane": "H",
+"t": "Clean and inspect the frame welds",
+"hrs": 1.5,
+"ppl": 2,
+"dep": [
+"M13"
+],
+"steps": [
+"Wire-brush, fillet-gauge every weld, mark repairs."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "M15",
+"ph": "M",
+"lane": "H",
+"t": "Hold point: re-check the 250 mm bore after frame welding",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"M14"
+],
+"steps": [
+"Same 6 readings as J03."
+],
+"check": "Still inside J7. If it moved out, the whole frame goes back to the job shop: tell Sam.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "A01",
+"ph": "A",
+"lane": "H",
+"t": "Clean everything for the bearing assembly",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"J05",
+"M15",
+"S07"
+],
+"steps": [
+"Do NOT wash the new Koyo bearings: their preservative is compatible with grease.",
+"Clean the spindle seats, collar, CH-107, CH-111 and the box bore with solvent and lint-free rags. Stone off any nick.",
+"Work on a clean bench covered with paper. No grinding nearby while bearings are open."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "A02",
+"ph": "A",
+"lane": "H",
+"t": "Measure the bearing bay and pick the rear-cup shim",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"A01"
+],
+"steps": [
+"The two cups butt each other in the bore. The carrier spigot clamps the front cup and the rear cup must bear on the rear plate.",
+"On the real box: measure from the rear-plate shoulder to the front-plate face through the bore, subtract the two cup widths and the spigot length. The difference is the shim behind the rear cup (the CAD shows about 2.1 mm, because the struts are 4.65 not 4.567 in).",
+"Write it down. Make the shim as a full ring from shim stock (or the 16 ga spacer rings in BOM notes)."
+],
+"check": "Shim number recorded. With the carrier bolted later there must be NO gap behind the rear cup.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "A03",
+"ph": "A",
+"lane": "H",
+"t": "Bench: heat and fit the front cone on the spindle",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"A01",
+"S06"
+],
+"steps": [
+"The cones go on from the REAR (stub) end: the \u00d8160 mm shoulder is at the FRONT of the seats.",
+"Heat the front cone DRY on the hot plates to about 90 C (195 F). Check with a temp stick or IR thermometer. NEVER over 120 C.",
+"Slide it on in one go until it hits the shoulder. Hold it there with a drift for 1 minute while it grips (it pulls away as it cools if you let go)."
+],
+"check": "After cooling, 0.0015 in feeler does not enter between cone and shoulder.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "Heat-proof gloves. The cone is 90 C.",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "A04",
+"ph": "A",
+"lane": "H",
+"t": "Bench: cone spacer CH-107 and the rear cone",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"A03"
+],
+"steps": [
+"Slide CH-107 on against the front cone.",
+"Heat the rear cone dry to about 90 C, slide it on against the spacer, hold until it grips."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "A05",
+"ph": "A",
+"lane": "H",
+"t": "Bench: bolt the end plate CH-111",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"A04",
+"S08"
+],
+"steps": [
+"Only when both cones are back to room temperature.",
+"6 x 1/2-13 x 1-3/4 SHCS Gr 8, blue threadlocker, criss-cross in 3 stages. CH-111 clamps the cone stack (the stack is 1.5 mm longer than the seat on purpose)."
+],
+"check": "Cones and spacer tight: 0.0015 in feeler does not enter at any joint.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "No torque values are in the records. Standard Gr 8 1/2-13 into steel is about 75-90 ft-lb oiled; confirm with Sam/Daniel.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "A06",
+"ph": "A",
+"lane": "H",
+"t": "Grease-pack both cones",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"A05",
+"S07"
+],
+"steps": [
+"Hand-pack: press grease into the wide end of each roller cage with your palm until it comes out the small end, all the way round.",
+"Wipe a thin film on the roller faces. Keep the spindle covered until it goes in."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Grease grade not set in the design (see S07).",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "A07",
+"ph": "A",
+"lane": "H",
+"t": "Bench: transfer-drill the cutterhead to the spindle face",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"A05",
+"C15",
+"C16"
+],
+"steps": [
+"Clamp the cutterhead (pilot ring on the \u00d876 pilot) to the spindle front face, line up the holes.",
+"Run a \u00d810.5 mm (0.413 'Z') drill through the bar stack and pilot ring at each of the 12 holes so every M10 bolt passes freely into the spindle taps.",
+"Trial-bolt with 12 M10 x 60, then take the head OFF again: it can't go on until the spindle, cups and carrier are in."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "A08",
+"ph": "A",
+"lane": "H",
+"t": "Rear cup into the bore from the FRONT, onto the shim",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"A02",
+"J04"
+],
+"steps": [
+"Chill the cup in a freezer overnight if possible.",
+"Lay the measured shim ring on the rear-plate shoulder. Thin film of oil on the cup OD.",
+"Push the cup in from the FRONT through the 252 mm front bore (the 220 mm rear bore is too small). Tap evenly round the face with a soft drift (brass or aluminium), never one spot."
+],
+"check": "0.0015 in feeler does not enter behind the cup anywhere.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "A09",
+"ph": "A",
+"lane": "H",
+"t": "Spindle into the box from the front",
+"hrs": 1,
+"ppl": 3,
+"dep": [
+"A08",
+"A06",
+"S11"
+],
+"steps": [
+"Lift with the hoist (about 100 lb with cones). The box sits rear plate down or on its side so the spindle goes in level.",
+"The rollers (\u00d8234 mm) clear the 250 mm bore: guide it slowly so the rollers don't hit the bore edge. The stub comes out through the 220 mm rear bore into the drive bay."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "A10",
+"ph": "A",
+"lane": "H",
+"t": "Front cup in from the front",
+"hrs": 0.5,
+"ppl": 2,
+"dep": [
+"A09"
+],
+"steps": [
+"Fill the space between the two cones about half full of grease first.",
+"Push the front cup in over the front cone until it touches the rear cup."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "A11",
+"ph": "A",
+"lane": "H",
+"t": "Seal carrier: seals, grease, O-ring, bolt down",
+"hrs": 1.5,
+"ppl": 2,
+"dep": [
+"A10",
+"J06",
+"S08"
+],
+"steps": [
+"Press the two 5 x 6 in lip seals into CH-108, lips facing the MUCK (front) side. Press evenly with a flat plate, never hammer the seal face.",
+"Fill the space between the two seals with grease. Grease the seal lips.",
+"O-ring AS568-274 into the flange groove with a dab of grease.",
+"Slide the carrier over the \u00d85.000 collar from the front (wrap any sharp edge with tape so the lips don't cut).",
+"12 x 3/8-16 x 1-1/8 SHCS Gr 8, criss-cross in 3 stages."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "No torque value in the records. Typical Gr 8 3/8-16 into 1/2 in steel taps: about 30 ft-lb; confirm.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "A12",
+"ph": "A",
+"lane": "H",
+"t": "Check end play and fix the shim if needed",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"A11"
+],
+"steps": [
+"Dial indicator on the spindle face. Push and pull the spindle hard (bar through the head bolt holes). Turn by hand: it must turn smoothly with no tight spots.",
+"Too tight or too loose: carrier off, change the shim behind the rear cup, repeat."
+],
+"check": "End play within the target, smooth rotation.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "No end-play target is in the records. For a slow tapered pair, 0 to 0.002 in (0 to 0.05 mm) is a common target; Sam/Daniel to confirm.",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "A13",
+"ph": "A",
+"lane": "H",
+"t": "Rear cover, rear seal and grease fill (from the drive bay)",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"A12",
+"J06"
+],
+"steps": [
+"Press the 2.5 x 3.25 in lip seal into CH-109, lip facing IN (toward the bearing, to hold grease). Grease the lip.",
+"Cut a 1/32 in gasket with the 8 holes. Fill the cover cup with grease.",
+"Tape the stub keyway so it can't cut the seal, slide the cover over the stub, bolt to SH-112 with 8 x 1/4-20 x 5/8 SHCS, criss-cross."
+],
+"check": "Must be done BEFORE the motor mount and skin, which block these bolts.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "1/4-20 torque not in the records (about 8 ft-lb into steel taps is typical).",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "A14",
+"ph": "A",
+"lane": "H",
+"t": "Duckbill valve into the breather stub",
+"hrs": 0.2,
+"ppl": 1,
+"dep": [
+"B20",
+"J01"
+],
+"steps": [
+"From the drive bay. Air leaves the chamber through it, so the BILL points DOWNSTREAM, toward the drive bay. Follow the valve's flow arrow.",
+"The parts card says 'bill toward the chamber': that would block the breather. Check the arrow."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "BOM-151 duckbill is 'Needs sourcing'. Orientation conflict noted above.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "A15",
+"ph": "A",
+"lane": "H",
+"t": "Cutterhead onto the spindle",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"A13",
+"A07",
+"S08"
+],
+"steps": [
+"Seal carrier must already be on: the arms cover its bolts.",
+"Pilot ring over the \u00d876 pilot. 12 x M10 x 60 SHCS 12.9 with blue threadlocker, star pattern in 3 stages."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "No torque value in the records. A typical M10 12.9 value is about 60 ft-lb (80 N\u00b7m); confirm.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "A16",
+"ph": "A",
+"lane": "H",
+"t": "Bolt the centre wedge",
+"hrs": 0.3,
+"ppl": 1,
+"dep": [
+"A15",
+"C16"
+],
+"steps": [
+"4 x 1/2-13 x 1-1/2 FHCS with blue threadlocker. It covers the head bolts, so it always comes off FIRST."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "A17",
+"ph": "A",
+"lane": "H",
+"t": "Bolt on the 8 cutters",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"A16",
+"C17"
+],
+"steps": [
+"Anti-seize on the 8 cutter bolts (1/2-13 x 1-3/4 + F436 washers): they come off for cutter changes.",
+"Two cutters per block, one for each rotation direction."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "BOM-039/040 cutter bolts are 'Needs sourcing'.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "D01",
+"ph": "D",
+"lane": "X",
+"t": "Gearbox decision and coupler (BOM-053 on hold)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Sam put the 8020 coupler on hold Dec 17: a gearbox may be added to the BMK6-1000. That changes the coupler, the mount and the ring 2 notch."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "On hold. Motor mount, coupling, hoses and the skin all wait on this.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "D02",
+"ph": "D",
+"lane": "X",
+"t": "Motor mount plate and brackets designed, BOM lines added",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [
+"D01"
+],
+"steps": [],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "D03",
+"ph": "D",
+"lane": "H",
+"t": "Cut and prep the 4 motor-mount angle brackets",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"D02",
+"S05"
+],
+"steps": [
+"Current draft: 4 angles 3 x 2 x 1/4 x 2 in at 22.5, 112.5, 202.5, 292.5 deg on the tube inner faces. Use the final design."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "D04",
+"ph": "D",
+"lane": "W",
+"t": "Weld the motor-mount brackets to the frame tubes",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"D03",
+"M15"
+],
+"steps": [
+"Bolt the mount plate to the brackets loosely, line the plate up to the spindle with a dial indicator, then tack and weld the brackets."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "4 angle brackets to frame tube inner faces",
+"s": "Size per the final design",
+"n": "4 brackets"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "D05",
+"ph": "D",
+"lane": "H",
+"t": "Coupling, mount plate and motor in",
+"hrs": 3,
+"ppl": 3,
+"dep": [
+"D04",
+"A13"
+],
+"steps": [
+"Coupling hub on the spindle stub (key, set screw with threadlocker), mount plate, motor through the 13.5 in ring-plate holes, coupling chain, chain grease."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "D06",
+"ph": "D",
+"lane": "X",
+"t": "Hydraulic hoses and fittings (BOM-055), HPU power-on (480 V, BOM-202)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "2027-01-04",
+"hold": false,
+"opt": false
+},
+{
+"id": "D07",
+"ph": "D",
+"lane": "H",
+"t": "Run the motor hoses and the water, breather and pressure lines",
+"hrs": 3,
+"ppl": 2,
+"dep": [
+"D05",
+"D06"
+],
+"steps": [
+"PTFE paste on NPT threads (not on JIC/ORB seal faces).",
+"3 in muck hose through the ring notches to the outtake stub. Nozzle and pressure-port lines. Breather line.",
+"Leak-check every fitting at pressure before the skin goes on."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "Z01",
+"ph": "Z",
+"lane": "X",
+"t": "2.00 in front-ring cut added to the Cierra order (or cut in the lab from the drop)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"After 14 x 18 in and 1 x 3 in, about 9 in of the 22 ft stick is left: enough for the 2 in ring.",
+"If Cierra can't add it: cut it in the lab from the drop with the plasma and grind the faces square."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Sam's Dec 17 pick. Someone has to ask Cierra.",
+"safety": "",
+"eta": "2027-01-04",
+"hold": false,
+"opt": false
+},
+{
+"id": "Z02",
+"ph": "Z",
+"lane": "H",
+"t": "Prep the pipe front ring SH-107",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"Z01",
+"S05"
+],
+"steps": [
+"Ring 20.00 OD x 2.00 long. Ends square within 1/32 in.",
+"Grind the inside FRONT edge to a 0.3 in x 45 deg bevel all round (the cutting edge).",
+"Deburr. Mark 12 o'clock and the 2 runner tap spots at 6 o'clock \u00b122.5 deg."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "Z03",
+"ph": "Z",
+"lane": "H",
+"t": "Trim 2 in off the front edge of both skin blanks",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"R02",
+"S05"
+],
+"steps": [
+"With the pipe front ring, the skin starts at Z 2 and butts the ring, so each 35.5 in blank becomes 33.5 in along the machine axis. Trim the FRONT edge before the panels go to the roller.",
+"Deburr."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Part of Sam's Dec 17 pipe-ring pick. Do before Z04.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "Z04",
+"ph": "Z",
+"lane": "X",
+"t": "Skin panels rolled to R 10 in (outside roller: no shop found yet)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [
+"Z03"
+],
+"steps": [
+"Accept the short flat at the seam (Sam, Dec 16). Check each panel against the F7 template on return."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Build plan open item 11: no roller found.",
+"safety": "",
+"eta": "2027-01-06",
+"hold": false,
+"opt": false
+},
+{
+"id": "Z05",
+"ph": "Z",
+"lane": "H",
+"t": "Prep the sled runners SH-120",
+"hrs": 2,
+"ppl": 1,
+"dep": [
+"R13",
+"S09"
+],
+"steps": [
+"Countersink the 7 holes in each runner by hand, 82 deg, so a 1/4-20 FHCS sits flush or just below.",
+"Grind the 45 deg x 0.375 in lead chamfer at the FRONT end of the outer face to a scribed line."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "Z06",
+"ph": "Z",
+"lane": "X",
+"t": "How the pipe front ring is held to the shell: confirmed by Sam",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"In the working CAD only the skin and the 2 runners tie the ring to the bulkhead (no tubes in the Z 2-6 bay), and the 8 skin screws into the ring were removed.",
+"Decide: runner screws only, add skin screws back, or weld the ring to something."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Open: the CAD change of Dec 16 leaves the front ring held by 2 runner screws. Needs Sam's call before Z08.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "Z07",
+"ph": "Z",
+"lane": "H",
+"t": "Final drive-bay check before closing",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"A13",
+"A14",
+"D07"
+],
+"steps": [
+"Rear cover bolts tight, duckbill in, motor and coupling done, every hose and line leak-free at pressure. Once the skin is on, the drive bay is only reachable through the 13.5 in hole."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "Z08",
+"ph": "Z",
+"lane": "H",
+"t": "Fit the skin, match-drill and tap",
+"hrs": 5,
+"ppl": 3,
+"dep": [
+"Z07",
+"Z04",
+"Z02",
+"Z06",
+"M15"
+],
+"steps": [
+"Set the front ring in place at Z 0 to 2. Sealant on the ring's rear edge where the skin butts it.",
+"Washers (SH-121) as spacers on the tube and strut faces, then the two rolled panels, plain 1 in lap at the seam with EPDM gasket tape on the lap, outer panel over the under panel.",
+"Strap the panels down. Drill \u00d80.201 (#7) through the skin into the tubes and struts at every screw station in the CAD (38 places).",
+"Take the skin off, open the skin holes to \u00d80.266, tap 1/4-20 by hand into the tube and strut walls with tapping oil, deburr.",
+"Refit and screw down with 1/4-20 x 1/2 BHCS over the washers."
+],
+"check": "Panels match F7; every screw tight; lap gasket continuous.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "Z09",
+"ph": "Z",
+"lane": "H",
+"t": "Fit the sled runners over the skin",
+"hrs": 2,
+"ppl": 2,
+"dep": [
+"Z08",
+"Z05"
+],
+"steps": [
+"Runners on the 2 invert tube lines (4 and 5: 157.5 and 202.5 deg), front chamfer forward.",
+"Clamp, drill \u00d80.201 through each runner hole into the tubes, struts and front ring (at Z 1.75 through the 0.375 in pipe wall). Tap 1/4-20.",
+"1/4-20 x 1 FHCS with blue threadlocker."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "X01",
+"ph": "X",
+"lane": "X",
+"t": "Thrust cylinders on site and plumbed (BOM-056, Bailey)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "2027-01-08",
+"hold": false,
+"opt": false
+},
+{
+"id": "X02",
+"ph": "X",
+"lane": "H",
+"t": "Pre-test check: every bolt marked and torqued",
+"hrs": 1,
+"ppl": 1,
+"dep": [
+"A17",
+"Z09"
+],
+"steps": [
+"Walk every bolted joint. Paint-mark each bolt head across the joint after torque check (shows if it turns later)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "X03",
+"ph": "X",
+"lane": "H",
+"t": "Dry test 1: spin",
+"hrs": 3,
+"ppl": 3,
+"dep": [
+"X02",
+"D07"
+],
+"steps": [
+"Spin the cutterhead both directions at low flow. Listen for rubbing; watch the bearing area temperature (IR) every 10 min; check the seals for weeping."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "X04",
+"ph": "X",
+"lane": "H",
+"t": "Dry test 2: thrust dead-head at the 1,700 psi relief",
+"hrs": 3,
+"ppl": 3,
+"dep": [
+"X03",
+"X01"
+],
+"steps": [
+"Each cylinder to the 1,700 psi relief (593.9 kN cap). Step 25 / 50 / 75 / 100 %, hold 1 minute each. This is the frame proof load: it seats the shimmed tube ends.",
+"Verify the 50 bar retract relief; do NOT load-test retraction."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "The lab stop is only rated 60 bar, so the dry test proof-loads to about half the cap unless the Bailey cylinders are used (frame shim doc).",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "X05",
+"ph": "X",
+"lane": "H",
+"t": "Dry test 3: torque reaction",
+"hrs": 2,
+"ppl": 3,
+"dep": [
+"X04"
+],
+"steps": [],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "X06",
+"ph": "X",
+"lane": "H",
+"t": "Dry test 4: conditioning flow",
+"hrs": 2,
+"ppl": 2,
+"dep": [
+"X03"
+],
+"steps": [
+"Run water through the 4 nozzles, the intake-jet lateral and the breather flush port. Check flow and leaks. Add the detergent additive with ACP-214 per Scott Wells."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "X07",
+"ph": "X",
+"lane": "H",
+"t": "Dry test 5: E-stop",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"X03"
+],
+"steps": [],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "X08",
+"ph": "X",
+"lane": "H",
+"t": "After the tests: inspect welds and re-gauge the bore",
+"hrs": 2,
+"ppl": 2,
+"dep": [
+"X04",
+"X05",
+"X06",
+"X07"
+],
+"steps": [
+"Look over all 16 tube-end welds, all strut welds and the pin-block welds for cracks (dye penetrant if available).",
+"Re-gauge the 250 mm bore.",
+"Gate W3: log the tests, write the punch list."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": true,
+"opt": false
+},
+{
+"id": "P01",
+"ph": "P",
+"lane": "H",
+"t": "Saw 56 pipe pin blocks",
+"hrs": 4,
+"ppl": 1,
+"dep": [
+"R04",
+"S05"
+],
+"steps": [
+"2-1/2 in square A36 bar (BOM-230) to 2.50 in long, 56 pieces (14 pipes x 4). Deburr, grind bright."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "P02",
+"ph": "P",
+"lane": "H",
+"t": "Drill the 28 front (clearance) blocks \u00d81.3125",
+"hrs": 5,
+"ppl": 1,
+"dep": [
+"P01",
+"S09"
+],
+"steps": [
+"Mag drill or drill press, annular cutter. Hole 1.019 in from the inner face."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "P03",
+"ph": "P",
+"lane": "H",
+"t": "Make the 28 rear blocks' thread (match the socket-ring pick)",
+"hrs": 6,
+"ppl": 1,
+"dep": [
+"P01",
+"S09"
+],
+"steps": [
+"The PJ-101 card says tap the rear pair 1-1/4-7. Sam picked nuts for the socket ring; check with Sam whether the pipes follow the same nut approach before drilling."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Pipe rear blocks: tapped 1-1/4-7 or clearance + nut? Not decided for the pipes.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "P04",
+"ph": "P",
+"lane": "H",
+"t": "Build jig F8 (pin-block jig)",
+"hrs": 3,
+"ppl": 1,
+"dep": [
+"S10"
+],
+"steps": [
+"Plate with 2 pins at R 8.3125 in, 180 deg apart, locating on the pipe end."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "P05",
+"ph": "P",
+"lane": "H",
+"t": "Glue a 1/4 in MDF packer on each pipe joint (BOM-242)",
+"hrs": 2,
+"ppl": 1,
+"dep": [
+"T11"
+],
+"steps": [],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "P101",
+"ph": "P",
+"lane": "W",
+"t": "Pipe 1: weld the 4 pin blocks",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"P02",
+"P03",
+"P04",
+"T11"
+],
+"steps": [
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Pipe 1: 4 pin blocks to pipe bore",
+"s": "3/8 in fillet, all round (2 passes)",
+"n": "4 blocks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "P102",
+"ph": "P",
+"lane": "W",
+"t": "Pipe 2: weld the 4 pin blocks",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"P101"
+],
+"steps": [
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Pipe 2: 4 pin blocks to pipe bore",
+"s": "3/8 in fillet, all round (2 passes)",
+"n": "4 blocks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "P103",
+"ph": "P",
+"lane": "W",
+"t": "Pipe 3: weld the 4 pin blocks",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"P102"
+],
+"steps": [
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Pipe 3: 4 pin blocks to pipe bore",
+"s": "3/8 in fillet, all round (2 passes)",
+"n": "4 blocks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "P104",
+"ph": "P",
+"lane": "W",
+"t": "Pipe 4: weld the 4 pin blocks",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"P103"
+],
+"steps": [
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Pipe 4: 4 pin blocks to pipe bore",
+"s": "3/8 in fillet, all round (2 passes)",
+"n": "4 blocks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "P105",
+"ph": "P",
+"lane": "W",
+"t": "Pipe 5: weld the 4 pin blocks",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"P104"
+],
+"steps": [
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Pipe 5: 4 pin blocks to pipe bore",
+"s": "3/8 in fillet, all round (2 passes)",
+"n": "4 blocks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "P106",
+"ph": "P",
+"lane": "W",
+"t": "Pipe 6: weld the 4 pin blocks",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"P105"
+],
+"steps": [
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Pipe 6: 4 pin blocks to pipe bore",
+"s": "3/8 in fillet, all round (2 passes)",
+"n": "4 blocks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "P107",
+"ph": "P",
+"lane": "W",
+"t": "Pipe 7: weld the 4 pin blocks",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"P106"
+],
+"steps": [
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Pipe 7: 4 pin blocks to pipe bore",
+"s": "3/8 in fillet, all round (2 passes)",
+"n": "4 blocks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "P108",
+"ph": "P",
+"lane": "W",
+"t": "Pipe 8: weld the 4 pin blocks",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"P107"
+],
+"steps": [
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Pipe 8: 4 pin blocks to pipe bore",
+"s": "3/8 in fillet, all round (2 passes)",
+"n": "4 blocks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "P109",
+"ph": "P",
+"lane": "W",
+"t": "Pipe 9: weld the 4 pin blocks",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"P108"
+],
+"steps": [
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Pipe 9: 4 pin blocks to pipe bore",
+"s": "3/8 in fillet, all round (2 passes)",
+"n": "4 blocks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "P110",
+"ph": "P",
+"lane": "W",
+"t": "Pipe 10: weld the 4 pin blocks",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"P109"
+],
+"steps": [
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Pipe 10: 4 pin blocks to pipe bore",
+"s": "3/8 in fillet, all round (2 passes)",
+"n": "4 blocks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "P111",
+"ph": "P",
+"lane": "W",
+"t": "Pipe 11: weld the 4 pin blocks",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"P110"
+],
+"steps": [
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Pipe 11: 4 pin blocks to pipe bore",
+"s": "3/8 in fillet, all round (2 passes)",
+"n": "4 blocks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "P112",
+"ph": "P",
+"lane": "W",
+"t": "Pipe 12: weld the 4 pin blocks",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"P111"
+],
+"steps": [
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Pipe 12: 4 pin blocks to pipe bore",
+"s": "3/8 in fillet, all round (2 passes)",
+"n": "4 blocks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "P113",
+"ph": "P",
+"lane": "W",
+"t": "Pipe 13: weld the 4 pin blocks",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"P112"
+],
+"steps": [
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Pipe 13: 4 pin blocks to pipe bore",
+"s": "3/8 in fillet, all round (2 passes)",
+"n": "4 blocks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "P114",
+"ph": "P",
+"lane": "W",
+"t": "Pipe 14: weld the 4 pin blocks",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"P113"
+],
+"steps": [
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Pipe 14: 4 pin blocks to pipe bore",
+"s": "3/8 in fillet, all round (2 passes)",
+"n": "4 blocks"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+}
+]
+}

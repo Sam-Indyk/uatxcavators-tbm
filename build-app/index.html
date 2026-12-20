@@ -3,39 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shamir V2 build: what to do next</title>
+<title>Shamir V2 build</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23f26b1d'/><circle cx='16' cy='16' r='6' fill='%23fff'/></svg>">
 <link rel="stylesheet" href="css/app.css">
-<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/controls/OrbitControls.js":"./vendor/three/OrbitControls.js"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/controls/OrbitControls.js":"./vendor/three/OrbitControls.js","three/addons/environments/RoomEnvironment.js":"./vendor/three/RoomEnvironment.js"}}</script>
 </head>
 <body>
-<div class="banner" id="banner" hidden></div>
-<header><div class="in">
- <div class="hrow"><h1>Shamir V2 build: what to do next</h1><span id="sync" class="sync">…</span><button id="gear" class="gear" title="Your name and the shared sheet link">⚙</button></div>
- <p class="sub">Every build job on the 3D model. One welder, many free hands: the Now tab shows who can do what at the same time. Tap the square to mark a job done; the next jobs unlock by themselves.</p>
- <div class="metro" id="metro"></div>
- <div class="kp" id="kp"></div>
-</div>
-<nav id="nav">
- <button data-v="now" class="on">Now</button>
- <button data-v="job">3D jobs</button>
- <button data-v="welder">Welder queue</button>
- <button data-v="all">All jobs</button>
- <button data-v="welds">Weld list</button>
- <button data-v="waiting">Waiting on</button>
- <button data-v="dates">Dates</button>
- <button data-v="parts">Every part</button>
- <button data-v="open">Open questions</button>
-</nav>
+<header id="top">
+ <div class="brand"><span class="logo"></span><div><b>Shamir V2</b><span>UATXcavators build</span></div></div>
+ <nav id="nav">
+  <button data-v="build" class="on"><i>◆</i>Build</button>
+  <button data-v="now"><i>●</i>Today</button>
+  <button data-v="all"><i>☰</i>Jobs</button>
+  <button data-v="plan"><i>▤</i>Plan</button>
+  <button data-v="parts"><i>⬡</i>Parts</button>
+ </nav>
+ <div class="hstat" id="hstat"></div>
+ <span id="sync" class="sync">…</span>
+ <button id="gear" class="gear" title="Your name and the shared sheet link" aria-label="Settings">⚙</button>
 </header>
-<main id="main"><p class="mut">Loading the job list and the 3D model…</p></main>
-<div id="work" hidden>
+<div class="banner" id="banner" hidden></div>
+<main id="main" hidden><p class="mut">Loading…</p></main>
+<div id="work">
  <aside id="left"></aside>
  <section id="stagewrap">
-  <div id="stage"><canvas id="c"></canvas><div id="loading">Loading the Fusion model…</div><div id="tip" hidden></div>
-   <div id="tools"><button class="btn" id="fit">Fit view</button></div>
+  <div id="stage"><canvas id="c"></canvas>
+   <div id="loading"><div class="spin"></div>Loading the Fusion model…</div>
+   <div id="tip" hidden></div>
+   <div id="hud"></div>
+   <div id="tools"><button class="btn ghost" id="fit" title="Fit the view">⤢ Fit</button></div>
+   <div id="buildbar" hidden></div>
   </div>
   <div id="playbar" hidden>
-   <div class="pbrow"><button class="btn" id="prevJob" title="Previous job">⏮</button><button class="btn" id="pp" title="Play / pause">❚❚</button><button class="btn" id="restart" title="Start over">↺</button><button class="btn" id="nextJob" title="Next job">⏭</button>
+   <div class="pbrow"><button class="btn icon" id="prevJob" title="Previous job">⏮</button><button class="btn icon pri" id="pp" title="Play / pause">❚❚</button><button class="btn icon" id="restart" title="Start over">↺</button><button class="btn icon" id="nextJob" title="Next job">⏭</button>
     <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Animation position"><select id="spd" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><span id="sublab" class="mut"></span></div>
    <div id="steps"></div>
   </div>

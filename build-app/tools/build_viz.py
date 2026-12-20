@@ -13,6 +13,14 @@ from geom import Model, circle, order_path
 
 ROOT = os.path.dirname(HERE)
 M = Model(os.path.join(ROOT, 'data/parts.json'), os.path.join(ROOT, 'data/mesh.bin'))
+# Dec 20 no-lathe redesign: parts that left the model map to their nearest replacement so the
+# (held) jobs that name them still show something. Replace those jobs when the new ones arrive.
+ALIAS = {'SH-115': ['BOX-SLEEVE', 'SEAT-BOX'], 'CH-107': ['SP-BR'], 'CH-111': ['SP-BR'], 'KOYO-CONE': ['KOYO-23228'],
+         'KOYO-CUP': ['SEAT-FRONT', 'SEAT-REAR'], 'CH-108': ['RETAINER-F'], 'CH-109': ['SEAL-CAP', 'SEAL-LIP'],
+         'SEAL-5': ['SEAL-140'], 'ORING': ['SEAL-140'], 'SEAL-25': ['SEAL-140'], 'CH-112': ['CH-113']}
+for _old, _new in ALIAS.items():
+    if _old not in M.by_key:
+        M.by_key[_old] = sorted(i for k in _new for i in M.by_key.get(k, []))
 # stand-ins for parts not in the CAD get the indices the web viewer gives them (after the CAD bodies)
 _n = len(M.bodies)
 for k in ['COUPLING', 'MOUNT', 'MOTOR']:
@@ -265,8 +273,8 @@ J('B20', BOX, [simple('transport', BOX, label='To the job shop for the 250 mm bo
 # G: wedge
 J('G01', 'CH-110@Blade', [simple('deliver', 'CH-110@Blade', label='1/2 in AR400 plate')])
 J('G02', 'CH-110@Blade', [plasma(blade_outline, label='Plasma the blade profile'), edges('CH-110@Blade', label='Hard wheel: 4 edge chamfers', t='grind')])
-J('G03', 'CH-110@layer', [edges('CH-110@layer', label='Deburr, grind weld zones'), simple('clamp', 'CH-110@layer', label='Stack and pin in line')])
-J('G04', 'CH-110', [simple('heat', 'CH-110', label='Preheat 200-300 F (check the sheet)', temp='250 F'), weld('CH-110@Blade', 'CH-110@front', label='Both sides, full 7.5 in, end returns')])
+J('G03', 'CH-110@Base', [edges('CH-110@Base', label='Deburr, grind weld zones'), simple('clamp', 'CH-110@Base', label='Stack and pin in line')])
+J('G04', 'CH-110', [simple('heat', 'CH-110', label='Preheat 200-300 F (check the sheet)', temp='250 F'), weld('CH-110@Blade', 'CH-110@Base', label='Both sides, full 7.5 in, end returns')])
 J('G05', 'CH-110@Blade', [wpath([front_edge], label='Thin hardfacing passes on the chamfered edges')])
 J('G06', 'CH-110', [simple('inspect', 'CH-110', ref=['G04', 'G05'], label='No cracks; FHCS sits flush')])
 # T: thrust box
@@ -289,7 +297,7 @@ J('T15', TBOX + ' ' + SOCK, [simple('inspect', TBOX + ' ' + SOCK, ref=['T03', 'T
 J('K01', 'CH-108 CH-109@End CH-109@Flange', [simple('deliver', 'CH-108 CH-109@End CH-109@Flange', label='Batch 2 weldment plates')])
 J('K02', 'CH-109@Cup', [saw('CH-109@Cup', label='Saw 2.0 in off the 8 in pipe')])
 J('K03', 'CH-108', [edges('CH-108', label='Deburr, degrease, grind'), fit('CH-108', [0, 0, -8])])
-J('K04', 'CH-108', [weld('CH-108', 'CH-108', label='Continuous, no pinholes (water barrier)')], view='bench')
+J('K04', 'CH-108', [simple('inspect', 'CH-108', label='On hold: rebuilt in the no-lathe redesign')], view='bench')
 J('K05', 'CH-109', [fit('CH-109', [0, 0, 8])])
 J('K06', 'CH-109', [weld('CH-109', 'CH-109', label='Both rings continuous')], view='bench')
 J('K07', 'CH-108 CH-109', [simple('inspect', 'CH-108 CH-109', ref=['K04', 'K06'], label='Dye-penetrant / bright light'), simple('transport', 'CH-108 CH-109', label='To the job shop')])

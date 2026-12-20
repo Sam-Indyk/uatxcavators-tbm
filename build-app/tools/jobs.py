@@ -539,4 +539,31 @@ for i in range(1,15):
         steps=["Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."],
         weld=[(f"Pipe {i}: 4 pin blocks to pipe bore","3/8 in fillet, all round (2 passes)","4 blocks")])
 
+
+# ---------------- Dec 20, 2026: no-lathe redesign (Sam) ----------------
+# Held jobs stay in the list with a reason; cancelled jobs count as satisfied for dependencies.
+HOLD_BEARING = "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one."
+CANCEL_LATHE = "Cancelled: no lathe and no job shop (Dec 20)."
+PAUSE = {}
+for i in range(1, 21): PAUSE[f"B{i:02d}"] = HOLD_BEARING + " The centre hub ring becomes a laser-cut ring-stack bearing seat."
+for i in range(1, 8): PAUSE[f"K{i:02d}"] = HOLD_BEARING + " CH-108 seal carrier and CH-109 rear cover change with the new bearing stack; don't order plates."
+for k in ("C06", "C07", "C12", "C13"): PAUSE[k] = HOLD_BEARING + " CH-113 hub ID 5.06 in is smaller than the new 140 mm (5.51 in) shaft; hub rings are being resized (SCS batch 2 held)."
+for i in range(5, 16): PAUSE[f"M{i:02d}"] = HOLD_BEARING + " Frame work after M04 waits for the new bearing layout."
+for i in range(1, 18): PAUSE[f"A{i:02d}"] = HOLD_BEARING + " Bearing assembly steps follow the old tapered-bearing design."
+for k in ("R06", "R21"): PAUSE[k] = HOLD_BEARING + " The hub ring pipe is replaced by the new bearing seat."
+for k in ("R15", "R16", "R17", "R20", "R22"): PAUSE[k] = HOLD_BEARING + " Bulkhead box plate prep waits until the box (B jobs) is released."
+CANCEL = {k: CANCEL_LATHE for k in ("J01", "J02", "J03", "J04", "J05", "J06", "R07", "R10", "R11")}
+# Re-wire the jobs that can start now without the held parts (Dec 20 split).
+def rewire(id, dep, note):
+    j = next(x for x in J if x["id"] == id); j["dep"] = dep; j["steps"].insert(0, "Dec 20 change: " + note)
+rewire("F03", [], "make Disc B (socket ring) now. Disc A (hub ring) waits: the hub ring is replaced by the new bearing seat.")
+rewire("C08", ["C05"], "the paddles go on before the hub stack, which is on hold for the bigger shaft.")
+c09 = next(x for x in J if x["id"] == "C09")
+c09["steps"].insert(0, "Dec 20 change: weld the paddles and gussets now, but leave the gap fill to the hub (up to Z 3.5) until the resized hub stack is on.")
+ids = {j["id"] for j in J}
+assert set(PAUSE) <= ids and set(CANCEL) <= ids, (set(PAUSE) | set(CANCEL)) - ids
+for j in J:
+    if j["id"] in CANCEL: j["cancel"] = CANCEL[j["id"]]
+    elif j["id"] in PAUSE: j["paused"] = PAUSE[j["id"]]
+
 json.dump(dict(phases=[dict(k=a,n=b,d=c) for a,b,c in PHASES], jobs=J), sys.stdout, indent=0)

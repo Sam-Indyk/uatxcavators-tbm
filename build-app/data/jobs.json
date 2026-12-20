@@ -1091,7 +1091,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Cancelled: Sam dropped the grate bars in front of the outtake pipe (Dec 20)."
 },
 {
 "id": "R20",
@@ -1303,7 +1304,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Cancelled: Sam dropped the grate bars in front of the outtake pipe (Dec 20)."
 },
 {
 "id": "U04",
@@ -1334,7 +1336,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Cancelled: Sam dropped the grate bars in front of the outtake pipe (Dec 20)."
 },
 {
 "id": "U05",
@@ -1904,7 +1907,7 @@
 "R18"
 ],
 "steps": [
-"Breather SH-122 at 12 o'clock (coupling on the drive-bay end), outtake SH-109 at 6 o'clock (grate at the FRONT, lateral where the CAD shows it), 4 nozzle stubs SH-113 at 270, 315, 45 and 90 deg, pressure-port stub SH-124 at 135 deg.",
+"Breather SH-122 at 12 o'clock (coupling on the drive-bay end), outtake SH-109 at 6 o'clock (no grate bars: dropped Dec 20; lateral where the CAD shows it), 4 nozzle stubs SH-113 at 270, 315, 45 and 90 deg, pressure-port stub SH-124 at 135 deg.",
 "Every stub ends FLUSH with the front face of SH-103 (Z 6.0). Set it with a straightedge across the face.",
 "Mark and trim the drive-bay ends to the CAD length (outtake and breather to Z 16.07)."
 ],

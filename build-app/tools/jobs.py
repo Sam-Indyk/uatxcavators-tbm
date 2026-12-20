@@ -216,7 +216,7 @@ job("B15","B","W","Front plate joints with the box front-down", hrs=3, dep=["B14
           ("Hub ring to front plate SH-103","1/4 in fillet, OD side only","1 ring weld in 4 quarters"),
           ("8 struts to front plate SH-103","3/16 in fillet, all round","8 x 8 in")])
 job("B16","B","H","Fit the stubs through both plates", hrs=1, ppl=2, dep=["B15","U07","R18"],
-    steps=["Breather SH-122 at 12 o'clock (coupling on the drive-bay end), outtake SH-109 at 6 o'clock (grate at the FRONT, lateral where the CAD shows it), 4 nozzle stubs SH-113 at 270, 315, 45 and 90 deg, pressure-port stub SH-124 at 135 deg.","Every stub ends FLUSH with the front face of SH-103 (Z 6.0). Set it with a straightedge across the face.","Mark and trim the drive-bay ends to the CAD length (outtake and breather to Z 16.07)."])
+    steps=["Breather SH-122 at 12 o'clock (coupling on the drive-bay end), outtake SH-109 at 6 o'clock (no grate bars: dropped Dec 20; lateral where the CAD shows it), 4 nozzle stubs SH-113 at 270, 315, 45 and 90 deg, pressure-port stub SH-124 at 135 deg.","Every stub ends FLUSH with the front face of SH-103 (Z 6.0). Set it with a straightedge across the face.","Mark and trim the drive-bay ends to the CAD length (outtake and breather to Z 16.07)."])
 job("B17","B","W","Seal-weld the stubs at both plates", hrs=2, dep=["B16"],
     steps=["Tack each stub, then weld all round at the front plate and at the rear plate.","Grind the front-face welds flush or smooth (muck side)."],
     weld=[("Outtake stub SH-109 to SH-103 and SH-112","3/16 in fillet, all round, seal","2 joints"),
@@ -553,6 +553,7 @@ for i in range(1, 18): PAUSE[f"A{i:02d}"] = HOLD_BEARING + " Bearing assembly st
 for k in ("R06", "R21"): PAUSE[k] = HOLD_BEARING + " The hub ring pipe is replaced by the new bearing seat."
 for k in ("R15", "R16", "R17", "R20", "R22"): PAUSE[k] = HOLD_BEARING + " Bulkhead box plate prep waits until the box (B jobs) is released."
 CANCEL = {k: CANCEL_LATHE for k in ("J01", "J02", "J03", "J04", "J05", "J06", "R07", "R10", "R11")}
+for k in ("R19", "U03", "U04"): CANCEL[k] = "Cancelled: Sam dropped the grate bars in front of the outtake pipe (Dec 20)."
 # Re-wire the jobs that can start now without the held parts (Dec 20 split).
 def rewire(id, dep, note):
     j = next(x for x in J if x["id"] == id); j["dep"] = dep; j["steps"].insert(0, "Dec 20 change: " + note)

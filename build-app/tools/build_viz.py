@@ -241,7 +241,7 @@ J('U03', 'SH-109', [simple('clamp', 'SH-109', label='Grate bars flush with the f
 J('U04', 'SH-109', [wpath(grate, label='Bar ends to the stub bore, both faces')], props=['grate'], view='front')
 J('U05', 'SH-109', [hole_list([(port_c - port_d * 3, port_d, 4.0)], dia=0.62 * IN, label='Ø0.62 port at 45 deg (position approximate)')], props=['lateral'])
 J('U06', 'SH-109', [wpath([circle(port_c, port_d, 1.15, 30)], label='Seal-weld the lateral all round')], props=['lateral'])
-J('U07', 'SH-109 SH-122 BRE-COUP', [simple('inspect', 'SH-109 SH-122 BRE-COUP', ref=['U02', 'U04', 'U06'], label='Wire-brush, fillet gauge, pinholes')], props=['grate', 'lateral'])
+J('U07', 'SH-109 SH-122 BRE-COUP', [simple('inspect', 'SH-109 SH-122 BRE-COUP', ref=['U02', 'U06'], label='Wire-brush, fillet gauge, pinholes')], props=['lateral'])
 # B: bulkhead box
 J('B01', 'SH-112 SH-115 SH-119', [fit('SH-112', [0, 0, 25]), fit('SH-115', [0, 0, -25]), fit('SH-119', [0, 0, -25])], props=['table'], view='box')
 J('B02', 'SH-103', [fit('SH-103', [0, 0, -30])], view='box')

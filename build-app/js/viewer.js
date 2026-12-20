@@ -2,9 +2,10 @@
 // Units: cm. Machine axis +z (cutterhead at the front, z < 0). +y is up.
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
-export const GROUPS = {"Bulkhead box":"#8f99a3","Thrust box":"#7d8f84","Frame and skin":"#a8adb3","Spindle cartridge":"#b59a6a","Seals and covers":"#6f8aa1","Cutterhead":"#9a6f5d","Drive":"#a77bd1","Pipe jacking":"#8a8f6a","Fasteners & purchased":"#5d636b"};
-const ORANGE = new THREE.Color('#e8731c'), STEEL = new THREE.Color('#9aa3ac');
+export const GROUPS = {"Bulkhead box":"#7f93a8","Thrust box":"#6f9a8a","Frame and skin":"#b4bcc6","Spindle cartridge":"#c9a35a","Seals and covers":"#5f86b8","Cutterhead":"#b5654a","Drive":"#9b7ad0","Pipe jacking":"#8d9468","Fasteners & purchased":"#4b525b"};
+const ORANGE = new THREE.Color('#f26b1d'), STEEL = new THREE.Color('#9aa3ac'), GHOST = new THREE.Color('#8fa3b8');
 const V3 = (a, i = 0) => new THREE.Vector3(a[i], a[i + 1], a[i + 2]);
 const clamp01 = x => Math.max(0, Math.min(1, x));
 const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -148,17 +149,18 @@ class Sparks {
 export class Viewer {
   constructor(canvas, data) {
     this.canvas = canvas; this.data = data; this.P = data.parts;
-    const r = this.renderer = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true});
-    r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.localClippingEnabled = true;
-    const s = this.scene = new THREE.Scene(); s.background = new THREE.Color('#eef0f2');
+    const r = this.renderer = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true, alpha: true});
+    r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.localClippingEnabled = true; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+    const s = this.scene = new THREE.Scene(); s.background = null;
+    const pm = new THREE.PMREMGenerator(r); s.environment = pm.fromScene(new RoomEnvironment(), .04).texture; s.environmentIntensity = .55;
     this.cam = new THREE.PerspectiveCamera(35, 1, 1, 6000);
     this.ctl = new OrbitControls(this.cam, canvas); this.ctl.enableDamping = true;
-    s.add(new THREE.HemisphereLight(0xffffff, 0x8a8f96, 1.6));
+    s.add(new THREE.HemisphereLight(0xffffff, 0x8a8f96, 1.0));
     const d1 = new THREE.DirectionalLight(0xffffff, 1.5); d1.position.set(-200, 300, -250); s.add(d1);
     const d2 = new THREE.DirectionalLight(0xffffff, .6); d2.position.set(200, -100, 300); s.add(d2);
     this.root = new THREE.Group(); s.add(this.root);
     this.fx = new THREE.Group(); s.add(this.fx); // animation objects
-    this.buildMeshes(data.mesh);
+    this.buildMeshes(data.mesh); this.addGround();
     this.sparks = new Sparks(s, '#ffb347'); this.gsparks = new Sparks(s, '#ffd27a', 220); this.psparks = new Sparks(s, '#cfe3ff');
     this.timeline = []; this.T = 0; this.t = 0; this.playing = true; this.speed = 1; this.onStep = null; this.onTick = null;
     this.camAnim = null; this.active = true; this.last = performance.now();
@@ -174,8 +176,8 @@ export class Viewer {
       const g = new THREE.BufferGeometry(), p = new Float32Array(b.in * 3);
       for (let t = 0; t < b.in; t++) { const vi = (b.vo + idx[b.io + t]) * 3; p[t * 3] = pos[vi] / 100; p[t * 3 + 1] = pos[vi + 1] / 100; p[t * 3 + 2] = pos[vi + 2] / 100; }
       g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.computeVertexNormals(); g.computeBoundingBox();
-      const base = new THREE.Color(GROUPS[this.P[b.k]?.grp] || '#999');
-      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color: base.clone(), metalness: .25, roughness: .6, flatShading: true, side: THREE.DoubleSide}));
+      const base = b.col ? new THREE.Color(`rgb(${b.col.join(',')})`) : new THREE.Color(GROUPS[this.P[b.k]?.grp] || '#999');
+      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color: base.clone(), metalness: .45, roughness: .42, flatShading: true, side: THREE.DoubleSide}));
       m.userData = {key: b.k, bi, base, ctr: g.boundingBox.getCenter(new THREE.Vector3())};
       this.root.add(m); this.meshes.push(m);
     });
@@ -196,6 +198,45 @@ export class Viewer {
     this.byKey = {}; for (const m of this.meshes) (this.byKey[m.userData.key] ??= []).push(m);
     for (const m of this.meshes) m.userData.home = m.position.clone(), m.userData.homeQ = m.quaternion.clone();
   }
+  addGround() {
+    const bb = new THREE.Box3(); this.meshes.forEach(m => bb.expandByObject(m));
+    const y = bb.min.y - .5, c = bb.getCenter(new THREE.Vector3());
+    const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d');
+    const gr = g.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, 'rgba(20,30,45,.38)'); gr.addColorStop(.55, 'rgba(20,30,45,.14)'); gr.addColorStop(1, 'rgba(20,30,45,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false}));
+    sh.rotation.x = -Math.PI / 2; sh.scale.set(150, 360, 1); sh.position.set(c.x, y, c.z + 20); sh.renderOrder = -1;
+    const grid = new THREE.GridHelper(800, 80, 0x9aa6b2, 0xc9d1d9); grid.position.set(c.x, y - .05, c.z); grid.material.transparent = true; grid.material.opacity = .35; grid.material.depthWrite = false;
+    this.ground = new THREE.Group(); this.ground.add(sh, grid); this.scene.add(this.ground);
+  }
+  // ---------- build mode: the whole machine coming together ----------
+  // intro[bi] = position in the build sequence where body bi goes on (Infinity = never);
+  // s = how far along the sequence we are (float). live: done[bi] true = in place now; hot = bodies being worked on now.
+  setBuild(cfg) { this.clearJob(); this.resetPose(); this.build = Object.assign({hideFuture: false, s: 0, live: true, done: null, hot: new Set()}, cfg); this.applyBuild(); }
+  endBuild() { this.build = null; this.resetPose(); for (const m of this.meshes) this.style(m, 'norm'); }
+  applyBuild() {
+    const B = this.build; if (!B) return; const now = performance.now();
+    const pulse = .5 + .5 * Math.sin(now / 260);
+    for (const m of this.meshes) {
+      const bi = m.userData.bi, i = B.intro[bi] ?? Infinity, ud = m.userData;
+      let f; // 0 = not there, 1 = in place
+      if (B.live) { f = B.done[bi] ? 1 : 0; if (f && B.fly && B.fly[bi] != null) f = clamp01((now - B.fly[bi]) / 1100); }
+      else f = clamp01((B.s - i) / 1.5);
+      m.position.copy(ud.home); m.scale.set(1, 1, 1);
+      const hot = B.hot.has(bi);
+      if (f >= 1) { this.style(m, 'norm'); if (hot) { m.material.emissive.set('#ff6a00'); m.material.emissiveIntensity = .25 + .35 * pulse; } continue; }
+      if (f <= 0) {
+        if (hot) { this.style(m, 'job'); m.material.transparent = true; m.material.opacity = .55 + .35 * pulse; m.material.depthWrite = false; m.material.emissiveIntensity = .6 + .6 * pulse; }
+        else this.style(m, B.hideFuture ? 'hide' : 'ghost');
+        continue;
+      }
+      // flying in
+      this.style(m, 'norm'); const e = 1 - Math.pow(1 - f, 3);
+      const c = ud.ctr, r = Math.hypot(c.x, c.y) || 1;
+      m.position.set(ud.home.x + c.x / r * 40 * (1 - e), ud.home.y + (90 + c.y / r * 20) * (1 - e), ud.home.z - 10 * (1 - e));
+      m.material.transparent = f < .6; m.material.opacity = Math.min(1, f * 1.8); m.material.emissive.set('#ff8a2a'); m.material.emissiveIntensity = (1 - f) * .9;
+    }
+  }
   // job viz lists body indices; stand-in keys (MOTOR...) are listed by key in viz.json via their own index map
   bodies(list) { return (list || []).map(i => this.meshes[i]).filter(Boolean); }
   resize() {
@@ -207,18 +248,18 @@ export class Viewer {
   style(m, kind) { // job, built, ghost, hide, part, partner, norm
     const mm = m.material, base = m.userData.base; m.visible = kind !== 'hide';
     const see = kind === 'ghost' || kind === 'partner';
-    mm.transparent = see || !!m.userData.ph; mm.opacity = kind === 'ghost' ? .07 : kind === 'partner' ? .35 : m.userData.ph ? .8 : 1;
+    mm.transparent = see || !!m.userData.ph; mm.opacity = kind === 'ghost' ? .09 : kind === 'partner' ? .35 : m.userData.ph ? .8 : 1;
     mm.depthWrite = !see; m.renderOrder = kind === 'job' || kind === 'part' ? 2 : see ? 1 : 0;
-    mm.color.copy(kind === 'job' || kind === 'part' ? ORANGE : kind === 'partner' ? new THREE.Color('#2f74c0') : kind === 'ghost' ? STEEL : base);
+    mm.color.copy(kind === 'job' || kind === 'part' ? ORANGE : kind === 'partner' ? new THREE.Color('#2f74c0') : kind === 'ghost' ? GHOST : base);
     mm.emissive.set(kind === 'job' || kind === 'part' ? '#3a1600' : '#000'); mm.emissiveIntensity = 1;
     m.userData.kind = kind;
   }
   resetPose() { for (const m of this.meshes) { m.position.copy(m.userData.home); m.quaternion.copy(m.userData.homeQ); m.scale.set(1, 1, 1); } }
-  showAll() { this.clearJob(); this.resetPose(); for (const m of this.meshes) this.style(m, 'norm'); this.frame(this.meshes); }
+  showAll() { this.build = null; this.clearJob(); this.resetPose(); for (const m of this.meshes) this.style(m, 'norm'); this.frame(this.meshes); }
   showPart(key, partners) {
-    this.clearJob(); this.resetPose();
+    this.build = null; this.clearJob(); this.resetPose();
     for (const m of this.meshes) this.style(m, m.userData.key === key ? 'part' : partners.includes(m.userData.key) ? 'partner' : 'ghost');
-    this.frame((this.byKey[key] || []).concat(...partners.map(k => this.byKey[k] || [])));
+    this.frame((this.byKey[key] || []).concat(...partners.map(k => this.byKey[k] || [])), null, 1.7);
   }
   pick(e) {
     const r = this.canvas.getBoundingClientRect(), mp = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
@@ -232,6 +273,7 @@ export class Viewer {
     this.root.updateMatrixWorld(true); const bb = new THREE.Box3();
     list.forEach(m => bb.expandByObject(m)); if (bb.isEmpty()) this.meshes.forEach(m => bb.expandByObject(m));
     const c = bb.getCenter(new THREE.Vector3()), r = Math.max(bb.getSize(new THREE.Vector3()).length() / 2, 14);
+    if (Array.isArray(dir)) dir = new THREE.Vector3(...dir);
     dir = (dir || new THREE.Vector3(1.1, .75, -1.3)).clone().normalize();
     const d = r / Math.sin(THREE.MathUtils.degToRad(this.cam.fov / 2)) * pad;
     this.camAnim = {t0: performance.now(), ft: this.ctl.target.clone(), fp: this.cam.position.clone(), tt: c, tp: c.clone().add(dir.multiplyScalar(d))};
@@ -247,7 +289,7 @@ export class Viewer {
   }
   // built: body indices already made (solid); job: viz entry; opts.thumb renders still
   showJob(viz, built, opts = {}) {
-    this.clearJob(); this.resetPose();
+    this.build = null; this.clearJob(); this.resetPose();
     const hl = new Set(viz.hl), bset = new Set(viz.view === 'bench' ? [] : built);
     for (const m of this.meshes) this.style(m, hl.has(m.userData.bi) ? 'job' : bset.has(m.userData.bi) ? 'built' : 'ghost');
     const focus = this.bodies(viz.hl);
@@ -258,7 +300,7 @@ export class Viewer {
     for (const a of viz.anims) { const seg = this.makeAnim(a); seg.start = t; t += seg.dur; this.timeline.push(seg); }
     this.T = Math.max(t, .01) + 1.2; this.t = opts.at ?? 0;
     const dir = Viewer.VIEWS[viz.view] ? new THREE.Vector3(...Viewer.VIEWS[viz.view]) : null;
-    if (focus.length) this.frame(focus, dir, opts.thumb ? .95 : 1.15);
+    if (focus.length) this.frame(focus, dir, opts.thumb ? .95 : 1.45);
     else if (viz.props?.length) this.frame([this.propRoot || this.meshes[0]], dir, 1.3);
     else this.frame(this.meshes, null, 1);
     if (opts.thumb) { if (this.camAnim) { this.ctl.target.copy(this.camAnim.tt); this.cam.position.copy(this.camAnim.tp); this.camAnim = null; } this.cam.lookAt(this.ctl.target); this.cam.updateMatrixWorld(); }
@@ -269,10 +311,10 @@ export class Viewer {
     const bb = this.fbb && !this.fbb.isEmpty() ? this.fbb : new THREE.Box3(new THREE.Vector3(-10, -3, -10), new THREE.Vector3(10, 3, 10));
     const c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
     if (name === 'table') {
-      const t = new THREE.Mesh(new THREE.BoxGeometry(Math.max(sz.x, 40) * 1.5, 2.5, Math.max(sz.z, 40) * 1.5), M('#5b6168', {metalness: .6, roughness: .5}));
+      const t = new THREE.Mesh(new THREE.BoxGeometry(Math.max(sz.x, 40) * 1.5, 2.5, Math.max(sz.z, 40) * 1.5), M('#c3cad2', {metalness: .3, roughness: .6}));
       t.position.set(c.x, bb.min.y - 1.6, c.z); g.add(t);
       const leg = new THREE.BoxGeometry(3, 40, 3);
-      for (const sx of [-1, 1]) for (const sz2 of [-1, 1]) { const l = new THREE.Mesh(leg, M('#3c4046')); l.position.set(c.x + sx * Math.max(sz.x, 40) * .65, bb.min.y - 22, c.z + sz2 * Math.max(sz.z, 40) * .65); g.add(l); }
+      for (const sx of [-1, 1]) for (const sz2 of [-1, 1]) { const l = new THREE.Mesh(leg, M('#8a939d')); l.position.set(c.x + sx * Math.max(sz.x, 40) * .65, bb.min.y - 22, c.z + sz2 * Math.max(sz.z, 40) * .65); g.add(l); }
     } else if (name === 'scrap') {
       for (const y of [0, 3]) { const p = new THREE.Mesh(new THREE.BoxGeometry(14, 1.27, 2.6), M('#8f99a3')); p.position.set(0, y - .7, 0); g.add(p); }
       this.propRoot = g;
@@ -531,6 +573,7 @@ export class Viewer {
     const dt = Math.min(.05, (now - this.last) / 1000); this.last = now;
     if (!this.active) return;
     if (this.camAnim) { const t = Math.min(1, (now - this.camAnim.t0) / 800), e = ease(t); this.ctl.target.lerpVectors(this.camAnim.ft, this.camAnim.tt, e); this.cam.position.lerpVectors(this.camAnim.fp, this.camAnim.tp, e); if (t >= 1) this.camAnim = null; }
+    if (this.build) { if (this.build.onFrame) this.build.onFrame(dt); this.applyBuild(); }
     if (this.timeline.length && this.playing) { this.t += dt * this.speed; if (this.t > this.T) this.t = 0; this.applyTime(); }
     else if (this.timeline.length) this.applyTime();
     this.sparks.step(dt); this.gsparks.step(dt); this.psparks.step(dt);
@@ -539,12 +582,18 @@ export class Viewer {
   // still image of a job at the end of its animation (for lane cards)
   snapshot(viz, built, w = 360, h = 210) {
     const keep = {size: this.renderer.getSize(new THREE.Vector2()), cam: this.cam.position.clone(), tgt: this.ctl.target.clone(), aspect: this.cam.aspect};
+    const keepBuild = this.build;
     this.showJob(viz, built, {thumb: true, at: 1e9});
     this.t = this.T - .6; this.applyTime();
     this.renderer.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix();
-    this.renderer.render(this.scene, this.cam);
+    const bg = this.scene.background; this.scene.background = new THREE.Color('#eef2f6'); this.ground.visible = false;
+    for (const m of this.meshes) if (m.userData.kind === 'ghost') m.material.opacity = .045;
+    this.renderer.render(this.scene, this.cam); this.scene.background = bg; this.ground.visible = true;
+    for (const m of this.meshes) if (m.userData.kind === 'ghost') m.material.opacity = .09;
     const url = this.canvas.toDataURL('image/jpeg', .8);
     this.renderer.setSize(keep.size.x, keep.size.y, false); this.cam.aspect = keep.aspect; this.cam.updateProjectionMatrix();
+    this.camAnim = null; this.cam.position.copy(keep.cam); this.ctl.target.copy(keep.tgt);
+    if (keepBuild) { this.clearJob(); this.build = keepBuild; this.applyBuild(); }
     return url;
   }
 }

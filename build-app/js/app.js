@@ -13,7 +13,7 @@ const OPNAME = {drill: 'Drill', tap: 'Tap', annular: 'Mag drill', csk: 'Counters
   oil: 'Oil', clamp: 'Clamp', fixture: 'Fixture', decide: 'Decision', inspect: 'Inspect', bore: 'Bore gauge', dial: 'Dial indicator', shimstack: 'Shim', feeler: 'Feeler gauge', shim: 'Shim', setup: 'Lab setup', bolt: 'Bolt up', saw: 'Saw', flow: 'Water flow'};
 
 let D, VIZ, PARTS, JOBS = [], BY = {}, PH = {}, ORDER = [], state = {}, settings = {hands: 4}, viewer = null;
-let view = 'now', curJob = null, curPart = null, filt = {lane: '', st: '', q: '', ph: ''}, openCards = new Set();
+let view = 'build', curJob = null, curPart = null, filt = {chip: '', q: '', ph: ''}, openCards = new Set();
 const ds = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const work = d => { const w = d.getDay(); return w > 0 && w < 6 && !OFF.has(ds(d)); };
@@ -150,7 +150,7 @@ const thumbs = {}; let thumbQ = [], thumbBusy = false;
 function thumbKey(id) { return id + ':' + builtFor(id).length; }
 function thumbImg(id) { const k = thumbKey(id); if (thumbs[k]) return `<img class="thumb" src="${thumbs[k]}" alt="">`; if (!thumbQ.includes(id)) thumbQ.push(id); return `<div class="thumb ph" data-th="${esc(id)}">loading 3D…</div>`; }
 function runThumbs() {
-  if (thumbBusy || !thumbQ.length || !viewer || view === 'job' || view === 'parts') return;
+  if (thumbBusy || !thumbQ.length || !viewer || view === 'job' || view === 'parts' || view === 'build') return;
   thumbBusy = true;
   setTimeout(() => {
     const id = thumbQ.shift(); try { thumbs[thumbKey(id)] = viewer.snapshot(VIZ[id], builtFor(id)); } catch (e) { console.warn(e); }
@@ -161,26 +161,29 @@ function runThumbs() {
 
 // ================= views =================
 function laneCard(j, extra = '') {
-  return `<div class="lc ${status(j) === 'R' ? '' : 'later'}" data-play="${esc(j.id)}">${thumbImg(j.id)}<div class="lcb"><div class="lct">${chk(j)}<div><b>${esc(j.id)}</b> ${esc(j.t)}</div></div><div class="meta"><span>${j.hrs} h${j.ppl > 1 ? ' · ' + j.ppl + ' people' : ''}</span>${ops(j)}${extra}</div></div></div>`;
+  return `<div class="lc ${extra.includes('>Now<') ? 'now' : status(j) === 'R' ? '' : 'later'}" data-play="${esc(j.id)}">${thumbImg(j.id)}<div class="lcb"><div class="lct">${chk(j)}<div><b>${esc(j.id)}</b> ${esc(j.t)}</div></div><div class="meta"><span>${j.hrs} h${j.ppl > 1 ? ' · ' + j.ppl + ' people' : ''}</span>${ops(j)}${extra}</div></div></div>`;
 }
 function heldNote() {
   const P = JOBS.filter(j => j.paused && !isDone(j.id)), C = JOBS.filter(j => j.cancel && !isDone(j.id));
   if (!P.length && !C.length) return '';
   return `<p class="heldnote"><b>${P.length} jobs on hold</b> for the no-lathe bearing redesign (bulkhead box, seal carrier and rear cover, hub stack, frame M05 on, bearing assembly) and <b>${C.length} cancelled</b> (job shop). They stay in the list, marked with the reason, and are left out of the columns below. <a data-hold="P">See jobs on hold</a> · <a data-hold="C">See cancelled</a></p>`;
 }
-function vNow() {
+function nowPlan() {
   const N = settings.hands;
   const Wq = ORDER.map(i => BY[i]).filter(j => j.lane === 'W' && live(j));
   const curW = Wq.find(j => status(j) === 'R');
-  const readyH = ORDER.map(i => BY[i]).filter(j => j.lane === 'H' && status(j) === 'R');
-  // today's plan per hand from the schedule
   const lanes = Array.from({length: N}, () => []);
-  const NS = schedule(true); // only what the ticks allow: undelivered items never arrive
+  const NS = schedule(true);
   for (const id of ORDER) { const s = NS[id]; if (!s?.lanes || isDone(id) || BY[id].lane !== 'H' || s.s === Infinity) continue; s.lanes.forEach(k => lanes[k]?.push(id)); }
   lanes.forEach(l => l.sort((a, b) => NS[a].s - NS[b].s));
-  const nowJobs = new Set([curW?.id, ...lanes.map(l => l.find(id => status(BY[id]) === 'R'))].filter(Boolean));
-  let h = `<div class="nowhead"><div><h2>Right now: ${nowJobs.size} job${nowJobs.size === 1 ? '' : 's'} can run at the same time</h2><p class="lanehead">1 welder + <label>free hands on site <select id="hands">${[1, 2, 3, 4, 5, 6, 8, 10].map(k => `<option${k == N ? ' selected' : ''}>${k}</option>`).join('')}</select></label>. Each column is one person. Tap a card to watch the job on the 3D model; tap the square when it's done and the next job slides up.</p></div>
-    ${heldNote()}<div class="legend"><span class="op">Drill</span> <span class="op">Weld</span>… = what the 3D shows · faded card = starts after the one above</div></div>`;
+  const nowJobs = [...new Set([curW?.id, ...lanes.map(l => l.find(id => status(BY[id]) === 'R'))].filter(Boolean))];
+  return {N, Wq, curW, lanes, NS, nowJobs};
+}
+function vNow() {
+  const {N, Wq, curW, lanes, NS, nowJobs} = nowPlan();
+  const readyH = ORDER.map(i => BY[i]).filter(j => j.lane === 'H' && status(j) === 'R');
+  let h = `<div class="pagehead"><div><h1>Today: ${nowJobs.length} job${nowJobs.length === 1 ? '' : 's'} can run at once</h1><p class="lead">One column per person. Tap a card to watch the job in 3D; tick the square when it's done and the next job slides up.</p></div>
+    <label class="hands">Free hands on site <select id="hands">${[1, 2, 3, 4, 5, 6, 8, 10].map(k => `<option${k == N ? ' selected' : ''}>${k}</option>`).join('')}</select></label></div>${heldNote()}`;
   h += `<div class="lanes" style="--n:${N + 1}">`;
   // welder lane
   h += `<section class="lane w"><h3><i style="background:var(--red)"></i>Welder</h3>`;
@@ -202,31 +205,49 @@ function vNow() {
   h += `<h3>Biggest things we are waiting on</h3><div class="waitgrid">${X.map(([j, n]) => `<div class="card"><div class="top">${chk(j)}<div class="tt"><div class="t" data-go="${esc(j.id)}">${esc(j.t)}</div><div class="meta">${stTxt(j)}<span>holds up ${n} jobs</span></div></div></div></div>`).join('')}</div>`;
   return h;
 }
-function vWelder() { const W = ORDER.map(i => BY[i]).filter(j => j.lane === 'W'); return `<h2>Every welder job in order (${W.filter(j => isDone(j.id)).length} of ${W.length} done)</h2><p class="lanehead">Tap a title for the steps and the weld sizes, or ▶ 3D to watch it.</p>` + W.map(j => card(j)).join(''); }
+const CHIPS = [['', 'All'], ['R', 'Ready now'], ['W', 'Welder queue'], ['H', 'Free hands'], ['X', 'Waiting on'], ['F', 'Open questions'], ['P', 'On hold'], ['C', 'Cancelled'], ['D', 'Done'], ['WL', 'Weld list']];
+function chipTest(j, c) {
+  const s = status(j);
+  switch (c) { case 'R': return s === 'R'; case 'W': return j.lane === 'W' && s !== 'C'; case 'H': return j.lane === 'H' && s !== 'C'; case 'X': return j.lane === 'X' && s !== 'C';
+    case 'F': return !!j.flag && s !== 'D' && s !== 'C'; case 'P': return s === 'P'; case 'C': return s === 'C'; case 'D': return s === 'D'; default: return true; }
+}
 function vAll() {
-  let h = `<div class="filt"><select id="fl" aria-label="Lane"><option value="">All lanes</option><option value="W">Welder</option><option value="H">Free hands</option><option value="X">Waiting on</option></select><select id="fs" aria-label="Status"><option value="">Any status</option><option value="R">Ready now</option><option value="B">Not ready</option><option value="X">Waiting</option><option value="D">Done</option><option value="T">Not done</option><option value="P">On hold (redesign)</option><option value="C">Cancelled</option></select><select id="fp" aria-label="Phase"><option value="">All phases</option>${D.phases.map(p => `<option value="${p.k}">${esc(p.n)}</option>`).join('')}</select><input id="fq" type="search" placeholder="Search jobs, parts, steps" aria-label="Search"></div>`;
+  const count = c => c === 'WL' ? JOBS.reduce((a, j) => a + j.weld.length, 0) : JOBS.filter(j => chipTest(j, c)).length;
+  let h = `<div class="pagehead"><div><h1>Jobs</h1><p class="lead">Every build job in order. Tap a title for its steps, ▶ 3D to watch it, the square to tick it off.</p></div></div>
+  <div class="toolbar"><div class="chips">${CHIPS.map(([c, n]) => `<button class="chip${filt.chip === c ? ' on' : ''}" data-chip="${c}">${n}<span>${count(c)}</span></button>`).join('')}</div>
+  <div class="tf"><select id="fp" aria-label="Phase"><option value="">All phases</option>${D.phases.map(p => `<option value="${p.k}">${esc(p.n)}</option>`).join('')}</select><input id="fq" type="search" placeholder="Search jobs, parts, steps" aria-label="Search"></div></div>`;
+  if (filt.chip === 'WL') return h + vWelds();
   const q = filt.q.toLowerCase();
+  if (filt.chip === 'X') h += `<p class="lanehead">Orders, deliveries and decisions. Tick when it's on site or decided; set the expected date and the projected dates move.</p>`;
+  if (filt.chip === 'P' || filt.chip === 'C') h += heldNote();
+  let any = false;
   for (const p of D.phases) {
     if (filt.ph && filt.ph !== p.k) continue;
-    const all = JOBS.filter(j => j.ph === p.k), dn = all.filter(j => isDone(j.id)).length;
-    const js = all.filter(j => (!filt.lane || j.lane === filt.lane) && (!filt.st || (filt.st === 'T' ? !'DC'.includes(status(j)) : status(j) === filt.st)) && (!q || JSON.stringify(j).toLowerCase().includes(q)));
-    if (!js.length) continue;
-    h += `<div class="ph"><div class="phh"><h3>${esc(p.n)}</h3><span class="small mut">${dn} of ${all.length} done</span></div><div class="bar"><i style="width:${all.length ? dn / all.length * 100 : 0}%"></i></div><p class="small mut">${esc(p.d)}</p>${js.map(j => card(j)).join('')}</div>`;
+    const all = JOBS.filter(j => j.ph === p.k && !j.cancel), dn = all.filter(j => isDone(j.id)).length;
+    const js = ORDER.map(i => BY[i]).filter(j => j.ph === p.k && chipTest(j, filt.chip) && (!q || JSON.stringify(j).toLowerCase().includes(q)));
+    if (!js.length) continue; any = true;
+    h += `<section class="ph"><div class="phh"><h3>${esc(p.n)}</h3><span class="pct">${dn} / ${all.length} done</span></div><div class="bar"><i style="width:${all.length ? dn / all.length * 100 : 0}%"></i></div><p class="small mut">${esc(p.d)}</p>${js.map(j => card(j)).join('')}</section>`;
   }
-  return h;
+  return h + (any ? '' : `<div class="empty big">No jobs match.</div>`);
 }
 function vWelds() { let rows = [], n = 0; for (const id of ORDER) { const j = BY[id]; for (const w of j.weld) { n++; rows.push(`<tr><td>${n}</td><td><a data-play="${esc(j.id)}">${esc(j.id)} ▶</a></td><td>${esc(w.j)}</td><td><b>${esc(w.s)}</b></td><td>${esc(w.n)}</td><td>${isDone(j.id) ? '<span class="st sD">Done</span>' : esc(when(j.id))}</td></tr>`); } }
-  return `<h2>Weld list, in the order they get welded</h2><p class="lanehead">GMAW, ER70S-6, fillets only; 5/16 in is the largest single pass. A row is done when its job is ticked.</p><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Job</th><th>Joint</th><th>Weld</th><th>How many</th><th>Status / proj.</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`; }
-function vWaiting() { const X = ORDER.map(i => BY[i]).filter(j => j.lane === 'X'); return `<h2>Waiting on: orders, deliveries and decisions</h2><p class="lanehead">Tick when it's on site or decided. Set the expected date and the projected dates update. ${X.filter(j => !isDone(j.id)).length} open.</p>` + X.map(j => { const n = JOBS.filter(k => !isDone(k.id) && blockers(k).has(j.id)).length; return card(j).replace('<div class="meta">', `<div class="meta"><span>holds up ${n} jobs</span>`); }).join(''); }
+  return `<p class="lanehead"><b>Weld list, in the order they get welded.</b> GMAW, ER70S-6, fillets only; 5/16 in is the largest single pass. A row is done when its job is ticked.</p><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Job</th><th>Joint</th><th>Weld</th><th>How many</th><th>Status / proj.</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`; }
+function vPlan() {
+  const gates = GATES.map(([g, id, t]) => { const j = BY[id], d = isDone(id), w = when(id); return `<div class="gate${d ? ' d' : j.paused ? ' p' : ''}" data-go="${id}"><div class="gd"></div><b>${g}</b><span>${esc(t)}</span><em>${esc(d ? 'done' : w)}</em></div>`; }).join('');
+  const X = ORDER.map(i => BY[i]).filter(j => j.lane === 'X' && live(j)).map(j => [j, JOBS.filter(k => !isDone(k.id) && blockers(k).has(j.id)).length]).sort((a, b) => b[1] - a[1]);
+  const F = ORDER.map(i => BY[i]).filter(j => j.flag && live(j));
+  return `<div class="pagehead"><div><h1>Plan</h1><p class="lead">Milestones, projected dates, what we're waiting on and what's still undecided.</p></div></div>
+   <div class="gates">${gates}</div>
+   <div class="cols2"><div>${vDates()}<h3>Open questions (${F.length})</h3>${F.map(j => `<div class="qrow"><a data-go="${esc(j.id)}">${esc(j.id)}</a><span>${esc(j.flag)}</span></div>`).join('')}</div>
+   <div><h3>Waiting on (${X.length})</h3><p class="lanehead">Biggest blockers first. Tick when it arrives or is decided.</p>${X.map(([j, n]) => card(j).replace('<div class="meta">', `<div class="meta"><span class="tag tX">holds up ${n}</span>`)).join('')}</div></div>`;
+}
 function vDates() {
   const N = settings.hands;
-  let h = `<h2>Projected dates</h2><p class="lanehead">Weekdays only (no Dec 24-25 or Jan 1), 8 hours a day, one welder and <label>free hands on site: <select id="hands">${[1, 2, 3, 4, 5, 6, 8, 10].map(k => `<option${k == N ? ' selected' : ''}>${k}</option>`).join('')}</select></label>. Hours per job are rough estimates. Waiting items use their expected dates; one with no date holds everything after it.</p>`;
-  h += `<div class="scroll"><table class="stack"><thead><tr><th>Gate</th><th>Job</th><th>Projected</th></tr></thead><tbody>${GATES.map(([g, id, t]) => `<tr><td><b>${g}</b> ${esc(t)}</td><td><a data-go="${id}">${id} ${esc(BY[id].t)}</a></td><td>${esc(when(id))}</td></tr>`).join('')}</tbody></table></div>`;
-  h += `<h3>By phase</h3><div class="scroll"><table class="stack"><thead><tr><th>Phase</th><th>Jobs left</th><th>Welder hours left</th><th>Projected finish</th></tr></thead><tbody>`;
+  let h = `<h3>Projected dates</h3><p class="lanehead">Weekdays only (no Dec 24-25 or Jan 1), 8 hours a day, one welder and <label>free hands on site: <select id="hands">${[1, 2, 3, 4, 5, 6, 8, 10].map(k => `<option${k == N ? ' selected' : ''}>${k}</option>`).join('')}</select></label>. Hours per job are rough estimates. Waiting items use their expected dates; one with no date holds everything after it.</p>`;
+  h += `<div class="scroll"><table class="stack"><thead><tr><th>Phase</th><th>Jobs left</th><th>Welder hours left</th><th>Projected finish</th></tr></thead><tbody>`;
   for (const p of D.phases) { const js = JOBS.filter(j => j.ph === p.k && live(j)); const f = Math.max(0, ...js.map(j => SCH[j.id]?.f ?? 0)); h += `<tr><td>${esc(p.n)}</td><td>${js.length}</td><td>${js.filter(j => j.lane === 'W').reduce((a, j) => a + j.hrs, 0).toFixed(1)}</td><td>${js.length ? (f === Infinity ? 'no date yet' : esc(fmt(SCH._day(f)))) : 'done'}</td></tr>`; }
   return h + `</tbody></table></div>`;
 }
-function vOpen() { const F = ORDER.map(i => BY[i]).filter(j => j.flag && !isDone(j.id)); return `<h2>Open questions and flags (${F.length})</h2><div class="scroll"><table class="stack"><thead><tr><th>Job</th><th>Open item</th></tr></thead><tbody>${F.map(j => `<tr><td><a data-go="${esc(j.id)}">${esc(j.id)}</a> ${esc(j.t)}</td><td>${esc(j.flag)}</td></tr>`).join('')}</tbody></table></div>`; }
 
 // ---------- job player (3D) ----------
 function jobList() {
@@ -253,7 +274,7 @@ function playJob(id) {
   $('#steps').innerHTML = steps;
   const s = status(j);
   $('#right').innerHTML = `<div class="jh">${chk(j)}<div><div class="sub">${esc(PH[j.ph].n)}</div><h2>${esc(j.id)} · ${esc(j.t)}</h2><div class="meta"><span class="tag t${j.lane}">${LANE[j.lane]}</span>${j.lane !== 'X' ? `<span>${j.hrs} h${j.ppl > 1 ? ' · ' + j.ppl + ' people' : ''}</span>` : ''}${j.hold ? '<span class="tag tX">Hold point</span>' : ''}${stTxt(j)}${s !== 'D' ? `<span>Proj. ${esc(when(id))}</span>` : ''}</div></div></div>
-    <div class="legend3"><span style="background:#e8731c"></span>this job <span style="background:#9aa3ac"></span>already built <span style="background:#d7dbe0;border:1px solid #bbb"></span>rest of the machine (faded)</div>` + why(j) + detail(j);
+    <div class="legend3"><span><i style="background:#f26b1d"></i>this job</span><span><i style="background:#7f93a8"></i>already built</span><span><i style="background:#dfe5eb;border:1px solid #b8c2cc"></i>rest of the machine</span></div>` + why(j) + detail(j);
   bindRight();
 }
 viewerStepHook = (i, sub, frac) => {
@@ -270,12 +291,14 @@ function partList() {
   const q = ($('#pq')?.value || '').toLowerCase(); let h = `<div class="jlf"><input id="pq" type="search" placeholder="Search part number, name, stock" value="${esc(q)}"></div>`;
   const groups = {}; for (const p of Object.values(PARTS)) (groups[p.grp] ??= []).push(p);
   for (const [g, list] of Object.entries(groups)) {
-    const f = list.filter(p => !q || JSON.stringify(p).toLowerCase().includes(q)); if (!f.length) continue;
+    const f = list.filter(p => (showGone || !p.gone) && (!q || JSON.stringify(p).toLowerCase().includes(q))); if (!f.length) continue;
     h += `<div class="grp"><i class="sw" style="background:${GROUPS[g]}"></i>${esc(g)}</div>`;
-    for (const p of f) h += `<div class="ji${p.key === curPart ? ' sel' : ''}" data-part="${esc(p.key)}"><span class="k">${/^[A-Z]{2}-\d/.test(p.key) ? esc(p.key) : ''}</span><span>${esc(p.name)}${p.pending ? ' <span class="tag tX">pending</span>' : ''}</span><span class="q">×${p.qty}</span></div>`;
+    for (const p of f) h += `<div class="ji${p.key === curPart ? ' sel' : ''}" data-part="${esc(p.key)}"><span class="k">${/^[A-Z]{2}-\d/.test(p.key) ? esc(p.key) : ''}</span><span>${esc(p.name)}${p.pending ? ' <span class="tag tX">pending</span>' : ''}${p.gone ? ' <em class="htag c">removed</em>' : ''}</span><span class="q">×${p.qty}</span></div>`;
   }
-  return h;
+  const ng = Object.values(PARTS).filter(p => p.gone).length;
+  return h + `<p class="pane small"><a data-gone>${showGone ? 'Hide' : 'Show'} the ${ng} parts removed in the Dec 20 redesign</a></p>`;
 }
+let showGone = false;
 function showPart(k) {
   curPart = k; if (view !== 'parts') setView('parts', false); location.hash = 'parts/' + encodeURIComponent(k);
   const p = PARTS[k], pr = partners(k);
@@ -290,12 +313,102 @@ function showPart(k) {
   bindRight();
 }
 
+// ================= Build view: the machine coming together =================
+let SEQ = [], SEQI = {}, INTRO = [], INTROJOB = [], buildS = 0, replay = false, replaySpeed = 1, hideFuture = false, flyAt = {}, prevDoneBodies = null, focusTimer = 0;
+function buildIntro() {
+  SEQ = ORDER.filter(id => !BY[id].cancel); SEQ.forEach((id, i) => SEQI[id] = i);
+  const n = viewer.meshes.length; INTRO = new Array(n).fill(Infinity); INTROJOB = new Array(n).fill(null);
+  for (const pass of [1, 2]) for (const id of SEQ) {
+    const v = VIZ[id]; if (!v || (pass === 1 && !v.anims.some(a => BUILD_ANIMS.has(a.t)))) continue;
+    for (const bi of v.hl) if (bi < n && INTRO[bi] === Infinity) { INTRO[bi] = SEQI[id]; INTROJOB[bi] = id; }
+  }
+}
+const bodyDone = bi => !!INTROJOB[bi] && isDone(INTROJOB[bi]);
+function partsBuilt() {
+  if (!viewer || !INTROJOB.length) return {n: 0, tot: 0};
+  let n = 0, tot = 0; viewer.meshes.forEach((m, bi) => { if (m.userData.ph || !INTROJOB[bi]) return; tot++; if (bodyDone(bi)) n++; }); return {n, tot};
+}
+function hotBodies() { const s = new Set(); for (const id of nowPlan().nowJobs) for (const bi of VIZ[id]?.hl || []) s.add(bi); return s; }
+function doneMap() {
+  const d = viewer.meshes.map((m, bi) => bodyDone(bi));
+  if (prevDoneBodies) d.forEach((v, bi) => { if (v && !prevDoneBodies[bi]) flyAt[bi] = performance.now(); });
+  prevDoneBodies = d; return d;
+}
+function enterBuild() {
+  viewer.setBuild({intro: INTRO, done: doneMap(), fly: flyAt, hot: hotBodies(), hideFuture, live: !replay, s: buildS, onFrame: dt => replayTick(dt)});
+  viewer.frame(viewer.meshes.filter(m => !m.userData.ph), [1.15, .62, -1.25], .92);
+  renderBuild(true);
+}
+function replayTick(dt) {
+  if (!replay) return;
+  buildS += dt * 5 * replaySpeed; if (buildS >= SEQ.length + 2) { buildS = SEQ.length + 2; replay = false; renderBuild(); return; }
+  viewer.build.s = buildS; updateBar();
+}
+function stopReplay() { if (!replay && viewer?.build?.live !== false) return; replay = false; if (viewer?.build) { viewer.build.live = true; } renderBuild(); }
+function buildAction(a, el) {
+  const B = viewer.build; if (!B) return;
+  if (a === 'play') { if (replay) { replay = false; } else { if (B.live || buildS >= SEQ.length + 1) buildS = 0; replay = true; B.live = false; } }
+  else if (a === 'live') { replay = false; B.live = true; }
+  else if (a === 'seek') { replay = false; B.live = false; buildS = +el.dataset.i + 1.5; B.s = buildS; }
+  renderBuild();
+}
+function focusPhase(k) {
+  const ids = SEQ.filter(id => BY[id].ph === k), set = new Set(); ids.forEach(id => (VIZ[id]?.hl || []).forEach(bi => set.add(bi)));
+  const ms = [...set].map(bi => viewer.meshes[bi]).filter(Boolean); if (!ms.length) return;
+  viewer.frame(ms, null, 1.1); viewer.build.hot = set; clearTimeout(focusTimer);
+  focusTimer = setTimeout(() => { if (viewer.build) viewer.build.hot = hotBodies(); }, 2600);
+  $$('.bph').forEach(e => e.classList.toggle('sel', e.dataset.phase === k));
+}
+function seqStatus(id) { const s = status(BY[id]); return s; }
+function updateBar() {
+  const B = viewer.build; if (!B) return;
+  const i = Math.max(0, Math.min(SEQ.length - 1, Math.floor(buildS - 1)));
+  const lab = $('#bblab'); if (!lab) return;
+  if (B.live) { if ($('#hud .replay')) renderHud(); lab.innerHTML = `<b>Today</b> · parts in place are solid, <span class="k hot">orange</span> = being worked on now, faint = still to come`; }
+  else {
+    let n = 0, tot = 0; viewer.meshes.forEach((m, bi) => { if (m.userData.ph || !INTROJOB[bi]) return; tot++; if (INTRO[bi] + 1.5 <= buildS) n++; });
+    const pct = tot ? Math.round(n / tot * 100) : 0, jj = BY[SEQ[i]];
+    $('#hud').innerHTML = `<div class="hudc replay"><div class="big">${pct}<small>%</small></div><div><b>Replay: step ${i + 1} of ${SEQ.length}</b><span>${esc(PH[jj.ph].n)} · ${n} of ${tot} parts in place</span></div></div>`;
+    const j = jj; lab.innerHTML = `<b>Step ${i + 1} of ${SEQ.length}</b> · ${esc(PH[j.ph].n)} · <a data-play="${esc(j.id)}">${esc(j.id)} ${esc(j.t)}</a>`; }
+  const cur = $('#bbcur'); if (cur) cur.style.left = (B.live ? -10 : (buildS - 1) / SEQ.length * 100) + '%';
+  const pp = $('[data-bb=play]'); if (pp) pp.innerHTML = replay ? '❚❚ Pause' : '▶ Replay the build';
+}
+function renderHud() {
+  const pb = partsBuilt(), pct = pb.tot ? Math.round(pb.n / pb.tot * 100) : 0;
+  $('#hud').innerHTML = `<div class="hudc"><div class="big">${pct}<small>%</small></div><div><b>Shamir V2 is ${pct}% built</b><span>${pb.n} of ${pb.tot} parts in place · ${JOBS.filter(j => isDone(j.id)).length} jobs done</span></div></div>`;
+}
+function renderBuild(first) {
+  if (!viewer || !viewer.build) return;
+  const B = viewer.build; B.done = doneMap(); B.hot = hotBodies(); B.hideFuture = hideFuture; B.live = !replay && B.live !== false ? true : B.live;
+  // phase progress (left)
+  head();
+  const phs = D.phases.filter(p => JOBS.some(j => j.ph === p.k && !j.cancel)).map(p => { const js = JOBS.filter(j => j.ph === p.k && !j.cancel); const dn = js.filter(j => isDone(j.id)).length; const held = js.filter(j => j.paused && !isDone(j.id)).length; const ready = js.filter(j => status(j) === 'R').length;
+    const st = dn === js.length ? 'done' : held === js.length - dn ? 'held' : ready ? 'now' : dn ? 'part' : 'todo';
+    return `<button class="bph ${st}" data-phase="${p.k}"><span class="bn">${esc(p.n.replace(/^\d+\.\s*/, ''))}</span><span class="bc">${dn}/${js.length}</span><span class="bbar"><i style="width:${js.length ? dn / js.length * 100 : 0}%"></i></span>${st === 'now' ? `<em>${ready} ready</em>` : st === 'held' ? '<em class="h">on hold</em>' : ''}</button>`; }).join('');
+  $('#left').innerHTML = `<div class="pane"><h2>Build stages</h2><p class="mut small">Tap a stage to see its parts on the machine.</p>${phs}</div>`;
+  // right: ready now + recently done
+  const {curW, lanes, nowJobs} = nowPlan();
+  const recent = Object.entries(state).filter(([id, r]) => r.done && BY[id]).sort((a, b) => (b[1].at || 0) - (a[1].at || 0)).slice(0, 5);
+  const mini = j => `<div class="mini" data-play="${esc(j.id)}">${chk(j)}<div><b>${esc(j.id)}</b> ${esc(j.t)}<span class="mut">${LANE[j.lane]} · ${j.hrs} h${j.ppl > 1 ? ' · ' + j.ppl + ' people' : ''}</span></div><span class="go">▶</span></div>`;
+  $('#right').innerHTML = `<div class="pane"><h2>Can start now</h2><p class="mut small">${nowJobs.length} jobs at once: ${curW ? 'the welder and ' : ''}${nowJobs.length - (curW ? 1 : 0)} free hands. <a data-go-now>Full board →</a></p>${nowJobs.map(id => mini(BY[id])).join('') || '<div class="empty">Nothing is ready. See Plan for what we are waiting on.</div>'}
+    <h3>Just finished</h3>${recent.map(([id, r]) => `<div class="mini done" data-play="${esc(id)}"><span class="chk on">✓</span><div><b>${esc(id)}</b> ${esc(BY[id].t)}<span class="mut">${r.by ? esc(r.by) + ' · ' : ''}${r.at ? esc(new Date(r.at).toLocaleDateString(undefined, {month: 'short', day: 'numeric'})) : ''}</span></div></div>`).join('') || '<p class="mut small">Nothing ticked yet.</p>'}</div>`;
+  // HUD
+  renderHud();
+  // bottom bar: one tick per job in build order
+  const segs = SEQ.map((id, i) => { const s = seqStatus(id); return `<i class="s${s}" data-bb="seek" data-i="${i}" title="${esc(id + ' ' + BY[id].t)}"></i>`; }).join('');
+  $('#buildbar').innerHTML = `<div class="bbrow"><button class="btn pri" data-bb="play">▶ Replay the build</button><button class="btn ghost${B.live ? ' on' : ''}" data-bb="live">● Today</button>
+    <label class="tgl"><input type="checkbox" id="bhide"${hideFuture ? ' checked' : ''}> Hide parts not built yet</label>
+    <select id="bspd" aria-label="Replay speed">${[[.5, 'Slow'], [1, 'Normal'], [2, 'Fast'], [4, 'Very fast']].map(([v, n]) => `<option value="${v}"${v == replaySpeed ? ' selected' : ''}>${n}</option>`).join('')}</select>
+    <span id="bblab" class="bblab"></span></div>
+    <div class="seq">${segs}<div id="bbcur"></div></div>
+    <div class="seqkey"><span><i class="sD"></i>done</span><span><i class="sR"></i>ready now</span><span><i class="sB"></i>later</span><span><i class="sX"></i>waiting on delivery or decision</span><span><i class="sP"></i>on hold (redesign)</span></div>`;
+  updateBar();
+}
 // ================= shell =================
 function head() {
-  const dn = JOBS.filter(j => isDone(j.id)).length;
-  $('#metro').innerHTML = GATES.map(([g, id]) => { const d = isDone(id); return `<div class="stop${d ? ' d' : ''}"><div class="dot"></div><b>${g}</b><span>${esc(d ? 'done' : when(id))}</span></div>`; }).join('');
-  const W = JOBS.filter(j => j.lane === 'W' && live(j)), ready = JOBS.filter(j => j.lane === 'H' && status(j) === 'R').length;
-  $('#kp').innerHTML = `<span><b>${dn} / ${JOBS.filter(j => !j.cancel).length}</b>jobs done</span><span><b>${W.length}</b>welder jobs left (${W.reduce((a, j) => a + j.hrs, 0).toFixed(0)} h)</span><span><b>${ready}</b>free-hands jobs ready</span><span><b>${JOBS.filter(j => j.lane === 'X' && !isDone(j.id)).length}</b>things waited on</span><span><b>${JOBS.filter(j => j.paused && !isDone(j.id)).length}</b>on hold (redesign)</span>`;
+  const dn = JOBS.filter(j => isDone(j.id)).length, tot = JOBS.filter(j => !j.cancel).length;
+  const pb = partsBuilt(), pct = pb.tot ? Math.round(pb.n / pb.tot * 100) : 0;
+  $('#hstat').innerHTML = `<div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div><b>${pb.n} of ${pb.tot} parts in place</b><span>${dn} of ${tot} jobs done · ${JOBS.filter(j => status(j) === 'R' && j.lane !== 'X').length} ready now</span></div>`;
 }
 let pend = false;
 function render() {
@@ -304,23 +417,26 @@ function render() {
   pend = false; schedule(); head();
   if (view === 'job') { if (curJob) { const keepT = viewer.t; const y = $('#right').scrollTop; $('#left').innerHTML = jobList(); bindLeft(); refreshJobHeader(); $('#right').scrollTop = y; viewer.t = keepT; } return; }
   if (view === 'parts') return;
+  if (view === 'build') { renderBuild(); return; }
   const y = scrollY;
-  $('#main').innerHTML = ({now: vNow, welder: vWelder, all: vAll, welds: vWelds, waiting: vWaiting, dates: vDates, open: vOpen}[view])();
-  if (view === 'all') { $('#fl').value = filt.lane; $('#fs').value = filt.st; $('#fp').value = filt.ph; $('#fq').value = filt.q; }
+  $('#main').innerHTML = ({now: vNow, all: vAll, plan: vPlan}[view])();
+  if (view === 'all') { $('#fp').value = filt.ph; $('#fq').value = filt.q; }
   scrollTo(0, y); runThumbs();
 }
 function refreshJobHeader() { const j = BY[curJob]; const c = $('#right .jh .chk'); if (c) c.outerHTML = chk(j); const m = $('#right .jh .meta'); if (m) m.innerHTML = `<span class="tag t${j.lane}">${LANE[j.lane]}</span>${j.lane !== 'X' ? `<span>${j.hrs} h</span>` : ''}${stTxt(j)}${status(j) !== 'D' ? `<span>Proj. ${esc(when(curJob))}</span>` : ''}`; }
 let rq = 0; function soon() { cancelAnimationFrame(rq); rq = requestAnimationFrame(render); }
 function setView(v, doRender = true) {
-  view = v; $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
-  const w = v === 'job' || v === 'parts';
-  $('#work').hidden = !w; $('#main').hidden = w; $('#playbar').hidden = v !== 'job';
-  document.body.classList.toggle('w3d', w);
+  if (view === 'build' && v !== 'build') stopReplay();
+  view = v; $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v || (v === 'job' && b.dataset.v === 'all')));
+  const w = v === 'job' || v === 'parts' || v === 'build';
+  $('#work').hidden = !w; $('#main').hidden = w; $('#playbar').hidden = v !== 'job'; $('#buildbar').hidden = v !== 'build'; $('#hud').hidden = v !== 'build';
+  $('#work').className = v; document.body.classList.toggle('w3d', w);
   viewer && (viewer.active = w, requestAnimationFrame(() => viewer.resize()));
-  if (!w) location.hash = v;
+  if (!w || v === 'build') location.hash = v;
   if (doRender) {
     if (v === 'job') playJob(curJob || firstReady());
-    else if (v === 'parts') { if (curPart) showPart(curPart); else { $('#left').innerHTML = partList(); bindLeft(); viewer.showAll(); $('#right').innerHTML = `<h2>Every part</h2><p>Click a part in the 3D view or the list: what it is, stock, BOM line, supplier, what gets done to it, what it's welded or bolted to, and every job that touches it.</p><p class="mut">Purple shapes are rough stand-ins for parts not in the CAD yet (motor, coupling, mount plate, cylinders).</p>`; } }
+    else if (v === 'parts') { if (curPart) showPart(curPart); else { $('#left').innerHTML = partList(); bindLeft(); viewer.showAll(); $('#right').innerHTML = `<div class="pane"><h2>Every part</h2><p>Click a part in the 3D view or the list: what it is, stock, BOM line, supplier, what gets done to it, what it's welded or bolted to, and every job that touches it.</p><p class="mut">Model: ${esc(D.source || '')}. Purple shapes are rough stand-ins for parts not in the CAD (motor, coupling, mount plate, cylinders).</p></div>`; } }
+    else if (v === 'build') { enterBuild(); }
     else render();
   }
 }
@@ -333,7 +449,7 @@ function bindRight() {}
 
 // ---------- events ----------
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-t],[data-o],[data-go],[data-play],[data-part],[data-stp],[data-hold],nav button');
+  const t = e.target.closest('[data-gone],[data-go-now],[data-t],[data-o],[data-go],[data-play],[data-part],[data-stp],[data-hold],[data-chip],[data-phase],[data-bb],nav button');
   if (!t) return;
   if (t.matches('nav button')) { setView(t.dataset.v); scrollTo(0, 0); return; }
   if (t.dataset.t) {
@@ -343,19 +459,26 @@ document.addEventListener('click', e => {
     if (on && !me()) { askName(() => save(id, {done: true, by: me(), at: Date.now()})); return; }
     banner(''); save(id, {done: on, by: on ? me() : '', at: on ? Date.now() : ''}); return;
   }
-  if (t.dataset.hold) { filt.st = t.dataset.hold; filt.lane = ''; filt.ph = ''; filt.q = ''; setView('all'); scrollTo(0, 0); return; }
+  if (t.hasAttribute('data-gone')) { showGone = !showGone; $('#left').innerHTML = partList(); bindLeft(); return; }
+  if (t.hasAttribute('data-go-now')) { setView('now'); return; }
+  if (t.dataset.hold) { filt = {chip: t.dataset.hold, q: '', ph: ''}; setView('all'); scrollTo(0, 0); return; }
+  if (t.dataset.chip != null) { filt.chip = t.dataset.chip; render(); return; }
+  if (t.dataset.phase) { focusPhase(t.dataset.phase); return; }
+  if (t.dataset.bb) { buildAction(t.dataset.bb, t); return; }
   if (t.dataset.stp != null) { viewer.seekStep(+t.dataset.stp); return; }
   if (t.dataset.play) { playJob(t.dataset.play); return; }
   if (t.dataset.part) { showPart(t.dataset.part); return; }
   if (t.dataset.o) { const id = t.dataset.o; openCards.has(id) ? openCards.delete(id) : openCards.add(id); render(); return; }
-  if (t.dataset.go) { const id = t.dataset.go; openCards.add(id); filt = {lane: '', st: '', q: '', ph: ''}; if (view !== 'all') setView('all', false); render(); const c = document.getElementById('c-' + id); c && c.scrollIntoView({block: 'center'}); }
+  if (t.dataset.go) { const id = t.dataset.go; openCards.add(id); stopReplay(); filt = {chip: '', q: '', ph: ''}; if (view !== 'all') setView('all', false); render(); const c = document.getElementById('c-' + id); c && c.scrollIntoView({block: 'center'}); }
 });
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.eta) { save(t.dataset.eta, {eta: t.value}); return; }
   if (t.dataset.n) { save(t.dataset.n, {note: t.value}); return; }
   if (t.id === 'hands') { settings.hands = +t.value; saveSettings(); render(); return; }
-  if (['fl', 'fs', 'fp'].includes(t.id)) { filt.lane = $('#fl').value; filt.st = $('#fs').value; filt.ph = $('#fp').value; render(); }
+  if (t.id === 'fp') { filt.ph = t.value; render(); }
+  if (t.id === 'bspd') { replaySpeed = +t.value; }
+  if (t.id === 'bhide') { hideFuture = t.checked; if (viewer.build) viewer.build.hideFuture = hideFuture; }
 });
 document.addEventListener('focusout', () => { if (pend) setTimeout(render, 50); });
 let qt; document.addEventListener('input', e => { if (e.target.id === 'fq') { clearTimeout(qt); qt = setTimeout(() => { filt.q = e.target.value; render(); const f = $('#fq'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); }, 300); } });
@@ -371,7 +494,8 @@ function hashRoute() {
   const h = decodeURIComponent(location.hash.slice(1)); const [v, arg] = h.split('/');
   if (v === 'job' && arg && BY[arg]) { if (arg !== curJob || view !== 'job') playJob(arg); }
   else if (v === 'parts') { if (arg && PARTS[arg]) { if (arg !== curPart || view !== 'parts') showPart(arg); } else if (view !== 'parts') setView('parts'); }
-  else if (['now', 'welder', 'all', 'welds', 'waiting', 'dates', 'open'].includes(v) && v !== view) setView(v);
+  else if (['build', 'now', 'all', 'plan'].includes(v) && v !== view) setView(v);
+  else if (['welder', 'welds', 'waiting', 'dates', 'open'].includes(v)) { filt.chip = {welder: 'W', welds: 'WL', waiting: 'X', open: 'F', dates: ''}[v]; setView(v === 'dates' ? 'plan' : 'all'); }
 }
 
 // ================= boot =================
@@ -381,17 +505,17 @@ function topo() { const seen = new Set(); ORDER = []; const visit = id => { if (
     const [jobs, viz, parts, mesh, seed] = await Promise.all([
       fetch('data/jobs.json').then(r => r.json()), fetch('data/viz.json').then(r => r.json()), fetch('data/parts.json').then(r => r.json()),
       fetch('data/mesh.bin').then(r => r.arrayBuffer()), fetch('data/seed-ticks.json').then(r => r.json()).catch(() => ({}))]);
-    D = Object.assign(jobs, {bodies: parts.bodies}); VIZ = viz.jobs; PARTS = parts.parts;
+    D = Object.assign(jobs, {bodies: parts.bodies, source: parts.source}); VIZ = viz.jobs; PARTS = parts.parts;
     JOBS = D.jobs; JOBS.forEach(j => BY[j.id] = j); D.phases.forEach(p => PH[p.k] = p); topo();
     for (const [id, v] of Object.entries(VIZ)) for (const k of new Set(v.hl.map(i => parts.bodies[i]?.k || null).filter(Boolean))) (jobsOfPart[k] ??= []).push(id);
     if (!lsLoad()) state = seed.jobs || {};
     viewer = new Viewer($('#c'), Object.assign(parts, {mesh}));
     viewer.onStep = (i, sub, f) => viewerStepHook(i, sub, f);
-    $('#loading').remove();
+    $('#loading').remove(); buildIntro();
     const c = $('#c'); let down = null;
     c.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
     c.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return; const o = viewer.pick(e); if (o && PARTS[o.userData.key]) showPart(o.userData.key); });
-    c.addEventListener('pointermove', e => { if (e.buttons) return; const o = viewer.pick(e), tip = $('#tip'); if (!o) { tip.hidden = true; return; } const r = c.getBoundingClientRect(); tip.hidden = false; tip.style.left = (e.clientX - r.left + 12) + 'px'; tip.style.top = (e.clientY - r.top + 12) + 'px'; const k = o.userData.key; tip.textContent = (/^[A-Z]{2}-\d/.test(k) ? k + ' · ' : '') + (PARTS[k]?.name || k); });
+    c.addEventListener('pointermove', e => { if (e.buttons) return; const o = viewer.pick(e), tip = $('#tip'); if (!o) { tip.hidden = true; return; } const r = c.getBoundingClientRect(); tip.hidden = false; tip.style.left = (e.clientX - r.left + 12) + 'px'; tip.style.top = (e.clientY - r.top + 12) + 'px'; const k = o.userData.key; const bi = o.userData.bi, ij = INTROJOB[bi]; tip.innerHTML = `<b>${esc((/^[A-Z]{2}-\d/.test(k) ? k + ' · ' : '') + (PARTS[k]?.name || k))}</b>` + (view === 'build' && ij ? `<span>${bodyDone(bi) ? 'In place (' + esc(ij) + ' done)' : 'Goes on in ' + esc(ij) + ' · ' + esc(BY[ij].t)}</span>` : ''); });
     $('#pp').onclick = () => { viewer.playing = !viewer.playing; $('#pp').textContent = viewer.playing ? '❚❚' : '▶'; };
     $('#scrub').oninput = e => { viewer.playing = false; $('#pp').textContent = '▶'; viewer.seek(e.target.value / 1000); };
     $('#spd').onchange = e => viewer.speed = +e.target.value;
@@ -403,7 +527,7 @@ function topo() { const seen = new Set(); ORDER = []; const visit = id => { if (
     $('#sSave').onclick = () => { localStorage.setItem('shamir-name', $('#sName').value.trim()); const u = $('#sUrl').value.trim(); u ? localStorage.setItem('shamir-sync-url', u) : localStorage.removeItem('shamir-sync-url'); pull(); };
     addEventListener('hashchange', hashRoute);
     const h = location.hash.slice(1);
-    if (h) { view = ''; hashRoute(); if (!view) setView('now'); } else setView('now');
+    if (h) { view = ''; hashRoute(); if (!view) setView('build'); } else setView('build');
     syncBadge(); await pull(); push();
     setInterval(() => { if (!document.hidden) { pull(); push(); } }, 20000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });

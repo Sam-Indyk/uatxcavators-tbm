@@ -6,7 +6,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const LANE = {W: 'Welder', H: 'Free hands', X: 'Waiting on'};
 const OFF = new Set(['2026-12-24', '2026-12-25', '2027-01-01']);
-const GATES = [['W1', 'B19', 'Box to job shop'], ['W1b', 'T15', 'Thrust box'], ['Back', 'J03', 'Bore checked'], ['Frame', 'M15', 'Frame welded'], ['W2', 'A17', 'Head on'], ['Shell', 'Z09', 'Shell closed'], ['W3', 'X08', 'Tests done']];
+const GATES = [['W1', 'B19', 'Bulkhead box welded'], ['W1b', 'T15', 'Thrust box'], ['Frame', 'M15', 'Frame welded'], ['W2', 'A17', 'Head on'], ['Shell', 'Z09', 'Shell closed'], ['W3', 'X08', 'Tests done']];
 const BUILD_ANIMS = new Set(['weld', 'tack', 'fit', 'bolt']);
 const OPNAME = {drill: 'Drill', tap: 'Tap', annular: 'Mag drill', csk: 'Countersink', plug: 'Plug holes', weld: 'Weld', tack: 'Tack', grind: 'Grind', scribe: 'Scribe', reach: 'Gun-reach trial', deburr: 'Deburr', plasma: 'Plasma cut', hose: 'Run hoses',
   fit: 'Fit', deliver: 'Arrives', transport: 'Job shop trip', laminate: 'Stack', flip: 'Flip', spin: 'Spin', thrust: 'Thrust', mark: 'Mark', count: 'Count', measure: 'Measure', square: 'Square check', wipe: 'Degrease', heat: 'Heat', grease: 'Grease', spray: 'Spray',
@@ -63,9 +63,12 @@ function syncBadge() {
 
 // ================= job logic =================
 const isDone = id => !!state[id]?.done;
+// Dec 20 holds: a cancelled job counts as satisfied for what comes after it; a paused (on hold) job never is.
+const ok = id => isDone(id) || !!BY[id]?.cancel;
+const live = j => !isDone(j.id) && !j.cancel && !j.paused;
 const eta = j => state[j.id]?.eta || j.eta || '';
-function status(j) { if (isDone(j.id)) return 'D'; if (j.lane === 'X') return 'X'; return j.dep.every(isDone) ? 'R' : 'B'; }
-function blockers(j, seen = new Set()) { const out = new Set(); for (const d of j.dep) { if (isDone(d) || seen.has(d)) continue; seen.add(d); const p = BY[d]; if (p.lane === 'X') out.add(d); blockers(p, seen).forEach(x => out.add(x)); } return out; }
+function status(j) { if (isDone(j.id)) return 'D'; if (j.cancel) return 'C'; if (j.paused) return 'P'; if (j.lane === 'X') return 'X'; return j.dep.every(ok) ? 'R' : 'B'; }
+function blockers(j, seen = new Set()) { const out = new Set(); for (const d of j.dep) { if (ok(d) || seen.has(d)) continue; seen.add(d); const p = BY[d]; if (p.lane === 'X' || p.paused) out.add(d); blockers(p, seen).forEach(x => out.add(x)); } return out; }
 function anc(id, acc = new Set()) { for (const d of BY[id].dep) if (!acc.has(d)) { acc.add(d); anc(d, acc); } return acc; }
 const builtCache = {};
 function builtFor(id) {
@@ -85,10 +88,11 @@ function schedule(strict) {
   const etaH = s => { if (!s || strict) return Infinity; let d = pd(s); if (d < start) return 0; while (!work(d)) d.setDate(d.getDate() + 1); const i = dayIdx[ds(d)]; return i == null ? Infinity : i * 8; };
   const keep = SCH; let wFree = 0; const hands = Array.from({length: N}, (_, k) => ({k, free: 0})); SCH = {};
   // welder-needed hands jobs first, like the old Now view
-  const Wopen = ORDER.filter(i => BY[i].lane === 'W' && !isDone(i)); const need = new Set(); Wopen.slice(0, 4).forEach(id => anc(id).forEach(a => need.add(a)));
+  const Wopen = ORDER.filter(i => BY[i].lane === 'W' && live(BY[i])); const need = new Set(); Wopen.slice(0, 4).forEach(id => anc(id).forEach(a => need.add(a)));
   for (const id of ORDER) {
     const j = BY[id];
-    if (isDone(id)) { SCH[id] = {s: 0, f: 0}; continue; }
+    if (isDone(id) || j.cancel) { SCH[id] = {s: 0, f: 0}; continue; }
+    if (j.paused) { SCH[id] = {s: Infinity, f: Infinity}; continue; }
     let e = 0; for (const d of j.dep) e = Math.max(e, SCH[d]?.f ?? Infinity);
     if (j.lane === 'X') { const f = Math.max(e, etaH(eta(j))); SCH[id] = {s: f, f}; continue; }
     if (e === Infinity) { SCH[id] = {s: Infinity, f: Infinity}; continue; }
@@ -101,7 +105,7 @@ function schedule(strict) {
   SCH._day = h => h === Infinity ? null : pd(days[Math.min(days.length - 1, Math.floor(Math.max(0, h - 1e-6) / 8))]);
   SCH._need = need;
 }
-function when(id) { const s = SCH[id]; if (!s) return ''; if (isDone(id)) return 'done'; if (s.f === Infinity) return 'no date yet'; return fmt(SCH._day(s.f)); }
+function when(id) { const s = SCH[id]; if (!s) return ''; if (isDone(id)) return 'done'; if (BY[id].cancel) return 'cancelled'; if (BY[id].paused) return 'on hold'; if (s.f === Infinity) return 'no date yet'; return fmt(SCH._day(s.f)); }
 
 // ================= small render helpers =================
 const nameOf = r => r?.by || '';
@@ -110,13 +114,17 @@ function stTxt(j) {
   const s = status(j);
   if (s === 'D') { const r = state[j.id]; return `<span class="st sD">Done${r.by ? ' by ' + esc(r.by) : ''}${r.at ? ' · ' + esc(new Date(r.at).toLocaleDateString(undefined, {month: 'short', day: 'numeric'})) : ''}</span>`; }
   if (s === 'X') { const e = eta(j); return `<span class="st sX">Waiting${e ? ' · expected ' + esc(fmt(pd(e))) : ' · no date'}</span>`; }
+  if (s === 'C') return `<span class="st sC">Cancelled</span>`;
+  if (s === 'P') return `<span class="st sP">On hold</span>`;
   if (s === 'R') return `<span class="st sR">Ready now</span>`;
-  const b = [...blockers(j)]; return `<span class="st sB">After ${j.dep.filter(d => !isDone(d)).map(esc).join(', ')}${b.length ? ' · waits on ' + b.map(esc).join(', ') : ''}</span>`;
+  const b = [...blockers(j)].map(d => BY[d].paused ? d + ' (on hold)' : d); return `<span class="st sB">After ${j.dep.filter(d => !ok(d)).map(esc).join(', ')}${b.length ? ' · waits on ' + b.map(esc).join(', ') : ''}</span>`;
+}
+function why(j) { const r = j.cancel || j.paused; return r && !isDone(j.id) ? `<div class="why ${j.cancel ? 'wC' : 'wP'}">${esc(r)}</div>` : '';
 }
 function ops(j) { const v = VIZ[j.id]; if (!v) return ''; return [...new Set(v.anims.map(a => OPNAME[a.t] || a.t))].map(o => `<span class="op">${esc(o)}</span>`).join(''); }
 function card(j, big) {
   const isOpen = big || openCards.has(j.id), s = status(j);
-  let h = `<div class="card${big ? ' big' : ''}${s === 'D' ? ' done' : ''}" id="c-${esc(j.id)}"><div class="top">${chk(j)}<div class="tt"><div class="t" data-o="${esc(j.id)}">${esc(j.id)} · ${esc(j.t)}</div><div class="meta"><span class="tag t${j.lane}">${LANE[j.lane]}</span>${j.lane !== 'X' ? `<span>${j.hrs} h${j.ppl > 1 ? ' · ' + j.ppl + ' people' : ''}</span>` : ''}${j.hold ? '<span class="tag tX">Hold point</span>' : ''}${j.flag ? '<span class="tag tX">Open item</span>' : ''}${stTxt(j)}<span>${s !== 'D' ? 'Proj. ' + esc(when(j.id)) : ''}</span></div></div><button class="show" data-play="${esc(j.id)}" title="Show this job on the 3D model">▶ 3D</button></div>`;
+  let h = `<div class="card${big ? ' big' : ''}${s === 'D' ? ' done' : ''}${s === 'C' || s === 'P' ? ' held' : ''}" id="c-${esc(j.id)}"><div class="top">${chk(j)}<div class="tt"><div class="t" data-o="${esc(j.id)}">${esc(j.id)} · ${esc(j.t)}</div><div class="meta"><span class="tag t${j.lane}">${LANE[j.lane]}</span>${j.lane !== 'X' ? `<span>${j.hrs} h${j.ppl > 1 ? ' · ' + j.ppl + ' people' : ''}</span>` : ''}${j.hold ? '<span class="tag tX">Hold point</span>' : ''}${j.flag ? '<span class="tag tX">Open item</span>' : ''}${stTxt(j)}<span>${s !== 'D' ? 'Proj. ' + esc(when(j.id)) : ''}</span></div></div><button class="show" data-play="${esc(j.id)}" title="Show this job on the 3D model">▶ 3D</button></div>` + why(j);
   if (isOpen) h += detail(j);
   return h + `</div>`;
 }
@@ -128,7 +136,7 @@ function detail(j) {
   if (j.safety) h += `<div class="box s"><b>Safety:</b> ${esc(j.safety)}</div>`;
   if (j.flag) h += `<div class="box f"><b>Open item:</b> ${esc(j.flag)}</div>`;
   if (VIZ[j.id]?.note) h += `<div class="box f"><b>About the 3D view:</b> ${esc(VIZ[j.id].note)}</div>`;
-  if (j.dep.length) h += `<div class="deps">Needs: ${j.dep.map(d => `<a data-go="${esc(d)}" class="${isDone(d) ? 'ok' : ''}">${esc(d)} ${esc(BY[d].t)}${isDone(d) ? ' ✓' : ''}</a>`).join(' · ')}</div>`;
+  if (j.dep.length) h += `<div class="deps">Needs: ${j.dep.map(d => `<a data-go="${esc(d)}" class="${ok(d) ? 'ok' : ''}">${esc(d)} ${esc(BY[d].t)}${isDone(d) ? ' ✓' : BY[d].cancel ? ' (cancelled)' : BY[d].paused ? ' (on hold)' : ''}</a>`).join(' · ')}</div>`;
   const nx = JOBS.filter(x => x.dep.includes(j.id)); if (nx.length) h += `<div class="deps">Unlocks: ${nx.map(x => `<a data-go="${esc(x.id)}">${esc(x.id)}</a>`).join(', ')}</div>`;
   const keys = [...new Set((VIZ[j.id]?.hl || []).map(i => D.bodies[i]?.k || null).filter(Boolean))];
   if (keys.length) h += `<div class="deps">Parts: ${keys.map(k => `<a data-part="${esc(k)}">${esc(k)}</a>`).join(' ')}</div>`;
@@ -155,9 +163,14 @@ function runThumbs() {
 function laneCard(j, extra = '') {
   return `<div class="lc ${status(j) === 'R' ? '' : 'later'}" data-play="${esc(j.id)}">${thumbImg(j.id)}<div class="lcb"><div class="lct">${chk(j)}<div><b>${esc(j.id)}</b> ${esc(j.t)}</div></div><div class="meta"><span>${j.hrs} h${j.ppl > 1 ? ' · ' + j.ppl + ' people' : ''}</span>${ops(j)}${extra}</div></div></div>`;
 }
+function heldNote() {
+  const P = JOBS.filter(j => j.paused && !isDone(j.id)), C = JOBS.filter(j => j.cancel && !isDone(j.id));
+  if (!P.length && !C.length) return '';
+  return `<p class="heldnote"><b>${P.length} jobs on hold</b> for the no-lathe bearing redesign (bulkhead box, seal carrier and rear cover, hub stack, frame M05 on, bearing assembly) and <b>${C.length} cancelled</b> (job shop). They stay in the list, marked with the reason, and are left out of the columns below. <a data-hold="P">See jobs on hold</a> · <a data-hold="C">See cancelled</a></p>`;
+}
 function vNow() {
   const N = settings.hands;
-  const Wq = ORDER.map(i => BY[i]).filter(j => j.lane === 'W' && !isDone(j.id));
+  const Wq = ORDER.map(i => BY[i]).filter(j => j.lane === 'W' && live(j));
   const curW = Wq.find(j => status(j) === 'R');
   const readyH = ORDER.map(i => BY[i]).filter(j => j.lane === 'H' && status(j) === 'R');
   // today's plan per hand from the schedule
@@ -167,36 +180,36 @@ function vNow() {
   lanes.forEach(l => l.sort((a, b) => NS[a].s - NS[b].s));
   const nowJobs = new Set([curW?.id, ...lanes.map(l => l.find(id => status(BY[id]) === 'R'))].filter(Boolean));
   let h = `<div class="nowhead"><div><h2>Right now: ${nowJobs.size} job${nowJobs.size === 1 ? '' : 's'} can run at the same time</h2><p class="lanehead">1 welder + <label>free hands on site <select id="hands">${[1, 2, 3, 4, 5, 6, 8, 10].map(k => `<option${k == N ? ' selected' : ''}>${k}</option>`).join('')}</select></label>. Each column is one person. Tap a card to watch the job on the 3D model; tap the square when it's done and the next job slides up.</p></div>
-    <div class="legend"><span class="op">Drill</span> <span class="op">Weld</span>… = what the 3D shows · faded card = starts after the one above</div></div>`;
+    ${heldNote()}<div class="legend"><span class="op">Drill</span> <span class="op">Weld</span>… = what the 3D shows · faded card = starts after the one above</div></div>`;
   h += `<div class="lanes" style="--n:${N + 1}">`;
   // welder lane
   h += `<section class="lane w"><h3><i style="background:var(--red)"></i>Welder</h3>`;
   if (curW) h += laneCard(curW, '<span class="tag tW">Now</span>');
-  else { const w = Wq[0]; h += `<div class="empty"><b>The welder has nothing ready.</b>${w ? ` Next weld ${esc(w.id)} waits on ${w.dep.filter(d => !isDone(d)).map(d => `<a data-play="${esc(d)}">${esc(d)}</a>`).join(', ')}.` : ' All welds done.'}</div>`; }
-  Wq.filter(j => j !== curW).slice(0, 4).forEach(j => h += laneCard(j, `<span class="mut">${esc(status(j) === 'R' ? 'ready' : 'after ' + j.dep.filter(d => !isDone(d)).join(', '))}</span>`));
+  else { const w = Wq[0]; h += `<div class="empty"><b>The welder has nothing ready.</b>${w ? ` Next weld ${esc(w.id)} waits on ${w.dep.filter(d => !ok(d)).map(d => `<a data-play="${esc(d)}">${esc(d)}</a>`).join(', ')}.` : ' All welds done.'}</div>`; }
+  Wq.filter(j => j !== curW).slice(0, 4).forEach(j => h += laneCard(j, `<span class="mut">${esc(status(j) === 'R' ? 'ready' : 'after ' + j.dep.filter(d => !ok(d)).join(', '))}</span>`));
   h += `</section>`;
   for (let k = 0; k < N; k++) {
     const l = lanes[k]; const first = l[0];
     h += `<section class="lane"><h3><i style="background:var(--blue)"></i>Hands ${k + 1}</h3>`;
     if (!l.length) h += `<div class="empty">Nothing scheduled. ${readyH.length ? 'Help on a job in another column.' : 'Everything left waits on a delivery or the welder.'}</div>`;
     l.slice(0, 4).forEach((id, i) => { const j = BY[id]; const others = (NS[id].lanes || []).filter(x => x !== k).map(x => 'Hands ' + (x + 1));
-      const tag = i === 0 && status(j) === 'R' ? '<span class="tag tH">Now</span>' : `<span class="mut">${status(j) === 'R' ? 'next' : 'after ' + esc(j.dep.filter(d => !isDone(d)).join(', '))}</span>`;
+      const tag = i === 0 && status(j) === 'R' ? '<span class="tag tH">Now</span>' : `<span class="mut">${status(j) === 'R' ? 'next' : 'after ' + esc(j.dep.filter(d => !ok(d)).join(', '))}</span>`;
       h += laneCard(j, tag + (others.length ? `<span class="mut">with ${others.join(', ')}</span>` : '') + (SCH._need.has(id) ? '<span class="tag tW">Welder needs this</span>' : '')); });
     h += `</section>`;
   }
   h += `</div>`;
-  const X = ORDER.map(i => BY[i]).filter(j => j.lane === 'X' && !isDone(j.id)).map(j => [j, JOBS.filter(k => !isDone(k.id) && blockers(k).has(j.id)).length]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const X = ORDER.map(i => BY[i]).filter(j => j.lane === 'X' && live(j)).map(j => [j, JOBS.filter(k => !isDone(k.id) && blockers(k).has(j.id)).length]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 8);
   h += `<h3>Biggest things we are waiting on</h3><div class="waitgrid">${X.map(([j, n]) => `<div class="card"><div class="top">${chk(j)}<div class="tt"><div class="t" data-go="${esc(j.id)}">${esc(j.t)}</div><div class="meta">${stTxt(j)}<span>holds up ${n} jobs</span></div></div></div></div>`).join('')}</div>`;
   return h;
 }
 function vWelder() { const W = ORDER.map(i => BY[i]).filter(j => j.lane === 'W'); return `<h2>Every welder job in order (${W.filter(j => isDone(j.id)).length} of ${W.length} done)</h2><p class="lanehead">Tap a title for the steps and the weld sizes, or ▶ 3D to watch it.</p>` + W.map(j => card(j)).join(''); }
 function vAll() {
-  let h = `<div class="filt"><select id="fl" aria-label="Lane"><option value="">All lanes</option><option value="W">Welder</option><option value="H">Free hands</option><option value="X">Waiting on</option></select><select id="fs" aria-label="Status"><option value="">Any status</option><option value="R">Ready now</option><option value="B">Not ready</option><option value="X">Waiting</option><option value="D">Done</option><option value="T">Not done</option></select><select id="fp" aria-label="Phase"><option value="">All phases</option>${D.phases.map(p => `<option value="${p.k}">${esc(p.n)}</option>`).join('')}</select><input id="fq" type="search" placeholder="Search jobs, parts, steps" aria-label="Search"></div>`;
+  let h = `<div class="filt"><select id="fl" aria-label="Lane"><option value="">All lanes</option><option value="W">Welder</option><option value="H">Free hands</option><option value="X">Waiting on</option></select><select id="fs" aria-label="Status"><option value="">Any status</option><option value="R">Ready now</option><option value="B">Not ready</option><option value="X">Waiting</option><option value="D">Done</option><option value="T">Not done</option><option value="P">On hold (redesign)</option><option value="C">Cancelled</option></select><select id="fp" aria-label="Phase"><option value="">All phases</option>${D.phases.map(p => `<option value="${p.k}">${esc(p.n)}</option>`).join('')}</select><input id="fq" type="search" placeholder="Search jobs, parts, steps" aria-label="Search"></div>`;
   const q = filt.q.toLowerCase();
   for (const p of D.phases) {
     if (filt.ph && filt.ph !== p.k) continue;
     const all = JOBS.filter(j => j.ph === p.k), dn = all.filter(j => isDone(j.id)).length;
-    const js = all.filter(j => (!filt.lane || j.lane === filt.lane) && (!filt.st || (filt.st === 'T' ? status(j) !== 'D' : status(j) === filt.st)) && (!q || JSON.stringify(j).toLowerCase().includes(q)));
+    const js = all.filter(j => (!filt.lane || j.lane === filt.lane) && (!filt.st || (filt.st === 'T' ? !'DC'.includes(status(j)) : status(j) === filt.st)) && (!q || JSON.stringify(j).toLowerCase().includes(q)));
     if (!js.length) continue;
     h += `<div class="ph"><div class="phh"><h3>${esc(p.n)}</h3><span class="small mut">${dn} of ${all.length} done</span></div><div class="bar"><i style="width:${all.length ? dn / all.length * 100 : 0}%"></i></div><p class="small mut">${esc(p.d)}</p>${js.map(j => card(j)).join('')}</div>`;
   }
@@ -210,7 +223,7 @@ function vDates() {
   let h = `<h2>Projected dates</h2><p class="lanehead">Weekdays only (no Dec 24-25 or Jan 1), 8 hours a day, one welder and <label>free hands on site: <select id="hands">${[1, 2, 3, 4, 5, 6, 8, 10].map(k => `<option${k == N ? ' selected' : ''}>${k}</option>`).join('')}</select></label>. Hours per job are rough estimates. Waiting items use their expected dates; one with no date holds everything after it.</p>`;
   h += `<div class="scroll"><table class="stack"><thead><tr><th>Gate</th><th>Job</th><th>Projected</th></tr></thead><tbody>${GATES.map(([g, id, t]) => `<tr><td><b>${g}</b> ${esc(t)}</td><td><a data-go="${id}">${id} ${esc(BY[id].t)}</a></td><td>${esc(when(id))}</td></tr>`).join('')}</tbody></table></div>`;
   h += `<h3>By phase</h3><div class="scroll"><table class="stack"><thead><tr><th>Phase</th><th>Jobs left</th><th>Welder hours left</th><th>Projected finish</th></tr></thead><tbody>`;
-  for (const p of D.phases) { const js = JOBS.filter(j => j.ph === p.k && !isDone(j.id)); const f = Math.max(0, ...js.map(j => SCH[j.id]?.f ?? 0)); h += `<tr><td>${esc(p.n)}</td><td>${js.length}</td><td>${js.filter(j => j.lane === 'W').reduce((a, j) => a + j.hrs, 0).toFixed(1)}</td><td>${js.length ? (f === Infinity ? 'no date yet' : esc(fmt(SCH._day(f)))) : 'done'}</td></tr>`; }
+  for (const p of D.phases) { const js = JOBS.filter(j => j.ph === p.k && live(j)); const f = Math.max(0, ...js.map(j => SCH[j.id]?.f ?? 0)); h += `<tr><td>${esc(p.n)}</td><td>${js.length}</td><td>${js.filter(j => j.lane === 'W').reduce((a, j) => a + j.hrs, 0).toFixed(1)}</td><td>${js.length ? (f === Infinity ? 'no date yet' : esc(fmt(SCH._day(f)))) : 'done'}</td></tr>`; }
   return h + `</tbody></table></div>`;
 }
 function vOpen() { const F = ORDER.map(i => BY[i]).filter(j => j.flag && !isDone(j.id)); return `<h2>Open questions and flags (${F.length})</h2><div class="scroll"><table class="stack"><thead><tr><th>Job</th><th>Open item</th></tr></thead><tbody>${F.map(j => `<tr><td><a data-go="${esc(j.id)}">${esc(j.id)}</a> ${esc(j.t)}</td><td>${esc(j.flag)}</td></tr>`).join('')}</tbody></table></div>`; }
@@ -218,14 +231,14 @@ function vOpen() { const F = ORDER.map(i => BY[i]).filter(j => j.flag && !isDone
 // ---------- job player (3D) ----------
 function jobList() {
   const q = ($('#jq')?.value || '').toLowerCase(), only = $('#jonly')?.value || 'open';
-  let h = `<div class="jlf"><input id="jq" type="search" placeholder="Search jobs" value="${esc(q)}"><select id="jonly"><option value="open"${only === 'open' ? ' selected' : ''}>Not done</option><option value="ready"${only === 'ready' ? ' selected' : ''}>Ready now</option><option value="all"${only === 'all' ? ' selected' : ''}>All jobs</option></select></div>`;
+  let h = `<div class="jlf"><input id="jq" type="search" placeholder="Search jobs" value="${esc(q)}"><select id="jonly"><option value="open"${only === 'open' ? ' selected' : ''}>Not done</option><option value="ready"${only === 'ready' ? ' selected' : ''}>Ready now</option><option value="held"${only === 'held' ? ' selected' : ''}>On hold / cancelled</option><option value="all"${only === 'all' ? ' selected' : ''}>All jobs</option></select></div>`;
   let ph = '';
   for (const id of ORDER) {
     const j = BY[id], s = status(j);
-    if (only === 'open' && s === 'D') continue; if (only === 'ready' && s !== 'R') continue;
+    if (only === 'open' && (s === 'D' || s === 'C')) continue; if (only === 'ready' && s !== 'R') continue; if (only === 'held' && s !== 'P' && s !== 'C') continue;
     if (q && !(j.id + ' ' + j.t).toLowerCase().includes(q)) continue;
     if (j.ph !== ph) { ph = j.ph; h += `<div class="grp">${esc(PH[ph].n)}</div>`; }
-    h += `<div class="ji s${s}${id === curJob ? ' sel' : ''}" data-play="${esc(id)}"><i class="ld l${j.lane}"></i><span class="k">${esc(id)}</span><span>${esc(j.t)}</span></div>`;
+    h += `<div class="ji s${s}${id === curJob ? ' sel' : ''}" data-play="${esc(id)}"><i class="ld l${j.lane}"></i><span class="k">${esc(id)}</span><span>${esc(j.t)}${s === 'P' ? ' <em class="htag">on hold</em>' : s === 'C' ? ' <em class="htag c">cancelled</em>' : ''}</span></div>`;
   }
   return h;
 }
@@ -240,7 +253,7 @@ function playJob(id) {
   $('#steps').innerHTML = steps;
   const s = status(j);
   $('#right').innerHTML = `<div class="jh">${chk(j)}<div><div class="sub">${esc(PH[j.ph].n)}</div><h2>${esc(j.id)} · ${esc(j.t)}</h2><div class="meta"><span class="tag t${j.lane}">${LANE[j.lane]}</span>${j.lane !== 'X' ? `<span>${j.hrs} h${j.ppl > 1 ? ' · ' + j.ppl + ' people' : ''}</span>` : ''}${j.hold ? '<span class="tag tX">Hold point</span>' : ''}${stTxt(j)}${s !== 'D' ? `<span>Proj. ${esc(when(id))}</span>` : ''}</div></div></div>
-    <div class="legend3"><span style="background:#e8731c"></span>this job <span style="background:#9aa3ac"></span>already built <span style="background:#d7dbe0;border:1px solid #bbb"></span>rest of the machine (faded)</div>` + detail(j);
+    <div class="legend3"><span style="background:#e8731c"></span>this job <span style="background:#9aa3ac"></span>already built <span style="background:#d7dbe0;border:1px solid #bbb"></span>rest of the machine (faded)</div>` + why(j) + detail(j);
   bindRight();
 }
 viewerStepHook = (i, sub, frac) => {
@@ -273,7 +286,7 @@ function showPart(k) {
     <dl><dt>What it is</dt><dd>${esc(p.what)}</dd><dt>Made from</dt><dd>${esc(p.stock)}</dd><dt>BOM line · supplier</dt><dd>${esc(p.bom)} · ${esc(p.supplier)}</dd><dt>How it arrives</dt><dd>${esc(p.make)}</dd><dt>What we do to it</dt><dd>${esc(p.work)}</dd><dt>Where it goes and how it's joined</dt><dd>${esc(p.joins)}</dd>
     ${pr.length ? `<dt>Welded or bolted to (blue)</dt><dd>${pr.map(x => `<a class="chip" data-part="${esc(x)}">${esc(x)}</a>`).join(' ')}</dd>` : ''}
     ${p.notes ? `<dt>Notes</dt><dd>${esc(p.notes)}</dd>` : ''}
-    <dt>Jobs on this part (${js.length})</dt><dd>${js.map(j => `<div class="pj s${status(j)}"><a data-play="${esc(j.id)}">▶ ${esc(j.id)} ${esc(j.t)}</a> <span class="mut">${status(j) === 'D' ? 'done' : status(j) === 'R' ? 'ready now' : esc(when(j.id))}</span></div>`).join('') || '<span class="mut">None</span>'}</dd></dl>`;
+    <dt>Jobs on this part (${js.length})</dt><dd>${js.map(j => `<div class="pj s${status(j)}"><a data-play="${esc(j.id)}">▶ ${esc(j.id)} ${esc(j.t)}</a> <span class="mut">${status(j) === 'D' ? 'done' : status(j) === 'C' ? 'cancelled' : status(j) === 'P' ? 'on hold' : status(j) === 'R' ? 'ready now' : esc(when(j.id))}</span></div>`).join('') || '<span class="mut">None</span>'}</dd></dl>`;
   bindRight();
 }
 
@@ -281,8 +294,8 @@ function showPart(k) {
 function head() {
   const dn = JOBS.filter(j => isDone(j.id)).length;
   $('#metro').innerHTML = GATES.map(([g, id]) => { const d = isDone(id); return `<div class="stop${d ? ' d' : ''}"><div class="dot"></div><b>${g}</b><span>${esc(d ? 'done' : when(id))}</span></div>`; }).join('');
-  const W = JOBS.filter(j => j.lane === 'W' && !isDone(j.id)), ready = JOBS.filter(j => j.lane === 'H' && status(j) === 'R').length;
-  $('#kp').innerHTML = `<span><b>${dn} / ${JOBS.length}</b>jobs done</span><span><b>${W.length}</b>welder jobs left (${W.reduce((a, j) => a + j.hrs, 0).toFixed(0)} h)</span><span><b>${ready}</b>free-hands jobs ready</span><span><b>${JOBS.filter(j => j.lane === 'X' && !isDone(j.id)).length}</b>things waited on</span>`;
+  const W = JOBS.filter(j => j.lane === 'W' && live(j)), ready = JOBS.filter(j => j.lane === 'H' && status(j) === 'R').length;
+  $('#kp').innerHTML = `<span><b>${dn} / ${JOBS.filter(j => !j.cancel).length}</b>jobs done</span><span><b>${W.length}</b>welder jobs left (${W.reduce((a, j) => a + j.hrs, 0).toFixed(0)} h)</span><span><b>${ready}</b>free-hands jobs ready</span><span><b>${JOBS.filter(j => j.lane === 'X' && !isDone(j.id)).length}</b>things waited on</span><span><b>${JOBS.filter(j => j.paused && !isDone(j.id)).length}</b>on hold (redesign)</span>`;
 }
 let pend = false;
 function render() {
@@ -320,20 +333,22 @@ function bindRight() {}
 
 // ---------- events ----------
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-t],[data-o],[data-go],[data-play],[data-part],[data-stp],nav button');
+  const t = e.target.closest('[data-t],[data-o],[data-go],[data-play],[data-part],[data-stp],[data-hold],nav button');
   if (!t) return;
   if (t.matches('nav button')) { setView(t.dataset.v); scrollTo(0, 0); return; }
   if (t.dataset.t) {
     e.stopPropagation(); const id = t.dataset.t, j = BY[id], on = !isDone(id);
-    if (on && j.lane !== 'X' && !j.dep.every(isDone)) { const o = j.dep.filter(d => !isDone(d)); if (!t.dataset.sure) { t.dataset.sure = 1; t.textContent = '?'; banner(`${id} is not ready yet (${o.join(', ')} not done). Tap its square again to mark it done anyway.`); return; } }
+    if (on && (j.paused || j.cancel) && !t.dataset.sure) { t.dataset.sure = 1; t.textContent = '?'; banner(`${id} is ${j.cancel ? 'cancelled' : 'on hold'}: ${j.cancel || j.paused} Tap its square again to mark it done anyway.`); return; }
+    if (on && j.lane !== 'X' && !j.dep.every(ok) && !(j.paused || j.cancel)) { const o = j.dep.filter(d => !ok(d)); if (!t.dataset.sure) { t.dataset.sure = 1; t.textContent = '?'; banner(`${id} is not ready yet (${o.join(', ')} not done). Tap its square again to mark it done anyway.`); return; } }
     if (on && !me()) { askName(() => save(id, {done: true, by: me(), at: Date.now()})); return; }
     banner(''); save(id, {done: on, by: on ? me() : '', at: on ? Date.now() : ''}); return;
   }
+  if (t.dataset.hold) { filt.st = t.dataset.hold; filt.lane = ''; filt.ph = ''; filt.q = ''; setView('all'); scrollTo(0, 0); return; }
   if (t.dataset.stp != null) { viewer.seekStep(+t.dataset.stp); return; }
   if (t.dataset.play) { playJob(t.dataset.play); return; }
   if (t.dataset.part) { showPart(t.dataset.part); return; }
   if (t.dataset.o) { const id = t.dataset.o; openCards.has(id) ? openCards.delete(id) : openCards.add(id); render(); return; }
-  if (t.dataset.go) { const id = t.dataset.go; openCards.add(id); if (view !== 'all') { filt = {lane: '', st: '', q: '', ph: ''}; setView('all', false); } render(); const c = document.getElementById('c-' + id); c && c.scrollIntoView({block: 'center'}); }
+  if (t.dataset.go) { const id = t.dataset.go; openCards.add(id); filt = {lane: '', st: '', q: '', ph: ''}; if (view !== 'all') setView('all', false); render(); const c = document.getElementById('c-' + id); c && c.scrollIntoView({block: 'center'}); }
 });
 document.addEventListener('change', e => {
   const t = e.target;

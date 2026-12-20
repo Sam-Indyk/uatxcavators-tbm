@@ -519,10 +519,9 @@
 "t": "F3 centring discs (hub ring and socket ring)",
 "hrs": 3,
 "ppl": 1,
-"dep": [
-"R06"
-],
+"dep": [],
 "steps": [
+"Dec 20 change: make Disc B (socket ring) now. Disc A (hub ring) waits: the hub ring is replaced by the new bearing seat.",
 "Disc A (hub ring on the rear bulkhead plate): 3/4 in plywood, turned on a router circle jig. Lower step a slip fit in the SH-112 bore (220 mm = 8.661 in), upper step a slip fit in the hub ring's MEASURED ID (from job R06).",
 "Disc B (socket ring on SH-117): lower step a slip fit in the SH-117 bore (13.48 in), upper step a slip fit in the 20 in pipe ID (about 19.25 in; measure the actual ring).",
 "Mark the 12 o'clock on each disc."
@@ -766,7 +765,8 @@
 "safety": "",
 "eta": "",
 "hold": true,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The hub ring pipe is replaced by the new bearing seat."
 },
 {
 "id": "R07",
@@ -788,7 +788,8 @@
 "safety": "",
 "eta": "2026-12-18",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Cancelled: no lathe and no job shop (Dec 20)."
 },
 {
 "id": "R08",
@@ -864,7 +865,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Cancelled: no lathe and no job shop (Dec 20)."
 },
 {
 "id": "R11",
@@ -885,7 +887,8 @@
 "safety": "",
 "eta": "2026-12-22",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Cancelled: no lathe and no job shop (Dec 20)."
 },
 {
 "id": "R12",
@@ -985,7 +988,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bulkhead box plate prep waits until the box (B jobs) is released."
 },
 {
 "id": "R16",
@@ -1010,7 +1014,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bulkhead box plate prep waits until the box (B jobs) is released."
 },
 {
 "id": "R17",
@@ -1034,7 +1039,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bulkhead box plate prep waits until the box (B jobs) is released."
 },
 {
 "id": "R18",
@@ -1085,7 +1091,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Cancelled: Sam dropped the grate bars in front of the outtake pipe (Dec 20)."
 },
 {
 "id": "R20",
@@ -1111,7 +1118,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bulkhead box plate prep waits until the box (B jobs) is released."
 },
 {
 "id": "R21",
@@ -1136,7 +1144,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The hub ring pipe is replaced by the new bearing seat."
 },
 {
 "id": "R22",
@@ -1162,7 +1171,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bulkhead box plate prep waits until the box (B jobs) is released."
 },
 {
 "id": "R23",
@@ -1294,7 +1304,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Cancelled: Sam dropped the grate bars in front of the outtake pipe (Dec 20)."
 },
 {
 "id": "U04",
@@ -1325,7 +1336,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Cancelled: Sam dropped the grate bars in front of the outtake pipe (Dec 20)."
 },
 {
 "id": "U05",
@@ -1437,7 +1449,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B02",
@@ -1462,7 +1475,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B03",
@@ -1488,7 +1502,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B04",
@@ -1512,7 +1527,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B05",
@@ -1549,7 +1565,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B06",
@@ -1572,7 +1589,8 @@
 "safety": "",
 "eta": "",
 "hold": true,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B07",
@@ -1596,7 +1614,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B08",
@@ -1626,7 +1645,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B09",
@@ -1658,7 +1678,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B10",
@@ -1690,7 +1711,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B11",
@@ -1722,7 +1744,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B12",
@@ -1754,7 +1777,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B13",
@@ -1797,7 +1821,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B14",
@@ -1821,7 +1846,8 @@
 "safety": "Lift with legs, gloves on, hot metal marked HOT.",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B15",
@@ -1865,7 +1891,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B16",
@@ -1880,7 +1907,7 @@
 "R18"
 ],
 "steps": [
-"Breather SH-122 at 12 o'clock (coupling on the drive-bay end), outtake SH-109 at 6 o'clock (grate at the FRONT, lateral where the CAD shows it), 4 nozzle stubs SH-113 at 270, 315, 45 and 90 deg, pressure-port stub SH-124 at 135 deg.",
+"Breather SH-122 at 12 o'clock (coupling on the drive-bay end), outtake SH-109 at 6 o'clock (no grate bars: dropped Dec 20; lateral where the CAD shows it), 4 nozzle stubs SH-113 at 270, 315, 45 and 90 deg, pressure-port stub SH-124 at 135 deg.",
 "Every stub ends FLUSH with the front face of SH-103 (Z 6.0). Set it with a straightedge across the face.",
 "Mark and trim the drive-bay ends to the CAD length (outtake and breather to Z 16.07)."
 ],
@@ -1892,7 +1919,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B17",
@@ -1937,7 +1965,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B18",
@@ -1962,7 +1991,8 @@
 "safety": "",
 "eta": "",
 "hold": true,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B19",
@@ -1987,7 +2017,8 @@
 "safety": "",
 "eta": "",
 "hold": true,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "B20",
@@ -2012,7 +2043,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. The centre hub ring becomes a laser-cut ring-stack bearing seat."
 },
 {
 "id": "G01",
@@ -2604,7 +2636,8 @@
 "safety": "",
 "eta": "2026-12-28",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. CH-108 seal carrier and CH-109 rear cover change with the new bearing stack; don't order plates."
 },
 {
 "id": "K02",
@@ -2628,7 +2661,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. CH-108 seal carrier and CH-109 rear cover change with the new bearing stack; don't order plates."
 },
 {
 "id": "K03",
@@ -2653,7 +2687,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. CH-108 seal carrier and CH-109 rear cover change with the new bearing stack; don't order plates."
 },
 {
 "id": "K04",
@@ -2684,7 +2719,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. CH-108 seal carrier and CH-109 rear cover change with the new bearing stack; don't order plates."
 },
 {
 "id": "K05",
@@ -2708,7 +2744,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. CH-108 seal carrier and CH-109 rear cover change with the new bearing stack; don't order plates."
 },
 {
 "id": "K06",
@@ -2743,7 +2780,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. CH-108 seal carrier and CH-109 rear cover change with the new bearing stack; don't order plates."
 },
 {
 "id": "K07",
@@ -2769,7 +2807,8 @@
 "safety": "",
 "eta": "",
 "hold": true,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. CH-108 seal carrier and CH-109 rear cover change with the new bearing stack; don't order plates."
 },
 {
 "id": "C01",
@@ -2919,7 +2958,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. CH-113 hub ID 5.06 in is smaller than the new 140 mm (5.51 in) shaft; hub rings are being resized (SCS batch 2 held)."
 },
 {
 "id": "C07",
@@ -2950,7 +2990,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. CH-113 hub ID 5.06 in is smaller than the new 140 mm (5.51 in) shaft; hub rings are being resized (SCS batch 2 held)."
 },
 {
 "id": "C08",
@@ -2960,9 +3001,10 @@
 "hrs": 1,
 "ppl": 2,
 "dep": [
-"C07"
+"C05"
 ],
 "steps": [
+"Dec 20 change: the paddles go on before the hub stack, which is on hold for the bigger shaft.",
 "2 paddle plates per arm side by side make each 1 in paddle (y \u00b10.5, R 3.21 to 7.95, up to Z 4.62). Gussets either side (y 0.5 to 1.0).",
 "Square to the bar within 1/2 deg with F5."
 ],
@@ -2987,6 +3029,7 @@
 "C08"
 ],
 "steps": [
+"Dec 20 change: weld the paddles and gussets now, but leave the gap fill to the hub (up to Z 3.5) until the resized hub stack is on.",
 "Stitch each paddle plate pair together.",
 "Paddles and gussets to the bar; fill the gap between paddles, gussets and the hub stack with weld up to Z 3.5 (Sam accepted FoS 1.49 on this).",
 "Weld return around the paddle tip at R 7.95 (it is a hot spot).",
@@ -3105,7 +3148,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. CH-113 hub ID 5.06 in is smaller than the new 140 mm (5.51 in) shaft; hub rings are being resized (SCS batch 2 held)."
 },
 {
 "id": "C13",
@@ -3134,7 +3178,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. CH-113 hub ID 5.06 in is smaller than the new 140 mm (5.51 in) shaft; hub rings are being resized (SCS batch 2 held)."
 },
 {
 "id": "C14",
@@ -3251,7 +3296,8 @@
 "safety": "",
 "eta": "2027-01-04",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Cancelled: no lathe and no job shop (Dec 20)."
 },
 {
 "id": "J02",
@@ -3272,7 +3318,8 @@
 "safety": "",
 "eta": "2027-01-06",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Cancelled: no lathe and no job shop (Dec 20)."
 },
 {
 "id": "J03",
@@ -3297,7 +3344,8 @@
 "safety": "",
 "eta": "",
 "hold": true,
-"opt": false
+"opt": false,
+"cancel": "Cancelled: no lathe and no job shop (Dec 20)."
 },
 {
 "id": "J04",
@@ -3320,7 +3368,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Cancelled: no lathe and no job shop (Dec 20)."
 },
 {
 "id": "J05",
@@ -3345,7 +3394,8 @@
 "safety": "",
 "eta": "",
 "hold": true,
-"opt": false
+"opt": false,
+"cancel": "Cancelled: no lathe and no job shop (Dec 20)."
 },
 {
 "id": "J06",
@@ -3369,7 +3419,8 @@
 "safety": "",
 "eta": "",
 "hold": true,
-"opt": false
+"opt": false,
+"cancel": "Cancelled: no lathe and no job shop (Dec 20)."
 },
 {
 "id": "M01",
@@ -3496,7 +3547,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Frame work after M04 waits for the new bearing layout."
 },
 {
 "id": "M06",
@@ -3522,7 +3574,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Frame work after M04 waits for the new bearing layout."
 },
 {
 "id": "M07",
@@ -3553,7 +3606,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Frame work after M04 waits for the new bearing layout."
 },
 {
 "id": "M08",
@@ -3576,7 +3630,8 @@
 "safety": "",
 "eta": "",
 "hold": true,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Frame work after M04 waits for the new bearing layout."
 },
 {
 "id": "M09",
@@ -3608,7 +3663,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Frame work after M04 waits for the new bearing layout."
 },
 {
 "id": "M10",
@@ -3640,7 +3696,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Frame work after M04 waits for the new bearing layout."
 },
 {
 "id": "M11",
@@ -3672,7 +3729,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Frame work after M04 waits for the new bearing layout."
 },
 {
 "id": "M12",
@@ -3704,7 +3762,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Frame work after M04 waits for the new bearing layout."
 },
 {
 "id": "M13",
@@ -3733,7 +3792,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Frame work after M04 waits for the new bearing layout."
 },
 {
 "id": "M14",
@@ -3756,7 +3816,8 @@
 "safety": "",
 "eta": "",
 "hold": true,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Frame work after M04 waits for the new bearing layout."
 },
 {
 "id": "M15",
@@ -3779,7 +3840,8 @@
 "safety": "",
 "eta": "",
 "hold": true,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Frame work after M04 waits for the new bearing layout."
 },
 {
 "id": "A01",
@@ -3806,7 +3868,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bearing assembly steps follow the old tapered-bearing design."
 },
 {
 "id": "A02",
@@ -3831,7 +3894,8 @@
 "safety": "",
 "eta": "",
 "hold": true,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bearing assembly steps follow the old tapered-bearing design."
 },
 {
 "id": "A03",
@@ -3857,7 +3921,8 @@
 "safety": "Heat-proof gloves. The cone is 90 C.",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bearing assembly steps follow the old tapered-bearing design."
 },
 {
 "id": "A04",
@@ -3881,7 +3946,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bearing assembly steps follow the old tapered-bearing design."
 },
 {
 "id": "A05",
@@ -3906,7 +3972,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bearing assembly steps follow the old tapered-bearing design."
 },
 {
 "id": "A06",
@@ -3931,7 +3998,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bearing assembly steps follow the old tapered-bearing design."
 },
 {
 "id": "A07",
@@ -3958,7 +4026,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bearing assembly steps follow the old tapered-bearing design."
 },
 {
 "id": "A08",
@@ -3984,7 +4053,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bearing assembly steps follow the old tapered-bearing design."
 },
 {
 "id": "A09",
@@ -4010,7 +4080,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bearing assembly steps follow the old tapered-bearing design."
 },
 {
 "id": "A10",
@@ -4034,7 +4105,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bearing assembly steps follow the old tapered-bearing design."
 },
 {
 "id": "A11",
@@ -4063,7 +4135,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bearing assembly steps follow the old tapered-bearing design."
 },
 {
 "id": "A12",
@@ -4087,7 +4160,8 @@
 "safety": "",
 "eta": "",
 "hold": true,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bearing assembly steps follow the old tapered-bearing design."
 },
 {
 "id": "A13",
@@ -4113,7 +4187,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bearing assembly steps follow the old tapered-bearing design."
 },
 {
 "id": "A14",
@@ -4138,7 +4213,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bearing assembly steps follow the old tapered-bearing design."
 },
 {
 "id": "A15",
@@ -4164,7 +4240,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bearing assembly steps follow the old tapered-bearing design."
 },
 {
 "id": "A16",
@@ -4188,7 +4265,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bearing assembly steps follow the old tapered-bearing design."
 },
 {
 "id": "A17",
@@ -4213,7 +4291,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"paused": "On hold: the spindle and bearings are being redesigned with no lathe (Dec 20). New jobs will replace or change this one. Bearing assembly steps follow the old tapered-bearing design."
 },
 {
 "id": "D01",

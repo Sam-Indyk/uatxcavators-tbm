@@ -288,7 +288,7 @@ J('T07', 'SH-111', [feeler('SH-111', 'SH-104', label='Re-feeler after tacking')]
 J('T08', 'SH-111 SH-104 SH-117', [weld('SH-111', 'SH-104', label='Struts to SH-104, all round'), weld('SH-111', 'SH-117', label='Struts to SH-117')], view='tbox')
 J('T09', 'SH-114 SH-106', [fit('SH-114', None), fit('SH-106', None)], view='tbox')
 J('T10', 'SH-114 SH-106', [weld('SH-114', 'SH-104 SH-117', label='Bands to both plates'), weld('SH-106', 'SH-104 SH-117 SH-114', label='Gussets to plates and band')], view='tbox')
-J('T11', 'SH-118@Socket PJ-101@Pipe SH-107', [simple('deliver', 'SH-118@Socket PJ-101@Pipe SH-107', label='Cierra: 14 pipes, socket ring, front ring')])
+J('T11', 'SH-118@Socket PJ-101@Pipe SH-107', [simple('deliver', 'SH-118@Socket PJ-101@Pipe SH-107', label='Cierra: 14 pipes, socket ring')])
 J('T12', 'SH-118@Socket', [simple('square', 'SH-118@Socket', label='Ends square within 1/32 in'), grind('SH-118@Socket', 'SH-117 SH-118@Pin', label='Grind OD and pin-block spots')])
 J('T13', TBOX + ' ' + SOCK, [simple('flip', TBOX, label='Flip: SH-117 rear face up'), fit('SH-118', [0, 0, 25]), holes('BOLT-PIN#0,6', 'SH-104', op='plug', dia=1.25 * IN, length=6, axis=[0, 0, -1], back=-6)], view='rear')
 J('T14', SOCK + ' SH-117', [weld('SH-118@Socket', 'SH-117', label='Ring OD to SH-117 all round'), weld('SH-118@Pin', 'SH-118@Socket SH-117', label='Pin blocks to the bore and plate')], view='rear')
@@ -370,14 +370,25 @@ J('D05', 'COUPLING MOUNT MOTOR', [fit('COUPLING', [0, 0, 20]), fit('MOUNT', [0, 
 J('D06', 'MOTOR', [simple('deliver', 'MOTOR', label='Hoses, fittings, HPU power')])
 J('D07', 'MOTOR SH-122 SH-113', [dict(t='hose', paths=paths_out(hoses), label='Motor hoses, water, breather, pressure lines')], view='rear')
 # Z: close the shell
-J('Z01', 'SH-107', [simple('decide', 'SH-107', label='2.00 in front-ring cut')])
-J('Z02', 'SH-107', [simple('square', 'SH-107', label='Check ends'), edges('SH-107', label='Deburr, grind')])
+J('Z01', 'SH-107', [simple('decide', 'SH-107', label='Cancelled: no pipe cut')])
+J('Z02', 'SH-107', [edges('SH-107', label='Grind the inside step corners'), simple('fit', 'SH-107', label='Stack 4 layers, line up ODs, clamp', frm=[0, 0, -20])])
+def ring_stitches(seams, per=8, L=1.0 * IN):
+    """1 in stitch arcs at the inside of the front-ring layer seams, staggered seam to seam."""
+    out = []
+    for n, (z, r) in enumerate(seams):
+        for k in range(per):
+            a0 = 2 * np.pi * (k + 0.5 * (n % 2)) / per
+            a = a0 + np.linspace(0, L / r, 6)
+            out.append(np.c_[r * np.cos(a), r * np.sin(a), np.full(6, z)])
+    return out
+_ZS = [(z, float(np.interp(z, [0, 4.19, 5.08], [25.09, 23.72, 21.28])) + 0.05) for z in (1.27, 2.54, 3.81)]
+J('Z10', 'SH-107', [wpath([p[:2] for p in ring_stitches(_ZS)], tack=True, label='Tack each stitch spot'), wpath(ring_stitches(_ZS), label='1 in stitches at the 3 inside seams, staggered')])
 J('Z03', 'SH-108', [saw('SH-108', z=5.08, label='Trim 2 in off the front edge')])
 J('Z04', 'SH-108', [simple('deliver', 'SH-108', label='Rolled to R 10 in')])
 J('Z05', 'SH-120', [holes('SCREW-RUN', [0, 0, 45], op='csk', dia=0.5 * IN, length=2.0, back=2.0, label='82 deg countersinks'), edges('SH-120', label='Deburr')], view='below')
-J('Z06', 'SH-107', [simple('decide', 'SH-107', label='How is the front ring held?')])
+J('Z06', 'SH-107', [simple('decide', 'SH-107', label='Cancelled: held by skin screws')])
 J('Z07', 'MOTOR COUPLING MOUNT', [simple('inspect', 'MOTOR COUPLING MOUNT', label='Final drive-bay check')], view='rear')
-J('Z08', 'SH-108 SH-121 SH-107', [fit('SH-107', [0, 0, -20]), fit('SH-121', None), fit('SH-108', [0, 30, 0]), holes('SCREW-SKIN', [0, 0, 47], op='drill', dia=0.201 * IN, length=4.0, back=2.5, label='Drill #7 at 38 stations'),
+J('Z08', 'SH-108 SH-121 SH-107', [fit('SH-107', [0, 0, -20]), fit('SH-121', None), fit('SH-108', [0, 30, 0]), holes('SCREW-SKIN', [0, 0, 47], op='drill', dia=0.201 * IN, length=4.0, back=2.5, label='Drill #7 at 46 stations'),
                                   holes('SCREW-SKIN', [0, 0, 47], op='tap', dia=0.25 * IN, length=4.0, back=2.5, label='Tap 1/4-20'), bolts('SCREW-SKIN', label='1/4-20 BHCS')], view='side')
 J('Z09', 'SH-120 SCREW-RUN', [fit('SH-120', [0, -15, 0]), bolts('SCREW-RUN', label='Runner screws')], view='below')
 # X: dry tests

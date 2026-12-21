@@ -99,7 +99,7 @@ job("F07","F","H","F7 skin roll template R 10.0 in", hrs=1, ppl=1,
 job("R01","R","X","Laser batch 1 delivered (SendCutSend SG477173, FedEx Freight PRO 300477002540)", eta="2026-12-18",
     steps=["1 pallet, 370 lb, NO liftgate booked: have the forklift ready or 3 people to hand-unload. Someone must sign."])
 job("R02","R","H","Receive laser batch 1: count and check every part", hrs=2, ppl=3, dep=["R01"],
-    steps=["Count against the BOM-233 DXF list (19 lines): SH-103, SH-112, SH-104, SH-117, SH-105 x2, SH-116 x16, SH-114 x8, SH-106 x4, SH-120 x2, SH-108 skin blanks x2, CH-103 slices x16, CH-110 base layers, CH-112 pilot ring, and the SH-107 laser layers (not used now, keep them).","Caliper the thickness of each part type. Check plate flatness with the straightedge (1/32 in).","Check hole positions on the big plates with the 1/8 in drill templates.","Photograph the parts, log the date received in the Master BOM."],
+    steps=["Count against the BOM-233 DXF list (19 lines): SH-103, SH-112, SH-104, SH-117, SH-105 x2, SH-116 x16, SH-114 x8, SH-106 x4, SH-120 x2, SH-108 skin blanks x2, CH-103 slices x16, CH-110 base layers, CH-112 pilot ring, and the 4 SH-107 front-ring laser layers (used: Sam switched back to them Dec 21, see Z02).","Caliper the thickness of each part type. Check plate flatness with the straightedge (1/32 in).","Check hole positions on the big plates with the 1/8 in drill templates.","Photograph the parts, log the date received in the Master BOM."],
     check="Every line counted; anything missing or wrong reported to Sam the same day.")
 job("R03","R","H","Mark every laser part with its part number and orientation", hrs=1, ppl=2, dep=["R02"],
     steps=["Paint-marker the part number on every part. SH-103, SH-112, SH-104 and both SH-105 are all Ø19.88 in and look alike; SH-117 is Ø20.00. Mark them before anything else.","On every plate mark FRONT FACE and 12 o'clock (breather side on the bulkhead plates).","Bag and label the CH-103 slices (16) and CH-110 layers so they don't get lost."])
@@ -279,8 +279,8 @@ job("T10","T","W","Weld the bands and gussets", hrs=3, dep=["T09"],
     weld=[("8 bands SH-114 to SH-104 and SH-117","3/16 in fillet (AISC minimum governs)","32 welds x 5.25 in"),
           ("4 gussets SH-106 to plates and band face","3/16 in fillet","12 welds")])
 job("T11","T","X","Cierra pipe pieces delivered (BOM-031)", eta="2027-01-04",
-    steps=["14 pipes at 18.00 in, 1 socket ring at 3.00 in, and (Sam's Dec 17 pick) one 2.00 in front ring.","Cierra is paid by ACH through the university; the school pays on Dec 30, so delivery is after that."],
-    flag="The 2.00 in front-ring cut has to be ADDED to the Cierra cut list (see Z01). If Cierra can't, cut it in the lab from the drop.")
+    steps=["14 pipes at 18.00 in and 1 socket ring at 3.00 in. (No 2 in front-ring cut: the front ring is the laser layers again, Dec 21.)","Cierra is paid by ACH through the university; the school pays on Dec 30, so delivery is after that."],
+    flag="")
 job("T12","T","H","Prep the socket ring", hrs=1, ppl=1, dep=["T11","S05"],
     steps=["Check the 3.00 in ring: ends square within 1/32 in (it is used as cut). Deburr.",GRIND+" OD at the plate end; inside at the 2 pin-block spots (3 and 9 o'clock)."])
 job("T13","T","H","Fit the socket ring and pin blocks on SH-117", hrs=1, ppl=2, dep=["T12","T10","T01","F03"],
@@ -486,8 +486,19 @@ job("D07","D","H","Run the motor hoses and the water, breather and pressure line
 job("Z01","Z","X","2.00 in front-ring cut added to the Cierra order (or cut in the lab from the drop)", eta="2027-01-04",
     steps=["After 14 x 18 in and 1 x 3 in, about 9 in of the 22 ft stick is left: enough for the 2 in ring.","If Cierra can't add it: cut it in the lab from the drop with the plasma and grind the faces square."],
     flag="Sam's Dec 17 pick. Someone has to ask Cierra.")
-job("Z02","Z","H","Prep the pipe front ring SH-107", hrs=1.5, ppl=1, dep=["Z01","S05"],
-    steps=["Ring 20.00 OD x 2.00 long. Ends square within 1/32 in.","Grind the inside FRONT edge to a 0.3 in x 45 deg bevel all round (the cutting edge).","Deburr. Mark 12 o'clock and the 2 runner tap spots at 6 o'clock ±22.5 deg."])
+job("Z02","Z","H","Stack and clamp the 4 laser layers of the front ring SH-107", hrs=1.5, ppl=2, dep=["R13","S05"],
+    steps=["Dec 21: Sam switched the front ring back from the 2 in pipe cut to the 4 laser layers from SendCutSend batch 1 (2.00 in thick in all, OD 19.88 in so the skin fits over it).",
+           "Lay out the 4 layers by their part marks. The inside diameters step: the layer with the BIGGEST hole goes at the FRONT (Z 0), so the steps make the inside cutting bevel. The rear layer (Z 1.5 to 2.0) carries the screw taps.",
+           "Grind the mill scale off a 1/2 in band at the inside step corners where the stitches go. "+GRIND,
+           "Stack front layer DOWN on the flat table. Line up the ODs with a straightedge all round and the 12 o'clock marks on all layers. Clamp with at least 6 C-clamps evenly spaced."],
+    check="OD lined up within 1/32 in all round (feel each seam with a fingernail; no layer stands proud). Stack sits flat on the table.")
+job("Z10","Z","W","Stitch-weld the front ring layers", hrs=1.5, dep=["Z02"],
+    steps=["Weld only at the INSIDE step corners (where each layer steps out from the one behind it). Do NOT weld the outside: the skin sits on the OD.",
+           "1 in stitches, 8 per seam, evenly spaced. Stagger each seam's stitches from the seam before it. Weld opposite pairs around the ring to keep it flat.",
+           "Keep every stitch at least 1/2 in away (around the ring) from the 12 screw spots marked on the rear layer (10 skin screws + 2 runner screws at Z 1.75).",
+           COOL+" Unclamp, check flat on the table, wire-brush. Lightly break the sharp front inside edge with a flap disc."],
+    weld=[("SH-107 front ring layers, inside step corners (3 seams)","3/16 in fillet stitches, 1 in long","24 stitches")],
+    check="Ring flat on the table within 1/16 in. OD clean with no weld or spatter where the skin goes.")
 job("Z03","Z","H","Trim 2 in off the front edge of both skin blanks", hrs=1, ppl=2, dep=["R02","S05"],
     steps=["With the pipe front ring, the skin starts at Z 2 and butts the ring, so each 35.5 in blank becomes 33.5 in along the machine axis. Trim the FRONT edge before the panels go to the roller.","Deburr."],
     flag="Part of Sam's Dec 17 pipe-ring pick. Do before Z04.")
@@ -501,11 +512,11 @@ job("Z06","Z","X","How the pipe front ring is held to the shell: confirmed by Sa
     flag="Open: the CAD change of Dec 16 leaves the front ring held by 2 runner screws. Needs Sam's call before Z08.")
 job("Z07","Z","H","Final drive-bay check before closing", hrs=0.5, ppl=1, dep=["A13","A14","D07"], hold=True,
     steps=["Rear cover bolts tight, duckbill in, motor and coupling done, every hose and line leak-free at pressure. Once the skin is on, the drive bay is only reachable through the 13.5 in hole."])
-job("Z08","Z","H","Fit the skin, match-drill and tap", hrs=5, ppl=3, dep=["Z07","Z04","Z02","Z06","M15"],
-    steps=["Set the front ring in place at Z 0 to 2. Sealant on the ring's rear edge where the skin butts it.","Washers (SH-121) as spacers on the tube and strut faces, then the two rolled panels, plain 1 in lap at the seam with EPDM gasket tape on the lap, outer panel over the under panel.","Strap the panels down. Drill Ø0.201 (#7) through the skin into the tubes and struts at every screw station in the CAD (38 places).","Take the skin off, open the skin holes to Ø0.266, tap 1/4-20 by hand into the tube and strut walls with tapping oil, deburr.","Refit and screw down with 1/4-20 x 1/2 BHCS over the washers."],
+job("Z08","Z","H","Fit the skin, match-drill and tap", hrs=5, ppl=3, dep=["Z07","Z04","Z10","Z06","M15"],
+    steps=["Set the front ring in place at Z 0 to 2. Sealant bead around the ring OD: the skin panels run the full 35.5 in from Z 0 and lap over the ring.","Washers (SH-121) as spacers on the tube and strut faces, then the two rolled panels, plain 1 in lap at the seam with EPDM gasket tape on the lap, outer panel over the under panel.","Strap the panels down. Drill Ø0.201 (#7) through the skin into the tubes and struts at every screw station in the CAD (46 places, 10 of them into the front ring at Z 1.75).","Take the skin off, open the skin holes to Ø0.266, tap 1/4-20 by hand into the tube and strut walls and the front ring with tapping oil, deburr.","Refit and screw down with 1/4-20 x 1/2 BHCS over the washers."],
     check="Panels match F7; every screw tight; lap gasket continuous.")
 job("Z09","Z","H","Fit the sled runners over the skin", hrs=2, ppl=2, dep=["Z08","Z05"],
-    steps=["Runners on the 2 invert tube lines (4 and 5: 157.5 and 202.5 deg), front chamfer forward.","Clamp, drill Ø0.201 through each runner hole into the tubes, struts and front ring (at Z 1.75 through the 0.375 in pipe wall). Tap 1/4-20.","1/4-20 x 1 FHCS with blue threadlocker."])
+    steps=["Runners on the 2 invert tube lines (4 and 5: 157.5 and 202.5 deg), front chamfer forward.","Clamp, drill Ø0.201 through each runner hole into the tubes, struts and front ring (at Z 1.75, into the rear laser layer). Tap 1/4-20.","1/4-20 x 1 FHCS with blue threadlocker."])
 
 # ---------------- X: tests ----------------
 job("X01","X","X","Thrust cylinders on site and plumbed (BOM-056, Bailey)", eta="2027-01-08")
@@ -553,6 +564,8 @@ for i in range(1, 18): PAUSE[f"A{i:02d}"] = HOLD_BEARING + " Bearing assembly st
 for k in ("R06", "R21"): PAUSE[k] = HOLD_BEARING + " The hub ring pipe is replaced by the new bearing seat."
 for k in ("R15", "R16", "R17", "R20", "R22"): PAUSE[k] = HOLD_BEARING + " Bulkhead box plate prep waits until the box (B jobs) is released."
 CANCEL = {k: CANCEL_LATHE for k in ("J01", "J02", "J03", "J04", "J05", "J06", "R07", "R10", "R11")}
+for k, why in (("Z01", "no 2 in pipe cut is needed"), ("Z03", "the skin blanks stay 35.5 in and lap over the ring"), ("Z06", "the laser ring is held by 10 skin screws and 2 runner screws, as in the frozen design")):
+    CANCEL[k] = "Cancelled: Sam switched the front ring back to the 4 laser layers (Dec 21); " + why + "."
 for k in ("R19", "U03", "U04"): CANCEL[k] = "Cancelled: Sam dropped the grate bars in front of the outtake pipe (Dec 20)."
 # Re-wire the jobs that can start now without the held parts (Dec 20 split).
 def rewire(id, dep, note):

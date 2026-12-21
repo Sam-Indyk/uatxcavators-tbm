@@ -658,7 +658,7 @@
 "R01"
 ],
 "steps": [
-"Count against the BOM-233 DXF list (19 lines): SH-103, SH-112, SH-104, SH-117, SH-105 x2, SH-116 x16, SH-114 x8, SH-106 x4, SH-120 x2, SH-108 skin blanks x2, CH-103 slices x16, CH-110 base layers, CH-112 pilot ring, and the SH-107 laser layers (not used now, keep them).",
+"Count against the BOM-233 DXF list (19 lines): SH-103, SH-112, SH-104, SH-117, SH-105 x2, SH-116 x16, SH-114 x8, SH-106 x4, SH-120 x2, SH-108 skin blanks x2, CH-103 slices x16, CH-110 base layers, CH-112 pilot ring, and the 4 SH-107 front-ring laser layers (used: Sam switched back to them Dec 21, see Z02).",
 "Caliper the thickness of each part type. Check plate flatness with the straightedge (1/32 in).",
 "Check hole positions on the big plates with the 1/8 in drill templates.",
 "Photograph the parts, log the date received in the Master BOM."
@@ -2484,14 +2484,14 @@
 "ppl": 1,
 "dep": [],
 "steps": [
-"14 pipes at 18.00 in, 1 socket ring at 3.00 in, and (Sam's Dec 17 pick) one 2.00 in front ring.",
+"14 pipes at 18.00 in and 1 socket ring at 3.00 in. (No 2 in front-ring cut: the front ring is the laser layers again, Dec 21.)",
 "Cierra is paid by ACH through the university; the school pays on Dec 30, so delivery is after that."
 ],
 "check": "",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "The 2.00 in front-ring cut has to be ADDED to the Cierra cut list (see Z01). If Cierra can't, cut it in the lab from the drop.",
+"flag": "",
 "safety": "",
 "eta": "2027-01-04",
 "hold": false,
@@ -4479,28 +4479,62 @@
 "safety": "",
 "eta": "2027-01-04",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Cancelled: Sam switched the front ring back to the 4 laser layers (Dec 21); no 2 in pipe cut is needed."
 },
 {
 "id": "Z02",
 "ph": "Z",
 "lane": "H",
-"t": "Prep the pipe front ring SH-107",
+"t": "Stack and clamp the 4 laser layers of the front ring SH-107",
 "hrs": 1.5,
-"ppl": 1,
+"ppl": 2,
 "dep": [
-"Z01",
+"R13",
 "S05"
 ],
 "steps": [
-"Ring 20.00 OD x 2.00 long. Ends square within 1/32 in.",
-"Grind the inside FRONT edge to a 0.3 in x 45 deg bevel all round (the cutting edge).",
-"Deburr. Mark 12 o'clock and the 2 runner tap spots at 6 o'clock \u00b122.5 deg."
+"Dec 21: Sam switched the front ring back from the 2 in pipe cut to the 4 laser layers from SendCutSend batch 1 (2.00 in thick in all, OD 19.88 in so the skin fits over it).",
+"Lay out the 4 layers by their part marks. The inside diameters step: the layer with the BIGGEST hole goes at the FRONT (Z 0), so the steps make the inside cutting bevel. The rear layer (Z 1.5 to 2.0) carries the screw taps.",
+"Grind the mill scale off a 1/2 in band at the inside step corners where the stitches go. Flap disc (60-80 grit) to bright metal 1 in back from every weld line, both sides. Mill scale, laser oxide, paint and oil all cause porosity.",
+"Stack front layer DOWN on the flat table. Line up the ODs with a straightedge all round and the 12 o'clock marks on all layers. Clamp with at least 6 C-clamps evenly spaced."
 ],
-"check": "",
+"check": "OD lined up within 1/32 in all round (feel each seam with a fingernail; no layer stands proud). Stack sits flat on the table.",
 "parts": "",
 "tools": "",
 "weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "Z10",
+"ph": "Z",
+"lane": "W",
+"t": "Stitch-weld the front ring layers",
+"hrs": 1.5,
+"ppl": 1,
+"dep": [
+"Z02"
+],
+"steps": [
+"Weld only at the INSIDE step corners (where each layer steps out from the one behind it). Do NOT weld the outside: the skin sits on the OD.",
+"1 in stitches, 8 per seam, evenly spaced. Stagger each seam's stitches from the seam before it. Weld opposite pairs around the ring to keep it flat.",
+"Keep every stitch at least 1/2 in away (around the ring) from the 12 screw spots marked on the rear layer (10 skin screws + 2 runner screws at Z 1.75).",
+"Let the joint cool to hand-warm before the next weld in the sequence. Unclamp, check flat on the table, wire-brush. Lightly break the sharp front inside edge with a flap disc."
+],
+"check": "Ring flat on the table within 1/16 in. OD clean with no weld or spatter where the skin goes.",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "SH-107 front ring layers, inside step corners (3 seams)",
+"s": "3/16 in fillet stitches, 1 in long",
+"n": "24 stitches"
+}
+],
 "flag": "",
 "safety": "",
 "eta": "",
@@ -4530,7 +4564,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Cancelled: Sam switched the front ring back to the 4 laser layers (Dec 21); the skin blanks stay 35.5 in and lap over the ring."
 },
 {
 "id": "Z04",
@@ -4600,7 +4635,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Cancelled: Sam switched the front ring back to the 4 laser layers (Dec 21); the laser ring is held by 10 skin screws and 2 runner screws, as in the frozen design."
 },
 {
 "id": "Z07",
@@ -4637,15 +4673,15 @@
 "dep": [
 "Z07",
 "Z04",
-"Z02",
+"Z10",
 "Z06",
 "M15"
 ],
 "steps": [
-"Set the front ring in place at Z 0 to 2. Sealant on the ring's rear edge where the skin butts it.",
+"Set the front ring in place at Z 0 to 2. Sealant bead around the ring OD: the skin panels run the full 35.5 in from Z 0 and lap over the ring.",
 "Washers (SH-121) as spacers on the tube and strut faces, then the two rolled panels, plain 1 in lap at the seam with EPDM gasket tape on the lap, outer panel over the under panel.",
-"Strap the panels down. Drill \u00d80.201 (#7) through the skin into the tubes and struts at every screw station in the CAD (38 places).",
-"Take the skin off, open the skin holes to \u00d80.266, tap 1/4-20 by hand into the tube and strut walls with tapping oil, deburr.",
+"Strap the panels down. Drill \u00d80.201 (#7) through the skin into the tubes and struts at every screw station in the CAD (46 places, 10 of them into the front ring at Z 1.75).",
+"Take the skin off, open the skin holes to \u00d80.266, tap 1/4-20 by hand into the tube and strut walls and the front ring with tapping oil, deburr.",
 "Refit and screw down with 1/4-20 x 1/2 BHCS over the washers."
 ],
 "check": "Panels match F7; every screw tight; lap gasket continuous.",
@@ -4671,7 +4707,7 @@
 ],
 "steps": [
 "Runners on the 2 invert tube lines (4 and 5: 157.5 and 202.5 deg), front chamfer forward.",
-"Clamp, drill \u00d80.201 through each runner hole into the tubes, struts and front ring (at Z 1.75 through the 0.375 in pipe wall). Tap 1/4-20.",
+"Clamp, drill \u00d80.201 through each runner hole into the tubes, struts and front ring (at Z 1.75, into the rear laser layer). Tap 1/4-20.",
 "1/4-20 x 1 FHCS with blue threadlocker."
 ],
 "check": "",

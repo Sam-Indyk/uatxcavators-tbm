@@ -1,0 +1,138 @@
+"""Part-card text for data/parts.json, kept in step with Rev I (Dec 21, 2026).
+
+    python3 tools/cards.py        # writes the cards below into data/parts.json
+
+import_fusion.py calls update_cards() too, so a new mesh import keeps this text.
+CARDS overrides fields of a card, or creates it when it does not exist. GONE cards stay for reference.
+"""
+import json
+from pathlib import Path
+
+S, H, B, W = "Spindle cartridge", "Cutterhead", "Bulkhead box", "Seals and covers"
+B1, B2 = "Received Dec 18 (batch 1)", "Ordered Dec 21 (SK637269), due about Dec 28"
+SCS1, SCS2 = "BOM-233 (SendCutSend batch 1)", "BOM-349 (SendCutSend batch 2)"
+SPEEDY = "Shipped, due Dec 22"
+CIERRA = "Bought; delivery not confirmed (about Jan 4)"
+
+def seat(name, qty, what, stock, work, joins, grp=S):
+    return dict(name=name, grp=grp, qty=qty, what=what, stock=stock, bom=SCS2, supplier="SendCutSend", make="Laser cut.",
+                work=work, joins=joins, status=B2, pending=False)
+
+CARDS = {
+    # bulkhead box
+    'SH-103': dict(what="Front wall of the bulkhead box, facing the muck chamber. The front bearing seat rings bolt to it.",
+        stock="1/2 in A36 plate, laser cut with all holes (Ø252 mm bore, 12 seat holes on Ø280 mm, stub holes)",
+        work="Tap the 12 seat holes 3/8-16. No machining.",
+        joins="Welded: struts SH-119 3/16 in all round; box seat rings BX-A on their OD; ribs SH-116 1/4 in both sides; stubs seal-welded (outtake 3/16, others 1/8). Bolted: FS and FR seat rings (12 x 3/8-16 x 2-1/4).",
+        weldTo=['SH-119', 'SEAT-BOX', 'SH-116', 'SH-109', 'SH-122', 'SH-113', 'SH-124'], status=B1),
+    'SH-112': dict(what="Rear wall of the bulkhead box. The thrust plug welded in its bore passes the full thrust into it.",
+        stock="1/2 in A36 plate, laser cut (Ø220 mm bore)",
+        work="Drill and tap 8 new holes 3/8-16 on an 11.0 in circle, using an RS seat ring as the template. The 8 old 1/4-20 cover holes are unused. Goes down first on the weld table (F1).",
+        joins="Welded: thrust plug BX-T2 in the bore; struts SH-119 3/16 all round; box sleeve 1/4 OD side; ribs SH-116 1/4 both sides; stubs seal-welded. Bolted: rear seat rings, RC2 and RC (8 x 3/8-16 x 4-3/4).",
+        weldTo=['SH-119', 'BOX-SLEEVE', 'THRUST-PLUG', 'SH-116', 'SH-109', 'SH-122', 'SH-113', 'SH-124'], status=B1),
+    'SH-119': dict(status=SPEEDY),
+    'SH-116': dict(what="Two 1/2 in plates side by side on each tube line, tying the box sleeve and seat rings to both plates.",
+        joins="Welded to the sleeve, the BX-A rings and both plates 1/4 in both sides, full length, in opposite pairs.",
+        weldTo=['BOX-SLEEVE', 'SEAT-BOX', 'SH-103', 'SH-112'], status=B1),
+    'SH-109': dict(what="3 in muck outlet at 6 o'clock through both bulkhead plates, with an intake-jet lateral.",
+        stock="3 NPS Sch 40 pipe, cut to 10-1/8 in; 1/2 NPS lateral", bom="BOM-005, BOM-006", supplier="Texas Iron & Metal / Westbrook",
+        work="Sub-weld first: cope the 1/2 NPS lateral in at 45°. No grate bars (dropped Dec 20).",
+        joins="Lateral seal-welded 1/8 all round. Through both plates, seal-welded 3/16 in.", status="Received Dec 17"),
+    'SH-124': dict(bom="BOM-359", supplier="Hardware store / McMaster-Carr", status="Not bought"),
+    'BRE-DUCK': dict(work="Slip it into SH-122 from the drive bay. Air leaves the chamber through it, so the bill points toward the drive bay. Follow the valve's flow arrow."),
+    # thrust box and frame
+    'SH-117': dict(work="Weld 2 heavy hex nuts 1-1/4-7 (BOM-345, bought) to the inside over the pin holes FIRST; they can't be reached once the box is closed.", status=B1),
+    'SH-104': dict(status=B1), 'SH-114': dict(status=B1), 'SH-106': dict(status=B1), 'SH-105': dict(status=B1, work="Plasma a hose notch at 6 o'clock in ring 1 (M01). Ring 2 waits on the motor mount. Set on spacers at their stations on F4."),
+    'SH-120': dict(status=B1), 'SH-111': dict(status=SPEEDY), 'SH-101': dict(status=SPEEDY),
+    'SH-118': dict(what="Short ring of jacking pipe on the rear plate that the first jacking pipe seats in; its 2 blocks take the pin bolts.",
+        stock="NPS 20 Std pipe, 3.00 in as cut; 2 of the 2.5 in A36 cubes, ground to 2.25 in",
+        make="Cut by Cierra from the 22 ft jacking pipe, used as cut. Blocks arrive already sawn.",
+        work="Grind 1/4 in off one face of each block, drill a clearance hole (about Ø1-5/16). The bolts thread into nuts welded inside SH-117. Centre the ring with the F3 disc.", status="Pipe: "+CIERRA[0].lower()+CIERRA[1:]+"; blocks due Dec 22"),
+    'SH-107': dict(stock="4 laser-cut A36 layers from SendCutSend batch 1 (2.00 in thick in all, OD 19.88 in).", bom="BOM-233", supplier="SendCutSend (received)",
+        make="Stack the 4 layers, biggest hole at the front, clamp and stitch-weld at the inside step corners (Z02, Z10).",
+        work="Inside steps form the cutting bevel; break the sharp front edge. 12 radial 1/4-20 taps at Z 1.75 (10 skin + 2 runner screws), drilled through the skin at fit-up.",
+        joins="Skin laps over its OD (sealant bead) and is screwed into it with 10 screws; 2 runner screws.", weldTo=[], status=B1, notes=""),
+    'SH-108': dict(joins="Bolted: 1/4-20 x 1/2 button head screws over washers. Runs the full 35.5 in from Z 0 and laps over the front ring OD (10 screws into the ring).",
+        weldTo=[], status="Flat blanks received Dec 18; no rolling shop found yet"),
+    # spindle
+    'CH-106': dict(name="Spindle (140 mm chrome rod)", what="One-diameter rotating shaft: 140 mm induction-hardened chrome rod. No lathe work and no welding on it.",
+        stock="140 mm chrome rod, 17 in long (the model shows 16.6 in)", bom="BOM-348", supplier="CRC Distribution", make="Bought cut to length.",
+        work="Front: 12 x M10 x 1.5, 22 mm deep, drilled through the welded cutterhead as the guide. Rear: 8 x 1/2-13 on a 4.0 in circle for the coupling hub.",
+        joins="Cutterhead bolts to the front end. Bearings and hub slip on with Loctite 641.", status="Ordered Dec 21; no ship date yet (sales tax question open)", pending=False),
+    'KOYO-23228': dict(name="Radial bearings Koyo 23228 (donated)", grp=S, qty=2, what="Spherical roller bearings, 140 x 250 x 88 mm. The front one is clamped by the front retainer, the rear one floats.",
+        stock="Koyo 23228, donated by JTEKT", bom="BOM-021", supplier="Koyo (sponsor)", make="On hand.", work="Slip fit on the rod with Loctite 641; outer rings in the laser seat rings (660 on the front one only).",
+        joins="Inner ring on CH-106, outer ring in the FS / BX-A and RS rings.", status="Received"),
+    'KOYO-29328': dict(name="Thrust bearing Koyo 29328N (donated)", grp=S, qty=1, what="Spherical roller thrust bearing, 140 x 240 x 60 mm. Carries the cutterhead thrust into the box.",
+        stock="Koyo 29328N, donated by JTEKT", bom="BOM-347", supplier="Koyo (sponsor)", make="On hand, with 1 spare.", work="Inner ring against the backing ring BR, outer ring on the thrust disc BX-T1.",
+        joins="Between BR and BX-T1.", status="Received"),
+    'SP-BR': seat("Backing ring BR", 1, "Ring between the front bearing and the thrust bearing.", "1/4 in A36, 190 x 140.5 mm", "Deburr.", "Slips on the rod behind the front bearing."),
+    'SEAT-FRONT': seat("Front seat rings FS (3 layers)", 3, "Ring stack that holds the front bearing's outer ring in front of the bulkhead.", "1/2 in A36, 250.15 mm bore, notch for the outtake pipe", "Deburr. Bolt on, no welding.", "Bolted to SH-103 under FR, 12 x 3/8-16 x 2-1/4."),
+    'RETAINER-F': seat("Front retainer FR", 1, "Ring bolted over the front seat. Shims under it set the end play (0.004 to 0.008 in).", "1/4 in A36, 230 mm bore", "Deburr. Fit shims at assembly.", "Bolted with the FS rings to SH-103."),
+    'SEAT-BOX': seat("Box seat rings BX-A (6 layers)", 6, "Rings inside the bulkhead box that hold the back half of the front bearing.", "1/4 in A36, 250.15 mm bore, 10.75 in OD (drawn as 3 rings of 1/2 in)", "Stack on the sleeve, line up with the F3 disc, weld on the OD.", "Welded between the sleeve and SH-103; the ribs weld to their OD. Seam size to be confirmed (B21)."),
+    'BOX-SLEEVE': dict(name="Box sleeve (10 NPS XH pipe)", grp=S, qty=1, what="Short piece of 10 in pipe between the rear plate and the BX-A rings, around the thrust bearing.",
+        stock="10 NPS XH pipe, cut to about 3.150 in (longest strut minus the BX-A stack)", bom="BOM-007", supplier="Texas Iron & Metal (on hand)", make="Band saw, then grind to length.",
+        work="Grind weld zones, preheat to 200 F.", joins="Welded to SH-112 and the ribs, 1/4 in on the OD.", weldTo=['SH-112', 'SH-116', 'SEAT-BOX'], status="Pipe received Dec 17, not cut"),
+    'THRUST-DISC': seat("Thrust disc BX-T1", 1, "Loose disc the thrust bearing's outer ring sits on.", "1/2 in A36, 9.70 in OD x 150 mm bore", "Deburr, must sit flat. Not welded.", "Sits on the thrust plug BX-T2."),
+    'THRUST-PLUG': seat("Thrust plug BX-T2", 1, "Ring welded into the rear plate bore that takes the full thrust.", "1/2 in A36, 219.6 mm OD x 150 mm bore", "Set 0.083 in proud of the inside face, weld before the box is closed. Sized by a rough hand calculation: check before welding.", "Full-penetration weld in the SH-112 bore (size to be confirmed, B21)."),
+    'SEAT-REAR': seat("Rear seat rings RS (7 layers)", 7, "Ring stack behind the box that holds the rear bearing's outer ring; the bearing floats in it.", "1/2 in A36, 250.15 mm bore, notch and flat for the outtake pipe", "Deburr. One ring is the drill template for SH-112. Bolt on, no welding.", "Bolted to SH-112 with RC2 and RC, 8 x 3/8-16 x 4-3/4."),
+    'SEAL-LIP': seat("Rear seal lip ring RC2", 1, "Shoulder the rear lip seal is pressed against.", "1/4 in A36, 150 mm bore", "Deburr.", "Bolted between RS and RC.", W),
+    'SEAL-CAP': seat("Rear seal cap RC", 1, "Holds the rear lip seal.", "1/2 in A36, 170 mm bore", "Press the seal in with Loctite on its OD.", "Bolted to SH-112 through RC2 and RS.", W),
+    'SEAL-140': dict(name="Rear lip seal 140 x 170 x 15", grp=W, qty=1, what="Keeps grease in and water out at the rear of the box.", stock="Nitrile lip seal with dust lip", bom="BOM-351", supplier="TBD",
+        make="Purchased.", work="Press into RC.", joins="In RC, runs on the rod.", status="Not bought", pending=True),
+    # cutterhead
+    'CH-101': dict(name="Cutterhead bar", what="The rotating bar across the face that carries the cutters; bolts to the front end of the rod.",
+        stock="3 x 1/2 in A36 laser layers (lam1 front, lam2, lam3 rear) = 1.5 in", bom="BOM-319", supplier="SendCutSend (batch 2)",
+        make="Stack the 3 layers and weld the outside seams.", work="Tap the 4 wedge holes 1/2-13 (tap-drill holes are laser cut in lam1 and lam2). No angled drilling: the cutter screws go into nuts trapped behind the CH-115 plates.",
+        joins="Bolted to the rod with 12 x M10 x 60 12.9. Welded: hub CH-113, paddles CH-102, gussets CH-114. Bolted: 2 cutter mount plates CH-115 (8 x 7/16-14 Gr 8).",
+        weldTo=['CH-113', 'CH-102'], status=B2, pending=False),
+    'CH-113': dict(name="Cutterhead hub (ring stack)", what="10 x 1/2 in laser rings, 6.60 in OD x 140.5 mm bore, welded into a hub that slips over the rod.",
+        stock="1/2 in A36", bom="BOM-319", supplier="SendCutSend (batch 2)", make="Laser cut.", work="Stack on a wooden mandrel, weld the seams, weld to the bar's rear face. Its rear end pushes on the front bearing's inner ring.",
+        joins="Welded to the bar and the paddle roots (seam sizes open, C02).", weldTo=['CH-101', 'CH-102'], status=B2, pending=False),
+    'CH-102': dict(name="Paddles CH-102 and gussets CH-114 (Daniel)", grp=H, qty=2, what="Two 1 in paddles (2 x 1/2 in plates each) behind the bar, braced by 4 gussets. The gussets are not drawn.",
+        stock="1/2 in A36: 4 paddle plates, 4 gussets", bom="BOM-319", supplier="SendCutSend (batch 2)", make="Laser cut.", work="Stitch each plate pair, weld to the bar and hub.",
+        joins="Bar 5/16 in both sides; hub filled to Z 3.75 plus a 1/2 in fillet each side; return weld at the tip.", weldTo=['CH-101', 'CH-113'], status=B2, pending=False),
+    'CH-103': dict(name="Cutter mount (CH-103 slices on CH-115 plates)", what="Roof-shaped blocks that seat the cutters at 27°, welded to 2 bolt-on plates. A 1/2-13 nut is trapped behind each cutter.",
+        stock="16 slices CH-103 (batch 1); 2 plates CH-115, 1/2 in (batch 2); 8 gap blocks CH-116 cut in the lab from 1/2 x 3/4 flat bar", bom="BOM-233, BOM-319, BOM-358",
+        work="Weld slices and gap blocks to the plates in fixture F6, then bolt the plates to the bar with the nuts inside. Grind the bolt tails flush.",
+        joins="Slices to CH-115 3/16 in fillets. Plates bolted to the bar with 8 x 7/16-14 x 2-1/2 Gr 8.", weldTo=[], status="Slices received; plates due about Dec 28; flat bar and hardware not bought",
+        notes="The plates, gap blocks and nuts are not drawn yet; the slices show in their old place."),
+    'CH-110': dict(what="Pointed hard-steel blade at the centre of the face that cuts the core the cutters miss.",
+        stock="Base: 1/2 in + 1/4 in A36 laser layers (batch 1) on a 1/2 in spacer CH-117 (batch 2). Blade: 1/2 in AR plate", bom="BOM-233, BOM-319, BOM-320", supplier="SendCutSend / blade TBD",
+        make="Blade: lab plasma from AR400, or a laser-cut AR500 blank with the bevels ground by hand. Not decided.", work="Open the countersinks to Ø1.010. Preheat about 300 F, low-hydrogen practice. Hardface the edges after welding (BOM-029).",
+        joins="Welded: blade to base 5/16 in both sides, full 7.5 in, end returns. Bolted to the bar: 4 x 1/2-13 x 2 FHCS.", weldTo=[], status="Base received; blade not cut or ordered"),
+    'CUTTER': dict(joins="Bolted: 1/2-13 x 2 socket screw + F436 washer into the trapped nuts."),
+    'BOLT-HEAD': dict(what="Clamp the cutterhead bar to the front end of the rod.", joins="Through the bar into the M10 taps in the rod."),
+    'BOLT-CUT': dict(name="Cutter screws 1/2-13 x 2 + F436 washers", stock="Alloy socket head cap screw", bom="BOM-358, BOM-040", joins="Into the heavy hex nuts trapped behind the CH-115 plates.", status="Not bought", pending=True),
+    'BOLT-WEDGE': dict(name="Wedge screws 1/2-13 x 2 FHCS", bom="BOM-358", status="Not bought (the 1-1/2 in ones on hand are too short)", pending=True),
+    # drive
+    'COUPLING': dict(name="Chain coupling 8020", what="Joins the motor shaft to the rear end of the rod.", stock="8020 roller chain coupling; the shaft-side hub bolts to the rod (8 x 1/2-13 on a 4.0 in circle)",
+        joins="Bolted to the rod through oversize holes and dial-indicated; keyed on the motor.", status="Purchase on hold (Sam)"),
+    'MOUNT': dict(what="Plate on brackets welded to the frame tubes.", status="Design paused (Dec 21)"),
+    # pipe jacking
+    'PJ-101': dict(what="Pipe pushed in behind the machine one at a time. Each has 2 clearance blocks at the front and 2 threaded blocks at the rear.",
+        stock="NPS 20 Std pipe A53 B, 18.00 in as cut by Cierra; 4 of the 2.5 in A36 cubes each, ground to 2.25 in",
+        work="Grind the blocks, drill the front pair Ø1.3125, thread the rear pair (tap or welded nut: not decided). Weld the 4 blocks inside with jig F8.", status="Pipe: "+CIERRA[0].lower()+CIERRA[1:]),
+    'PJ-111': dict(name="Thrust ring plate", what="Plate the 4 cylinders push on; it pushes the last pipe. Open at the top so the hoses lift out.", stock="One solid 2.5 in A36 plate, about 213 lb",
+        supplier="Burn or waterjet shop: not quoted", work="2 lift holes for a 2-leg sling. Finished ring about 305 lb.", status="Not ordered (DXF RevD ready)"),
+    'PJ-112': dict(name="Spigot segments", qty=12, stock="1/4 in A36, 4 layers = 1 in (8 top, 4 bottom segments)", bom="BOM-360", supplier="SendCutSend (batch 2)", make="Laser cut.", status=B2, pending=False),
+    'PJ-113': dict(stock="2 in A36 blocks", joins="Welded to the plate rear face with the pins horizontal. Size to be set.", status="No supplier yet", notes="Drawn before the saddles were turned (Dec 21)."),
+    'PJ-114': dict(stock="20 mm plate, or 2 x 3/8 in layers", status="No supplier yet", notes="Drawn before the saddles were turned (Dec 21)."),
+    'CYL': dict(joins="Rod ends pinned in the saddles; cap ends pinned to the launch frame LF-200 brackets."),
+}
+GONE = ['SH-115', 'CH-107', 'CH-111', 'KOYO-CONE', 'KOYO-CUP', 'CH-108', 'CH-109', 'SEAL-5', 'ORING', 'SEAL-25', 'BOLT-CAR', 'BOLT-COV', 'CH-112']
+
+def update_cards(parts):
+    for k, c in CARDS.items():
+        parts.setdefault(k, dict(key=k, grp=S, qty=1, weldTo=[], status="", notes="", pending=False)).update(c)
+    for k in GONE:
+        if k in parts:
+            parts[k].update(gone=True, status="Not used in Rev I", notes="Not in the Dec 20 no-lathe design (replaced). Kept for reference.")
+    for c in parts.values():  # weld links only to parts that still exist
+        c['weldTo'] = [w for w in c.get('weldTo', []) if w not in GONE or c.get('gone')]
+
+if __name__ == '__main__':
+    pj = Path(__file__).resolve().parent.parent / 'data/parts.json'
+    P = json.loads(pj.read_text())
+    update_cards(P['parts'])
+    pj.write_text(json.dumps(P, separators=(',', ':')))
+    print(len(CARDS), 'cards written')

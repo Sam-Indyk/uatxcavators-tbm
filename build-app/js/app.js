@@ -89,17 +89,29 @@ function schedule(strict) {
   const keep = SCH; let wFree = 0; const hands = Array.from({length: N}, (_, k) => ({k, free: 0})); SCH = {};
   // welder-needed hands jobs first, like the old Now view
   const Wopen = ORDER.filter(i => BY[i].lane === 'W' && live(BY[i])); const need = new Set(); Wopen.slice(0, 4).forEach(id => anc(id).forEach(a => need.add(a)));
-  for (const id of ORDER) {
-    const j = BY[id];
-    if (isDone(id) || j.cancel) { SCH[id] = {s: 0, f: 0}; continue; }
-    if (j.paused) { SCH[id] = {s: Infinity, f: Infinity}; continue; }
-    let e = 0; for (const d of j.dep) e = Math.max(e, SCH[d]?.f ?? Infinity);
-    if (j.lane === 'X') { const f = Math.max(e, etaH(eta(j))); SCH[id] = {s: f, f}; continue; }
-    if (e === Infinity) { SCH[id] = {s: Infinity, f: Infinity}; continue; }
-    if (j.lane === 'W') { const s = Math.max(e, wFree); wFree = s + j.hrs; SCH[id] = {s, f: s + j.hrs, lanes: ['W']}; continue; }
-    const k = Math.min(j.ppl || 1, N); hands.sort((a, b) => a.free - b.free || a.k - b.k);
-    const s = Math.max(e, hands[k - 1].free); const used = hands.slice(0, k); used.forEach(h => h.free = s + j.hrs);
-    SCH[id] = {s, f: s + j.hrs, lanes: used.map(h => h.k)};
+  // Take whichever job can start first (ties: list order), so a job that waits weeks for a delivery
+  // does not hold the welder or a person while later jobs in the list are ready.
+  let left = [...ORDER];
+  while (left.length) {
+    hands.sort((a, b) => a.free - b.free || a.k - b.k);
+    const rest = []; let best = null;
+    for (const id of left) {
+      const j = BY[id];
+      if (isDone(id) || j.cancel) { SCH[id] = {s: 0, f: 0}; continue; }
+      if (j.paused) { SCH[id] = {s: Infinity, f: Infinity}; continue; }
+      if (j.dep.some(d => !SCH[d])) { rest.push(id); continue; }
+      let e = 0; for (const d of j.dep) e = Math.max(e, SCH[d].f);
+      if (j.lane === 'X') { const f = Math.max(e, etaH(eta(j))); SCH[id] = {s: f, f}; continue; }
+      if (e === Infinity) { SCH[id] = {s: Infinity, f: Infinity}; continue; }
+      const k = Math.min(j.ppl || 1, N), s = Math.max(e, j.lane === 'W' ? wFree : hands[k - 1].free);
+      if (!best || s < best.s) best = {id, j, k, s};
+      rest.push(id);
+    }
+    left = rest; if (!best) continue;
+    const {id, j, k, s} = best, f = s + j.hrs;
+    if (j.lane === 'W') { wFree = f; SCH[id] = {s, f, lanes: ['W']}; }
+    else { const used = hands.slice(0, k); used.forEach(h => h.free = f); SCH[id] = {s, f, lanes: used.map(h => h.k)}; }
+    left = left.filter(x => x !== id);
   }
   if (strict) { const out = SCH; SCH = keep; return out; }
   SCH._day = h => h === Infinity ? null : pd(days[Math.min(days.length - 1, Math.floor(Math.max(0, h - 1e-6) / 8))]);
@@ -166,7 +178,7 @@ function laneCard(j, extra = '') {
 function heldNote() {
   const P = JOBS.filter(j => j.paused && !isDone(j.id)), C = JOBS.filter(j => j.cancel && !isDone(j.id));
   if (!P.length && !C.length) return '';
-  return `<p class="heldnote"><b>${P.length} jobs on hold</b> for the no-lathe bearing redesign (bulkhead box, seal carrier and rear cover, hub stack, frame M05 on, bearing assembly) and <b>${C.length} cancelled</b> (job shop). They stay in the list, marked with the reason, and are left out of the columns below. <a data-hold="P">See jobs on hold</a> · <a data-hold="C">See cancelled</a></p>`;
+  return `<p class="heldnote"><b>${P.length} jobs on hold</b> and <b>${C.length} cancelled</b>. They stay in the list, marked with the reason, and are left out of the columns below. <a data-hold="P">See jobs on hold</a> · <a data-hold="C">See cancelled</a></p>`;
 }
 function nowPlan() {
   const N = settings.hands;

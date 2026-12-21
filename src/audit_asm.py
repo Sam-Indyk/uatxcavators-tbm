@@ -3,7 +3,7 @@ and reports any moving part that passes through another visible part at intermed
 Pairs that already overlap in the finished state (threads in tapped holes etc.) are ignored."""
 import importlib, math, os, sys, json
 import cadquery as cq
-A = importlib.import_module(os.environ.get("ASM", "asm_revI"))   # ASM=asm_revH replays the Rev H sequence
+A = importlib.import_module(os.environ.get("ASM", "asm_rev0"))   # ASM=asm_revH replays the Rev H sequence
 from paths import AUDIT
 M = A.M
 V3 = cq.Vector

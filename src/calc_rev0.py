@@ -1,11 +1,11 @@
-"""Rev I hand calculations for every part, with the equation behind each number.
+"""Rev 0 hand calculations for every part, with the equation behind each number.
 
 Each check is a row: part, item, load case, equation (symbols then numbers), value, allowable, basis, FoS on the
-allowable, FoS on yield, requirement. Rows are printed as tables and written to out/calc/calc_revI.json, which
+allowable, FoS on yield, requirement. Rows are printed as tables and written to out/calc/calc_rev0.json, which
 tools/make_manual.py turns into the design manual (docs/manual-*.md).
 
-Inputs: src/loads.py (load cases), out/calc/massprops_revI.json (masses and CGs from the detailed model; run
-massprops_revI.py first), out/fea/*.json (FEA results, read where a check uses them).
+Inputs: src/loads.py (load cases), out/calc/massprops_rev0.json (masses and CGs from the detailed model; run
+massprops_rev0.py first), out/fea/*.json (FEA results, read where a check uses them).
 
 Units: N, mm, MPa, N·mm (kN, kNm in the tables). ASD (allowable stress design, AISC 360 / AWS D1.1):
 bending and axial 0.6 Fy, shear 0.4 Fy, bearing on machined faces 0.9 Fy, fillet weld throat 0.3 × 482 = 145 MPa.
@@ -19,7 +19,7 @@ import loads as LD
 
 pi = math.pi
 CALC, FEA = paths.CALC, paths.OUT / "fea"
-MP = json.loads((CALC / "massprops_revI.json").read_text(encoding="utf-8"))
+MP = json.loads((CALC / "massprops_rev0.json").read_text(encoding="utf-8"))
 G = 9.81
 E = 200e3
 NU = 0.3
@@ -44,7 +44,7 @@ TIGHTEN = lambda d: 0.17 * PRELOAD(d) * d / 1e3                                #
 
 rows = []
 CASES = ("LC1", "LC2", "LC3", "LC4")
-R_CB, CB, LAND = 192.0, 30.0, 15.0                 # Rev I: Ø384 x 30 counterbore, tube land 15 (build_revI_detail.py)
+R_CB, CB, LAND = 192.0, 30.0, 15.0                 # Rev 0: Ø384 x 30 counterbore, tube land 15 (build_rev0_detail.py)
 
 
 def f(x, n=1):
@@ -117,7 +117,7 @@ for c in ("LC3", "LC4"):
     chk("SH-5", "Shield shell", "rear end bearing on the thrust ring / casing face", c, f"σ = F/A = {f(F/1e3)} kN / {f(A_SH,0)} mm²",
         s, "MPa", 0.9 * Fy_sh, "0.9 Fy", Fy_sh)
 
-# ---- ring 1 FEA (Rev I as built: pipes face-welded, counterbore from the build) ----
+# ---- ring 1 FEA (Rev 0 as built: pipes face-welded, counterbore from the build) ----
 CB_TAG = f"cb{int(2 * R_CB)}x{int(CB)}"
 
 
@@ -634,7 +634,7 @@ OUT_ = {"materials": {k: {"Fy": v[0], "Fu": v[1], "spec": v[2]} for k, v in MAT.
         "loads": LOADROWS, "chamber_kN": P_CH / 1e3, "rows": rows,
         "massprops": {"machine": MP["machine"], "groups": {k: {"kg": v["kg"], "cg": v["cg"]} for k, v in MP["groups"].items()},
                       "hung_off_ring1": MP["hung_off_ring1"], "lifting": MP["lifting"]}}
-(CALC / "calc_revI.json").write_text(json.dumps(OUT_, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
+(CALC / "calc_rev0.json").write_text(json.dumps(OUT_, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
 
 if __name__ == "__main__":
     print("Load basis")

@@ -1,8 +1,8 @@
-# Cutterhead Spindle Mount (current: Rev I, Oct 28, 2026)
+# Cutterhead Spindle Mount (Rev 0, Oct 28, 2026)
 
 Scripts, viewer and STEP files: GitHub repo Sam-Indyk/uatxcavators-tbm (src/, viewer/, out/; see its CLAUDE.md). This doc is mirrored there as docs/spindle-mount.md.
 
-Rev I is at the end of this doc, before the Open list. The full Rev I design manual (every part, loads, equations, FEA, lift plan, BOM) is `docs/manual-00-overview.md` to `docs/manual-09-bom.md` (project docs `claude/manual-*.md`). The sections below record rev E and the options that led to rev H and rev I.
+Rev 0 is the October 2026 CadQuery design, called Rev I until Dec 21, 2026 (change IDs I-1 to I-15 keep their names). Rev I now means the build model in Fusion. Rev 0 is at the end of this doc, before the Open list. The full Rev 0 design manual (every part, loads, equations, FEA, lift plan, BOM) is `docs/manual-00-overview.md` to `docs/manual-09-bom.md` (project docs `claude/manual-*.md`). The sections below record rev E and the options that led to rev H and rev 0.
 
 One welded ring, one bolted cartridge carrying all three bearings and the drive. Supersedes rev D (rear bearing in a separate rear plate on a second ring).
 Fusion 360 is the model of record. Visual model: `spindle_mount_revE.step` (CadQuery, envelope-level). Calc: `calc_revE.py`.
@@ -423,13 +423,13 @@ Thrust ring Rev A (`docs/thrust-ring.md`) added to the detailed model at launch,
 | Slurry pipe bores at the shield rear, R212.5–277.5 at 12 and 6 | Covered by the ring front face (annulus R200–304.8) |
 | Motor body / port bosses / hoses in the Ø400 bore | Radial clearance 60 / 94 / 103 |
 
-## Rev I (Oct 28, 2026): review, FEA and corrections
+## Rev 0 (Oct 28, 2026): review, FEA and corrections
 
-Model: `src/build_revI_detail.py`, `src/asm_revI.py` (57 steps) → `out/step/spindle_mount_revI_detail.step`, `out/step/thrust_ring_revB.step`, `viewer/data/I.json`. Calcs: `src/loads.py`, `src/calc_revI.py` (174 checks with equations), `src/massprops_revI.py`, `src/fea_ring1.py`, `src/fea_thrust_ring.py` (3D FEA: gmsh + scikit-fem, quadratic tetrahedra). Manual: `tools/make_manual.py` → `docs/manual-*.md`.
+Model: `src/build_rev0_detail.py`, `src/asm_rev0.py` (57 steps) → `out/step/spindle_mount_rev0_detail.step`, `out/step/thrust_ring_revB.step`, `viewer/data/0.json`. Calcs: `src/loads.py`, `src/calc_rev0.py` (174 checks with equations), `src/massprops_rev0.py`, `src/fea_ring1.py`, `src/fea_thrust_ring.py` (3D FEA: gmsh + scikit-fem, quadratic tetrahedra). Manual: `tools/make_manual.py` → `docs/manual-*.md`.
 
-| ID | Item | Rev H | Rev I | Reason |
+| ID | Item | Rev H | Rev 0 | Reason |
 |---|---|---|---|---|
-| I-1 | Ring 1 counterbore | Ø400 × 35; flange OD 399.8; bolt circle Ø370; tube land 20 | Ø384 × 30; flange OD 383.8; bolt circle Ø354 (16 × M12 × 40); tube land 15 | FEA: the 6.5 mm wall between the counterbore and the 12 / 6 o'clock pipe holes reached 461 MPa peak at LC3. Rev I wall 14.5; membrane + bending 187 MPa at LC3 (FoS 1.55 on Fy 290) |
+| I-1 | Ring 1 counterbore | Ø400 × 35; flange OD 399.8; bolt circle Ø370; tube land 20 | Ø384 × 30; flange OD 383.8; bolt circle Ø354 (16 × M12 × 40); tube land 15 | FEA: the 6.5 mm wall between the counterbore and the 12 / 6 o'clock pipe holes reached 461 MPa peak at LC3. Rev 0 wall 14.5; membrane + bending 187 MPa at LC3 (FoS 1.55 on Fy 290) |
 | I-2 | Ring 1 material | A572 Gr 50, 4.5 in plate | A572 Gr 42, 4.5 in plate (Fy 290) | A572 Gr 50 plate is limited to 4 in |
 | I-3 | Slurry pipes | Ø76.1, front seal weld only, end flush at x = 1,157 | A1085 HSS Ø76.2 × 6.35; welded at both ring 1 faces on the bench; run to x = 1,255 | The thrust ring covered both pipe bores at launch; the rear weld also supports the hole |
 | I-4 | Thrust ring | Rev A | Rev B: U-notches 84 wide to R287 at 12 and 6 | Pipes pass the ring (thrust-ring.md) |
@@ -443,7 +443,7 @@ Model: `src/build_revI_detail.py`, `src/asm_revI.py` (57 steps) → `out/step/sp
 | I-12 | Materials | E355 Fy 355; adapter tube Fy 345 | E355 Fy 335 (40-65 mm wall); A106 B adapter tube Fy 241 | Thickness bands; pipe grade |
 | I-13 | Bit holders | Weld not specified | 14 mm fillet all round | One-bit jam at the stall torque: 139 MPa vs 145 |
 | I-14 | Fixtures | Legs 1,047, shell on the table | 3 riser blocks 110; legs 1,157 | Pipes stand 98 proud of the rear end |
-| I-15 | Thrust ring register | Flat front face; ring not located | Spigot Ø589.5 × 10 high × 9 wide (1.5 × 0.5 relief groove at its root) on the ring; shield rear counterbored Ø590.6 × 12 (end wall 9.5) | Locates the ring concentric with the shield and casing (radial gap 0.55). Ported Oct 28 from the uncommitted Oct 27 local Rev H work (saved on branch `local-oct28-register`); Rev I pipe routing kept. Placeholders until the casing joint drawing |
+| I-15 | Thrust ring register | Flat front face; ring not located | Spigot Ø589.5 × 10 high × 9 wide (1.5 × 0.5 relief groove at its root) on the ring; shield rear counterbored Ø590.6 × 12 (end wall 9.5) | Locates the ring concentric with the shield and casing (radial gap 0.55). Ported Oct 28 from the uncommitted Oct 27 local Rev H work (saved on branch `local-oct28-register`); Rev 0 pipe routing kept. Placeholders until the casing joint drawing |
 
 Ring 1 FEA (face-welded pipes, as built), LC2 / LC3 / LC4: pipe-hole wall membrane + bending 145 / 187 / 210 MPa (Fy 290: FoS 2.00 / 1.55 / 1.38); web 120 / 156 / 175; shell 54 / 70 / 79; tapped-hole peak 203 / 263 / 295 (local). Thrust ring Rev B FEA with the register (LC3 on the casing / shield): ring away from the saddles 87 / 89 MPa, notch zone 44 / 40, spigot-root peak 92 / 92 (Fy 345). Interference check: 148 pairs, non-zero only for threads in tapped holes, the eye bolt and the 0.03 cm³ pipe-weld sliver. 1 check below requirement: CH-7, gauge bit holder weld (FoS 0.70; cutterhead layout). Full results in `docs/manual-00-overview.md`.
 

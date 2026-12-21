@@ -1,5 +1,5 @@
-"""Rev I mass properties from the detailed model: every part's mass and CG, group totals, machine CG, and the
-weight moments the structure carries. Writes out/calc/massprops_revI.json (read by calc_revI.py and tools/make_manual.py).
+"""Rev 0 mass properties from the detailed model: every part's mass and CG, group totals, machine CG, and the
+weight moments the structure carries. Writes out/calc/massprops_rev0.json (read by calc_rev0.py and tools/make_manual.py).
 
 Mass overrides (the modelled shape is an envelope, the catalogue mass is used): motor 152 kg; 4 cylinders 4 x 52.6 kg.
 Non-steel parts: seal lips (NBR) x 0.16, coupling spider (PU) x 0.15 of the steel-density mass.
@@ -10,7 +10,7 @@ import math
 
 import cadquery as cq
 
-import build_revI_detail as M
+import build_rev0_detail as M
 from paths import CALC
 
 RHO = 7.85e-6
@@ -74,7 +74,7 @@ res = {
                 "kg_per_front_point": round(m_machine * (1 - share_rear) / 2, 1), "kg_per_rear_point": round(m_machine * share_rear / 2, 1)},
 }
 CALC.mkdir(parents=True, exist_ok=True)
-(CALC / "massprops_revI.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+(CALC / "massprops_rev0.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
 if __name__ == "__main__":
     for g, (m, cg) in gtot.items():
         print(f"{g:18s} {m:8.1f} kg  CG x = {cg[0]:7.1f}")

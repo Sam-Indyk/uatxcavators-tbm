@@ -1,11 +1,11 @@
-"""Rev I assembly sequence (shop orientation) + mesh/STEP export for the viewer.
+"""Rev 0 assembly sequence (shop orientation) + mesh/STEP export for the viewer.
 World frame of the viewer: +Y up, floor at y = 0. Machine axis +X rearward.
 Group pose = rotation about world Z (th, degrees) + translation t of the machine origin.
   th = -90: front up (machine +X points down);  th = +90: rear up;  th = 0: horizontal.
 """
 import json, math
 import cadquery as cq
-import build_revI_detail as M
+import build_rev0_detail as M
 from paths import STEP, VIEWER_DATA
 
 FU, RU, H = -90.0, 90.0, 0.0
@@ -253,7 +253,7 @@ assert not missing, missing
 asm = {"groups": groups, "partGroup": ag, "steps": steps}
 
 if __name__ == "__main__":
-    out, assy, masses = [], cq.Assembly(name="spindle_mount_revI_detail"), {}
+    out, assy, masses = [], cq.Assembly(name="spindle_mount_rev0_detail"), {}
     tassy = cq.Assembly(name="thrust_ring_revB")            # thrust ring + cylinders alone, same machine coordinates
     KG = {"motor": 152.0, "jcyl": 4 * 52.6}
     for key, name, wp, col, dx, grp, a in M.P:
@@ -280,7 +280,7 @@ if __name__ == "__main__":
             assy.add(wp, name=safe, color=cq.Color(*[int(col[i:i + 2], 16) / 255 for i in (1, 3, 5)]))
         if grp in (M.TR, M.JK):
             tassy.add(wp, name=safe, color=cq.Color(*[int(col[i:i + 2], 16) / 255 for i in (1, 3, 5)]))
-    assy.export(str(STEP / "spindle_mount_revI_detail.step"))
+    assy.export(str(STEP / "spindle_mount_rev0_detail.step"))
     tassy.export(str(STEP / "thrust_ring_revB.step"))
-    json.dump({"parts": out, "asm": asm, "masses": masses}, open(VIEWER_DATA / "I.json", "w"), separators=(",", ":"))
+    json.dump({"parts": out, "asm": asm, "masses": masses}, open(VIEWER_DATA / "0.json", "w"), separators=(",", ":"))
     print({k: round(v, 1) for k, v in masses.items()}, "steps", len(steps), "tris", sum(len(o["idx"]) // 3 for o in out))

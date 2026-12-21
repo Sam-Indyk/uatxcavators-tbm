@@ -1,7 +1,7 @@
 """Read-only mesh export of the active Fusion design, for tools/import_fusion.py.
 
 Run in Fusion (Scripts and Add-Ins, or the Fusion MCP with readOnly: true) with the master
-assembly (SV-000 As-Ordered) active. It walks every occurrence, visible or not, skips the
+assembly (SV-000 Rev I) active. It walks every occurrence, visible or not, skips the
 '(envelope ...)' stand-in bodies, and writes all.bin + all.json to OUT. Takes a few seconds.
 Then copy the two files to this machine and run:
     python3 tools/import_fusion.py <folder> "<source label>"

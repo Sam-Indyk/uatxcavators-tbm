@@ -176,7 +176,7 @@ Interference (`build_revH_detail.py --check`, cm³): every thrust-ring pair is 0
 
 ## Rev B (Oct 28, 2026): notches for the slurry pipes, register, 3D FEA
 
-Model: `src/build_revI_detail.py` (part `tring`, constants `NOTCH_W`, `NOTCH_R`), assembly phase 7 in `src/asm_revI.py`, STEP `out/step/thrust_ring_revB.step`. FEA: `src/fea_thrust_ring.py`. Design manual chapter: `docs/manual-06-thrust-ring.md`.
+Model: `src/build_rev0_detail.py` (part `tring`, constants `NOTCH_W`, `NOTCH_R`), assembly phase 7 in `src/asm_rev0.py`, STEP `out/step/thrust_ring_revB.step`. FEA: `src/fea_thrust_ring.py`. Design manual chapter: `docs/manual-06-thrust-ring.md`.
 
 | Item | Rev B |
 |---|---|

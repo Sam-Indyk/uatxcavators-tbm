@@ -1,7 +1,7 @@
 {
  "format": 1,
- "rev": "I",
- "source": "src/build_revI_detail.py",
+ "rev": "0",
+ "source": "src/build_rev0_detail.py",
  "frame": "machine frame, mm: +X rearward, x = 0 at the ring 1 front face; angles about the axis, 0 = 12 o'clock",
  "parts": [
   {
@@ -877,13 +877,13 @@
    "name": "T_R1",
    "value": 110.0,
    "unit": "mm",
-   "comment": "Rev I: counterbore / split flange 30 deep (Rev H 35)"
+   "comment": "Rev 0: counterbore / split flange 30 deep (Rev H 35)"
   },
   {
    "name": "CB",
    "value": 30.0,
    "unit": "mm",
-   "comment": "Rev I: counterbore / split flange 30 deep (Rev H 35)"
+   "comment": "Rev 0: counterbore / split flange 30 deep (Rev H 35)"
   },
   {
    "name": "L_BRG",
@@ -895,85 +895,85 @@
    "name": "R_TUBE",
    "value": 159.0,
    "unit": "mm",
-   "comment": "Rev I: land 15 (Rev H 20); groove x = 15-30"
+   "comment": "Rev 0: land 15 (Rev H 20); groove x = 15-30"
   },
   {
    "name": "R_GRV",
    "value": 148.0,
    "unit": "mm",
-   "comment": "Rev I: land 15 (Rev H 20); groove x = 15-30"
+   "comment": "Rev 0: land 15 (Rev H 20); groove x = 15-30"
   },
   {
    "name": "LAND",
    "value": 15.0,
    "unit": "mm",
-   "comment": "Rev I: land 15 (Rev H 20); groove x = 15-30"
+   "comment": "Rev 0: land 15 (Rev H 20); groove x = 15-30"
   },
   {
    "name": "R_REC",
    "value": 137.0,
    "unit": "mm",
-   "comment": "Rev I: land 15 (Rev H 20); groove x = 15-30"
+   "comment": "Rev 0: land 15 (Rev H 20); groove x = 15-30"
   },
   {
    "name": "X_ARM_B",
    "value": -133.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "X_ARM_F",
    "value": -183.8,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "X_LA0",
    "value": -133.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "X_LA1",
    "value": -83.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "SH_X0",
    "value": -128.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "SH_X1",
    "value": 1157.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "R_PIPE",
    "value": 245.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "D_PIPE",
    "value": 76.2,
    "unit": "mm",
-   "comment": "3.000 x 0.250 in DOM 1026 (Rev I)"
+   "comment": "3.000 x 0.250 in DOM 1026 (Rev 0)"
   },
   {
    "name": "D_PIPE_ID",
    "value": 63.5,
    "unit": "mm",
-   "comment": "3.000 x 0.250 in DOM 1026 (Rev I)"
+   "comment": "3.000 x 0.250 in DOM 1026 (Rev 0)"
   },
   {
    "name": "R_CB",
    "value": 192.0,
    "unit": "mm",
-   "comment": "ring 1 counterbore radius (Rev I: Ø384 x 30)"
+   "comment": "ring 1 counterbore radius (Rev 0: Ø384 x 30)"
   },
   {
    "name": "R_BC",
@@ -991,13 +991,13 @@
    "name": "SPLIT_X",
    "value": 22.5,
    "unit": "mm",
-   "comment": "split-flange joint screws M8 (Rev I), in the lip zone x = 15-30"
+   "comment": "split-flange joint screws M8 (Rev 0), in the lip zone x = 15-30"
   },
   {
    "name": "SPLIT_Z",
    "value": 157.0,
    "unit": "mm",
-   "comment": "split-flange joint screws M8 (Rev I), in the lip zone x = 15-30"
+   "comment": "split-flange joint screws M8 (Rev 0), in the lip zone x = 15-30"
   },
   {
    "name": "PIN_X",
@@ -1015,7 +1015,7 @@
    "name": "X_SHAFT_END",
    "value": 715.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "X_AD0",
@@ -1051,31 +1051,31 @@
    "name": "RTX_E",
    "value": 75.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "RTX_S",
    "value": 9.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "RTX_B",
    "value": 57.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "RTX_R",
    "value": 145.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "RTX_RI",
    "value": 95.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "X_H2",
@@ -1153,25 +1153,25 @@
    "name": "FIN_X0",
    "value": 150.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "FIN_X1",
    "value": 1140.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "FIN_H",
    "value": 70.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "FIN_T",
    "value": 20.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "CAS_ID",
@@ -1219,67 +1219,67 @@
    "name": "LIFT_D",
    "value": 60.0,
    "unit": "mm",
-   "comment": "x symmetric about the CG (427)"
+   "comment": "x either side of the machine CG (x ≈ 423)"
   },
   {
    "name": "LIFT_L",
    "value": 40.0,
    "unit": "mm",
-   "comment": "x symmetric about the CG (427)"
+   "comment": "x either side of the machine CG (x ≈ 423)"
   },
   {
    "name": "R_ARM_IN",
    "value": 150.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "R_ARM_OUT",
    "value": 310.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "W_ARM",
    "value": 76.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "HOLDER_R",
    "value": 30.0,
    "unit": "mm",
-   "comment": "holder 30 radial x 24 tangential x 20 high; Rev I weld: 14 mm fillet all round"
+   "comment": "holder 30 radial x 24 tangential x 20 high; Rev 0 weld: 14 mm fillet all round"
   },
   {
    "name": "HOLDER_T",
    "value": 24.0,
    "unit": "mm",
-   "comment": "holder 30 radial x 24 tangential x 20 high; Rev I weld: 14 mm fillet all round"
+   "comment": "holder 30 radial x 24 tangential x 20 high; Rev 0 weld: 14 mm fillet all round"
   },
   {
    "name": "HOLDER_H",
    "value": 20.0,
    "unit": "mm",
-   "comment": "holder 30 radial x 24 tangential x 20 high; Rev I weld: 14 mm fillet all round"
+   "comment": "holder 30 radial x 24 tangential x 20 high; Rev 0 weld: 14 mm fillet all round"
   },
   {
    "name": "X_CAP1",
    "value": -153.8,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "GD_X0",
    "value": 649.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "GD_X1",
    "value": 817.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "GD_HALF",
@@ -1297,25 +1297,25 @@
    "name": "SUP_R1",
    "value": 209.0,
    "unit": "mm",
-   "comment": "Rev I: jog from R209 to R185 between x 1095 and 1150"
+   "comment": "Rev 0: jog from R209 to R185 between x 1095 and 1150"
   },
   {
    "name": "SUP_R2",
    "value": 185.0,
    "unit": "mm",
-   "comment": "Rev I: jog from R209 to R185 between x 1095 and 1150"
+   "comment": "Rev 0: jog from R209 to R185 between x 1095 and 1150"
   },
   {
    "name": "SUP_XJ0",
    "value": 1095.0,
    "unit": "mm",
-   "comment": "Rev I: jog from R209 to R185 between x 1095 and 1150"
+   "comment": "Rev 0: jog from R209 to R185 between x 1095 and 1150"
   },
   {
    "name": "SUP_XJ1",
    "value": 1150.0,
    "unit": "mm",
-   "comment": "Rev I: jog from R209 to R185 between x 1095 and 1150"
+   "comment": "Rev 0: jog from R209 to R185 between x 1095 and 1150"
   },
   {
    "name": "X_JT1",
@@ -1345,25 +1345,25 @@
    "name": "TR_X0",
    "value": 1157.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "TR_T",
    "value": 76.2,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "TR_ID",
    "value": 400.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "TR_OD",
    "value": 609.6,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "TR_X1",
@@ -1435,37 +1435,37 @@
    "name": "EAR_T",
    "value": 20.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "EAR_W",
    "value": 80.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "EAR_R",
    "value": 40.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "EAR_GAP",
    "value": 104.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "EAR_HOLE",
    "value": 39.5,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "EAR_SLOT",
    "value": 3.0,
    "unit": "mm",
-   "comment": "build_revI_detail.py"
+   "comment": "build_rev0_detail.py"
   },
   {
    "name": "CYL_L",

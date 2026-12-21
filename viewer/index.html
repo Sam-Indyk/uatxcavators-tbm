@@ -112,12 +112,12 @@ table.chg{min-width:880px} table.r1{min-width:860px} table.st{min-width:620px} t
 <div class="wrap">
   <header>
     <h1>Cutterhead spindle mount options</h1>
-    <span class="dwg">UATXcavators · DN600 · mm · Oct 28, 2026 · rev I</span>
+    <span class="dwg">UATXcavators · DN600 · mm · Oct 28, 2026 · rev 0 (October design, formerly rev I)</span>
   </header>
   <nav class="tabs" id="tabs" aria-label="Design options">
-    <a href="#revi" data-page="revi">Rev I<span class="tag pass">reviewed + FEA</span></a>
-    <a href="#assemblyi" data-page="assemblyi">Rev I assembly<span class="tag pass">57 steps</span></a>
-    <a href="#fea" data-page="fea">Rev I FEA<span class="tag pass">ring 1 + thrust ring</span></a>
+    <a href="#rev0" data-page="rev0">Rev 0<span class="tag pass">reviewed + FEA</span></a>
+    <a href="#assembly0" data-page="assembly0">Rev 0 assembly<span class="tag pass">57 steps</span></a>
+    <a href="#fea" data-page="fea">Rev 0 FEA<span class="tag pass">ring 1 + thrust ring</span></a>
     <a href="#revh" data-page="revh">Rev H<span class="tag ref">detailed + drive</span></a>
     <a href="#assembly" data-page="assembly">Rev H assembly<span class="tag pass">55 steps</span></a>
     <a href="#revg" data-page="revg">Rev G<span class="tag ref">all behind plate</span></a>
@@ -178,18 +178,18 @@ table.chg{min-width:880px} table.r1{min-width:860px} table.st{min-width:620px} t
   <section id="compare" aria-label="Comparison">
     <div class="cmp-wrap">
       <table class="cmp">
-        <thead><tr><th></th><th>Rev I</th><th>Rev H</th><th>Rev G</th><th>Rev F</th><th>Spherical, dry</th><th>Rev E</th><th>Rev D</th><th>Rev C</th><th>Rev B</th></tr></thead>
+        <thead><tr><th></th><th>Rev 0</th><th>Rev H</th><th>Rev G</th><th>Rev F</th><th>Spherical, dry</th><th>Rev E</th><th>Rev D</th><th>Rev C</th><th>Rev B</th></tr></thead>
         <tbody id="cmpBody"></tbody>
       </table>
     </div>
-    <p class="note">Rev B–D are earlier revisions kept for comparison; their models use the HMB100 envelope (Ø502) where the newer options use the Ø400 drive envelope. Static safety s₀ = C₀ / P₀, target ≥ 2. Ratings: 23228 C₀ 1,250 kN, 29328 C₀ 2,850 kN (SKF catalogue values; Koyo to confirm). Jam = 590 kN + 62 kNm; envelope = 800 kN + 62 kNm; both + 26.8 kN chamber pressure. Rev F, spherical-dry and rev E carry the same 64 kNm through ring 1 and its weld. Rev F head mass is from the visual model; Daniel's flat head is 38.3 kg with bits. A dash means not checked for that revision. Rev I uses its own load cases: LC2 613.1 kN (121 bar cap), LC3 800.6 kN (158 bar interlock), with M = F·e + M_g and a side force (87.5 kNm at the seat at LC3); its bearing values are at those cases.</p>
+    <p class="note">Rev B–D are earlier revisions kept for comparison; their models use the HMB100 envelope (Ø502) where the newer options use the Ø400 drive envelope. Static safety s₀ = C₀ / P₀, target ≥ 2. Ratings: 23228 C₀ 1,250 kN, 29328 C₀ 2,850 kN (SKF catalogue values; Koyo to confirm). Jam = 590 kN + 62 kNm; envelope = 800 kN + 62 kNm; both + 26.8 kN chamber pressure. Rev F, spherical-dry and rev E carry the same 64 kNm through ring 1 and its weld. Rev F head mass is from the visual model; Daniel's flat head is 38.3 kg with bits. A dash means not checked for that revision. Rev 0 uses its own load cases: LC2 613.1 kN (121 bar cap), LC3 800.6 kN (158 bar interlock), with M = F·e + M_g and a side force (87.5 kNm at the seat at LC3); its bearing values are at those cases.</p>
   </section>
 
-  <section id="fea" class="fea" aria-label="Rev I FEA results">
+  <section id="fea" class="fea" aria-label="Rev 0 FEA results">
     <div class="block">
       <h2>Design changes from the simulations</h2>
       <div class="tw"><table class="data chg">
-        <thead><tr><th>Simulation</th><th>Finding</th><th>Rev I change</th><th>Rev I result</th></tr></thead>
+        <thead><tr><th>Simulation</th><th>Finding</th><th>Rev 0 change</th><th>Rev 0 result</th></tr></thead>
         <tbody>
           <tr><td>Ring 1 FEA</td><td>Rev H counterbore Ø400 × 35 left a 6.5 mm wall between the counterbore and the 12 and 6 o'clock pipe holes: 461 MPa peak at the hole edge at LC3 (open holes, Fy 345)</td><td>Counterbore Ø384 × 30: wall 14.5, web 75 → 80. Knock-on: split flange OD 383.8 × 30 thk, bolt circle Ø354, tube land 15, anti-rotation pins Ø12</td><td>Wall Pm + Pb 187 MPa at LC3: FoS 1.55 on Fy 290 (required 1.5)</td></tr>
           <tr><td>Ring 1 FEA</td><td>Pipes welded only at the two ring faces carry the hole about as well as a pipe fused over the full 110: Pm + Pb 196 vs 198 MPa (Ø384 × 35, LC3). A thicker pipe wall lowers the peak 272 → 263 MPa (Ø392 × 35, fused)</td><td>Slurry pipes A1085 Ø76.2 × 6.35, welded at both ring faces on the bench</td><td>Included in the row above</td></tr>
@@ -237,10 +237,10 @@ table.chg{min-width:880px} table.r1{min-width:860px} table.st{min-width:620px} t
           <tr><td>Ø392 × 35, Ø76.2 × 6.35 pipe fused</td><td class="n">87.08</td><td class="n">154</td><td class="n">220</td><td class="n">263</td></tr>
           <tr><td>Ø384 × 35, pipe fused</td><td class="n">87.08</td><td class="n">147</td><td class="n">198</td><td class="n">248</td></tr>
           <tr><td>Ø384 × 35, pipe welded at both faces only</td><td class="n">87.51</td><td class="n">162</td><td class="n v-warn">196</td><td class="n">896 *</td></tr>
-          <tr class="hl"><td>Rev I: Ø384 × 30, pipe welded at both faces</td><td class="n">87.49</td><td class="n">157</td><td class="n v-pass">187</td><td class="n">213 †</td></tr>
+          <tr class="hl"><td>Rev 0: Ø384 × 30, pipe welded at both faces</td><td class="n">87.49</td><td class="n">157</td><td class="n v-pass">187</td><td class="n">213 †</td></tr>
         </tbody>
       </table></div>
-      <p class="figcap">Requirement at LC3: Pm + Pb ≤ Fy/1.5 = 193 MPa. * Root of the 0.4 mm pipe-to-hole gap behind the front weld, a crack-like corner; excluded. † Maximum on the linearization lines. The study rows use M = F·e + M_g (87.08 kNm); the Rev I rows add the side-force moment as a vector.</p>
+      <p class="figcap">Requirement at LC3: Pm + Pb ≤ Fy/1.5 = 193 MPa. * Root of the 0.4 mm pipe-to-hole gap behind the front weld, a crack-like corner; excluded. † Maximum on the linearization lines. The study rows use M = F·e + M_g (87.08 kNm); the Rev 0 rows add the side-force moment as a vector.</p>
     </div>
 
     <div class="block">
@@ -291,7 +291,7 @@ table.chg{min-width:880px} table.r1{min-width:860px} table.st{min-width:620px} t
     </div>
 
     <div class="block">
-      <h2>Other checks run on Rev I</h2>
+      <h2>Other checks run on Rev 0</h2>
       <div class="tw"><table class="data sm">
         <thead><tr><th>Check</th><th>Result</th></tr></thead>
         <tbody>
@@ -310,9 +310,9 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 const PAGES = {
-  revi: {
-    data: "I",
-    summary: "Rev I: Rev H after a full review with 3D FEA. Ring 1 counterbore Ø384 × 30 in A572 Gr 42 with the slurry pipes welded at both faces; pipes run through U-notches in thrust ring Rev B, which now has a register spigot in a shield rear counterbore; ROTEX 160 coupling with a Ø300 adapter bore and a motor pilot plate; window guards; four lifting bosses; seal-purge supply rerouted inside the thrust ring bore. Design manual: docs/manual-00 to manual-09.",
+  rev0: {
+    data: "0",
+    summary: "Rev 0: Rev H after a full review with 3D FEA. Ring 1 counterbore Ø384 × 30 in A572 Gr 42 with the slurry pipes welded at both faces; pipes run through U-notches in thrust ring Rev B, which now has a register spigot in a shield rear counterbore; ROTEX 160 coupling with a Ø300 adapter bore and a motor pilot plate; window guards; four lifting bosses; seal-purge supply rerouted inside the thrust ring bore. Design manual: docs/manual-00 to manual-09.",
     keys: [
       ["Load cases F (kN): LC2 cap / LC3 interlock / LC4 pump relief", "613 / 801 / 901"],
       ["Jam moment at the seat, LC3 (F·e + M_g with side force)", "87.5 kNm"],
@@ -338,10 +338,10 @@ const PAGES = {
       ["Overall, bit tip to motor rear", "1,451: 111 over 1,340", "warn"],
     ],
   },
-  assemblyi: {
-    data: "I",
+  assembly0: {
+    data: "0",
     mode: "asm",
-    summary: "Rev I assembly in the shop orientation: shell on riser blocks (the slurry pipes stand 98 proud of its rear end), ring 1 and the pipes as one bench sub-weldment, lifting bosses; bearing module on the bench and lowered in from the front; head from the front; drive from the rear with the machine turned over (ROTEX hub through the Ø300 bore, motor with its pilot plate, guards, purge supply in two parts); thrust ring Rev B and cylinders with the machine on the cradle.",
+    summary: "Rev 0 assembly in the shop orientation: shell on riser blocks (the slurry pipes stand 98 proud of its rear end), ring 1 and the pipes as one bench sub-weldment, lifting bosses; bearing module on the bench and lowered in from the front; head from the front; drive from the rear with the machine turned over (ROTEX hub through the Ø300 bore, motor with its pilot plate, guards, purge supply in two parts); thrust ring Rev B and cylinders with the machine on the cradle.",
     keys: [],
   },
   revh: {
@@ -527,7 +527,7 @@ const CMP = [
   ["Overall, head front to drive rear", ["1,451 (MS18 + adapter)", "warn"], ["1,451 (MS18 + adapter)", "warn"], "1,319", "1,321", "≈ 1,278", "≈ 1,278", "≈ 1,278", "≈ 1,303", "≈ 1,343"],
   ["Drive model", "MS18 + adapter + ROTEX 160, guards", "MS18 + adapter + jaw coupling", "Ø400 envelope", "Ø400 envelope", "Ø400 envelope", "Ø400 envelope", "Ø400 envelope", "HMB100 Ø502", "HMB100 Ø502"],
   ["Pipes vs drive", ["clear", "pass"], ["clear", "pass"], ["clear", "pass"], ["clear", "pass"], ["clear", "pass"], ["clear", "pass"], ["clear", "pass"], ["614 cm³ overlap", "fail"], ["319 cm³ overlap", "fail"]],
-  ["sec", "Review (Rev I)"],
+  ["sec", "Review (Rev 0)"],
   ["Load basis", "LC1-LC4 from F = 4 p A + side force", "590 kN + 62 kNm; 800 kN", "590 kN + 62 kNm; 800 kN", "590 kN + 62 kNm; 800 kN", "590 kN + 62 kNm; 800 kN", "590 kN + 62 kNm; 800 kN", "590 kN + 62 kNm; 800 kN", "590 kN + 62 kNm; 800 kN", "590 kN + 62 kNm; 800 kN"],
   ["Ring 1 checked by", ["3D FEA (gmsh + scikit-fem)", "pass"], "stepped annular plate", "annular plate", "annular plate", "annular plate", "annular plate", "annular plate", "annular plate", "—"],
   ["Thrust ring", ["Rev B: notches + register", "pass"], ["Rev A: covers pipe bores", "fail"], "—", "—", "—", "—", "—", "—", "—"],
@@ -872,8 +872,8 @@ function resize() {
 new ResizeObserver(resize).observe(canvas.parentElement);
 
 let current = null;
-const NOTE_CMP = "Rev I, rev H, rev G, rev F, spherical-dry and rev E share the bearings; rev B–D are earlier revisions. * rev C bending value ignores the pipe holes. † rev H and rev G ring 1 values use the stepped-plate model with the load at the seat contact centroid; rev G was previously reported as 1.73 with the load at R200. ‡ Rev I: FEA membrane + bending stress in the wall between the counterbore and the pipe holes at LC3, on yield (Fy 290); required 1.5.";
-const NOTE_FEA = "Rev I FEA: 3D finite-element models of ring 1 (with its front weld and the shell) and of thrust ring Rev B (with its saddle blocks), solved at LC2-LC4. LC2 613.1 kN is the 121 bar thrust cap, LC3 800.6 kN the 158 bar interlock (structural design case), LC4 901.4 kN the 2,580 psi pump relief. Mesh: gmsh, quadratic tetrahedra; solver: scikit-fem. Scripts src/fea_ring1.py and src/fea_thrust_ring.py; manual chapters 02 and 06.";
+const NOTE_CMP = "Rev 0, rev H, rev G, rev F, spherical-dry and rev E share the bearings; rev B–D are earlier revisions. * rev C bending value ignores the pipe holes. † rev H and rev G ring 1 values use the stepped-plate model with the load at the seat contact centroid; rev G was previously reported as 1.73 with the load at R200. ‡ Rev 0: FEA membrane + bending stress in the wall between the counterbore and the pipe holes at LC3, on yield (Fy 290); required 1.5.";
+const NOTE_FEA = "Rev 0 FEA: 3D finite-element models of ring 1 (with its front weld and the shell) and of thrust ring Rev B (with its saddle blocks), solved at LC2-LC4. LC2 613.1 kN is the 121 bar thrust cap, LC3 800.6 kN the 158 bar interlock (structural design case), LC4 901.4 kN the 2,580 psi pump relief. Mesh: gmsh, quadratic tetrahedra; solver: scikit-fem. Scripts src/fea_ring1.py and src/fea_thrust_ring.py; manual chapters 02 and 06.";
 
 // ---------- FEA page ----------
 const feaSel = { r1: "LC3", trc: "LC3", trs: "casing", seat: "uniformseat" };
@@ -893,7 +893,7 @@ Object.keys(feaSel).forEach(k => document.querySelectorAll(`[data-${k}]`).forEac
 
 let view3d = true;
 function show(page) {
-  if (!PAGES[page] && page !== "compare" && page !== "fea") page = "revi";
+  if (!PAGES[page] && page !== "compare" && page !== "fea") page = "rev0";
   document.querySelectorAll("#tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.page === page ? "page" : "false"));
   const isCmp = page === "compare", isFea = page === "fea", is3d = !isCmp && !isFea;
   view3d = is3d;
@@ -918,7 +918,7 @@ document.querySelectorAll("#tabs a").forEach(a => a.addEventListener("click", e 
   show(a.dataset.page);
 }));
 window.addEventListener("hashchange", () => show(location.hash.slice(1)));
-show(location.hash.slice(1) || "revi");
+show(location.hash.slice(1) || "rev0");
 resize();
 // the 3D view is not drawn while the Compare or FEA page covers it
 (function loop(now) { if (view3d) { tickAsm(now || performance.now()); controls.update(); renderer.render(scene, camera); } requestAnimationFrame(loop); })();

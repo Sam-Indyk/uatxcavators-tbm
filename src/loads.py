@@ -1,4 +1,4 @@
-"""Rev I load basis: one place for every design load, derived from the hydraulic hardware.
+"""Rev 0 load basis: one place for every design load, derived from the hydraulic hardware.
 
 Jack force  F = n_cyl · p · A_bore          (4 × Chief WT 5 × 24, bore 127.0 → A = 12,668 mm²)
 Jam moment  M = F · e + M_g                 (e = 105 mm: resultant of an off-centre jam, R_head / 3; M_g = machine weight
@@ -29,7 +29,7 @@ P_PUMP_RELIEF_BAR = 2580 / 14.5038   # pump relief 2,580 psi = 177.9 bar
 # geometry of the load
 R_HEAD = 315.0                       # cutting radius (gauge)
 E_JAM = 105.0                        # = R_HEAD / 3; PDB jam screen 590 kN with 62 kNm
-M_G_SEAT = 3.05e6                    # weight moment at the ring 1 seat (x = 30), module + head + drive, horizontal (massprops_revI.py)
+M_G_SEAT = 3.05e6                    # weight moment at the ring 1 seat (x = 30), module + head + drive, horizontal (massprops_rev0.py)
 P_CHAMBER = 0.1                      # MPa: 1.0 bar, top of the 0.2-1.0 bar chamber-pressure window
 D_BULKHEAD = 584.2                   # shell ID: area the chamber pressure acts on
 
@@ -66,7 +66,7 @@ def chamber_force():
     return P_CHAMBER * pi / 4 * D_BULKHEAD ** 2
 
 
-# Side force from an uneven torque reaction on the face (added in Rev I).
+# Side force from an uneven torque reaction on the face (added in Rev 0).
 # Cutting resistance spread over only part of the face leaves a net tangential force on the head.
 #   half-face contact (jam):  F_s = 3·T / (π·R)          (axial resultant then sits at 4R/3π, beyond e = R/3)
 #   linear pressure p0(1 + k·r·cosθ/R), friction-like tangential traction: F_s = 2·T·e / R²   (LC1, e = E_JAM/2)

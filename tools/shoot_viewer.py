@@ -110,7 +110,7 @@ async def main(a):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("page", nargs="?", default="revh", help="tab id: revi, assemblyi, fea, revh, assembly, revg, revf, spherical, reve, revd, revc, revb, compare")
+    ap.add_argument("page", nargs="?", default="revh", help="tab id: rev0, assembly0, fea, revh, assembly, revg, revf, spherical, reve, revd, revc, revb, compare")
     ap.add_argument("--views", help="comma list of iso,side,front,rear")
     ap.add_argument("--no-section", action="store_true")
     ap.add_argument("--explode", type=float)

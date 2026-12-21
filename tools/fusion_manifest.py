@@ -1,8 +1,8 @@
 """Fusion sync package for the UATXSync add-in (fusion/UATXSync).
 
-Writes one STEP file per part of the Rev I model to out/step/parts/<key>.step and the manifest
+Writes one STEP file per part of the Rev 0 model to out/step/parts/<key>.step and the manifest
 fusion/sync/manifest.json: part list (key, name, group, colour, file, SHA-256) and the design constants of
-src/build_revI_detail.py as Fusion user parameters (name, value, unit, comment).
+src/build_rev0_detail.py as Fusion user parameters (name, value, unit, comment).
 
 The add-in pulls the repo, compares the hashes with the ones stored in the Fusion reference design
 ("UATX scripts reference") and re-imports only the parts that changed.
@@ -31,9 +31,9 @@ from OCP.TDataStd import TDataStd_Name  # noqa: E402
 from OCP.TDocStd import TDocStd_Document  # noqa: E402
 from OCP.XCAFDoc import XCAFDoc_ColorType, XCAFDoc_DocumentTool  # noqa: E402
 
-import build_revI_detail as M  # noqa: E402
+import build_rev0_detail as M  # noqa: E402
 
-SRC = ROOT / "src" / "build_revI_detail.py"
+SRC = ROOT / "src" / "build_rev0_detail.py"
 PARTS_DIR = ROOT / "out" / "step" / "parts"
 MANIFEST = ROOT / "fusion" / "sync" / "manifest.json"
 DEG = {"A_PURGE", "FIN_ANGS", "LIFT_A", "TR_ANGS", "GD_HALF", "GD_SA"}   # angle constants; all others are lengths in mm
@@ -72,7 +72,7 @@ def write_step(shape, name, rgb, path):
 
 
 def comments():
-    """Trailing '# ...' comment of each constant's assignment line in build_revI_detail.py."""
+    """Trailing '# ...' comment of each constant's assignment line in build_rev0_detail.py."""
     out = {}
     for line in SRC.read_text(encoding="utf-8").splitlines():
         m = re.match(r"^([A-Z][A-Z0-9_]*(?:\s*,\s*[A-Z][A-Z0-9_]*)*)\s*=.*?#\s*(.+)$", line)
@@ -98,7 +98,7 @@ def parameters():
             name = base if len(vals) == 1 else f"{base}_{i + 1}"
             c = NOTE.get(k) or com.get(k, "")
             rows.append({"name": name, "value": round(float(x), 4), "unit": unit,
-                         "comment": (f"[{k}[{i}]] " if len(vals) > 1 else "") + (c or "build_revI_detail.py")})
+                         "comment": (f"[{k}[{i}]] " if len(vals) > 1 else "") + (c or "build_rev0_detail.py")})
     return rows
 
 
@@ -119,7 +119,7 @@ def main():
     for f in PARTS_DIR.glob("*.step"):
         if f.name not in keep:
             f.unlink()
-    man = {"format": 1, "rev": "I", "source": "src/build_revI_detail.py",
+    man = {"format": 1, "rev": "0", "source": "src/build_rev0_detail.py",
            "frame": "machine frame, mm: +X rearward, x = 0 at the ring 1 front face; angles about the axis, 0 = 12 o'clock",
            "parts": parts, "parameters": parameters()}
     MANIFEST.write_text(json.dumps(man, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")

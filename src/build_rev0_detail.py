@@ -1,5 +1,6 @@
-"""DN600 spindle mount + cutterhead + hydraulic drive + thrust ring: Rev I (detailed model).
-Rev I = Rev H with the changes listed in docs/manual-00-overview.md:
+"""DN600 spindle mount + cutterhead + hydraulic drive + thrust ring: Rev 0 (detailed model).
+Rev 0 was called Rev I until Dec 21, 2026; Rev I is now the build model in Fusion.
+Rev 0 = Rev H with the changes listed in docs/manual-00-overview.md:
   I-1 ring 1 counterbore Ø384 x 30 deep (Rev H Ø400 x 35), A572 Gr 42 (Gr 50 plate stops at 4 in); flange OD 383.8, bolt
       circle Ø354, tube land 15 (Rev H 20), anti-rotation pins Ø12 at x = 7.5
   I-2 slurry pipes Ø76.2 x 6.35 welded into ring 1 at both faces on the bench, run 98 mm past the shield rear
@@ -29,7 +30,7 @@ SH_ID, SH_OD = bo.SH_ID, bo.SH_OD
 W = lambda s: cq.Workplane("XY").newObject([s])
 
 # ---------------- positions ----------------
-T_R1, CB = 110.0, 30.0                # Rev I: counterbore / split flange 30 deep (Rev H 35)
+T_R1, CB = 110.0, 30.0                # Rev 0: counterbore / split flange 30 deep (Rev H 35)
 L = 400.0
 x23f = 70.0; c23f = x23f + 44
 x_col = x23f + 88                     # collar 158..173
@@ -40,16 +41,16 @@ x23r = c23f + L - 44                  # 470
 x_mb = x23r + 88                      # MB28 558..560
 x_nut = x_mb + 2                      # KM28 560..585
 x_rear = 615.0
-R_TUBE, R_GRV, LAND, R_REC = 159.0, 148.0, 15.0, 137.0   # Rev I: land 15 (Rev H 20); groove x = 15-30
+R_TUBE, R_GRV, LAND, R_REC = 159.0, 148.0, 15.0, 137.0   # Rev 0: land 15 (Rev H 20); groove x = 15-30
 X_ARM_B = -133.0; X_ARM_F = X_ARM_B - 50.8
 X_LA0, X_LA1 = -133.0, -83.0
 SH_X0 = X_ARM_B + 5.0; SH_X1 = SH_X0 + 1285.0
 R_PIPE = 245.0
-D_PIPE, D_PIPE_ID = 76.2, 63.5                    # 3.000 x 0.250 in DOM 1026 (Rev I)
-R_CB = float(__import__("os").environ.get("R1_RCB", 192.0))   # ring 1 counterbore radius (Rev I: Ø384 x 30)
+D_PIPE, D_PIPE_ID = 76.2, 63.5                    # 3.000 x 0.250 in DOM 1026 (Rev 0)
+R_CB = float(__import__("os").environ.get("R1_RCB", 192.0))   # ring 1 counterbore radius (Rev 0: Ø384 x 30)
 R_BC = R_CB - 15.0                                  # flange bolt circle radius
 X_PIPE_END = 1255.0                                 # slurry pipe rear end, 98 past the shield rear (through the thrust ring)
-SPLIT_X, SPLIT_Z = 22.5, 157.0                      # split-flange joint screws M8 (Rev I), in the lip zone x = 15-30
+SPLIT_X, SPLIT_Z = 22.5, 157.0                      # split-flange joint screws M8 (Rev 0), in the lip zone x = 15-30
 PIN_X, PIN_D = 7.5, 12.0                            # anti-rotation pins, radial, in the land zone x = 0-15
 ARM_ANGS = [i * 45.0 for i in range(8)]
 X_SHAFT_END = 715.0
@@ -114,7 +115,7 @@ BLK = 110.0                                         # riser blocks under the she
 legs = comp([cyl(pt(T_R1, 255, a), V3(1, 0, 0), 30, SH_X1 + BLK - T_R1) for a in (40, 160, 280)])
 risers = comp([cq.Workplane("XY").box(BLK, 60, 60).translate((SH_X1 + BLK / 2, 298.5, 0)).rotate((0, 0, 0), (1, 0, 0), a).val()
                for a in (90, 210, 330)])
-# lifting bosses (Rev I): Ø60 x 40 bosses set into Ø60 holes in the shell, flush outside, full-penetration groove weld;
+# lifting bosses (Rev 0): Ø60 x 40 bosses set into Ø60 holes in the shell, flush outside, full-penetration groove weld;
 # M20 x 32 deep tapped for swivel hoist rings; set-screw plugs flush while tunnelling
 LIFT_X, LIFT_A, LIFT_D, LIFT_L = (155.0, 699.0), (-18.0, 18.0), 60.0, 40.0   # x either side of the machine CG (x ≈ 423)
 lift_bosses, lift_plugs = [], []
@@ -245,7 +246,7 @@ def slots(ang):
     return rotx(s, ang)
 
 
-HOLDER_R, HOLDER_T, HOLDER_H = 30.0, 24.0, 20.0     # holder 30 radial x 24 tangential x 20 high; Rev I weld: 14 mm fillet all round
+HOLDER_R, HOLDER_T, HOLDER_H = 30.0, 24.0, 20.0     # holder 30 radial x 24 tangential x 20 high; Rev 0 weld: 14 mm fillet all round
 
 
 def bit(c, ang):
@@ -321,7 +322,7 @@ ad_welds = comp([dl.ring_fillet(X_AD0 + 25, 177.8, 8, +1, +1), dl.ring_fillet(X_
                  dl.ring_fillet(X_AD0 + 25, 165.1, 6, +1, -1), dl.ring_fillet(X_AD1 - 30, 165.1, 6, -1, -1)])
 ad_screws = dl.axial_screws(X_AD0 + 25, 280, 16, 12, 50, toward=-1)
 ad_dowels = comp([cyl(pt(596, 140, a), V3(1, 0, 0), 16, 42) for a in (15, 135, 255)])
-# window guards (Rev I, rules 3.a.1): 3 mm curved plates over the 140 x 130 windows, 4 x M6 into the 12.7 wall
+# window guards (Rev 0, rules 3.a.1): 3 mm curved plates over the 140 x 130 windows, 4 x M6 into the 12.7 wall
 GD_X0, GD_X1, GD_HALF, GD_SA = X_WIN - 86.0, X_WIN + 82.0, 29.0, 24.5
 guards = comp([sector(GD_X0, GD_X1, 178.0, 181.0, a, GD_HALF).val() for a in (90, 270)])
 guard_screws = comp([dl.shcs(pt(xg, 181.0, a + sg * GD_SA), radial(a + sg * GD_SA) * -1, 6, 12)
@@ -333,7 +334,7 @@ for a in (90, 270):
             adapter = adapter.cut(W(cyl(pt(xg, 178.5, ag_), radial(ag_) * -1, 5.0, 10.0)))         # M6 tapped, 9 deep in the 12.7 wall
             guards = guards.cut(W(cyl(pt(xg, 182.0, ag_), radial(ag_) * -1, 6.6, 5.0)))
 # seal-purge supply: connected at the end of the groove line after the module is in, then run to the surface
-SUP_R1, SUP_R2, SUP_XJ0, SUP_XJ1 = 209.0, 185.0, 1095.0, 1150.0     # Rev I: jog from R209 to R185 between x 1095 and 1150
+SUP_R1, SUP_R2, SUP_XJ0, SUP_XJ1 = 209.0, 185.0, 1095.0, 1150.0     # Rev 0: jog from R209 to R185 between x 1095 and 1150
 _jog = dirv(SUP_XJ1 - SUP_XJ0, SUP_R2 - SUP_R1, A_PURGE)
 supply = comp([cyl(pt(X_PURGE1, 158.6, A_PURGE), radial(A_PURGE), 10, SUP_R1 - 158.6),
                cq.Solid.makeSphere(5, pt(X_PURGE1, SUP_R1, A_PURGE), V3(0, 0, 1), -90, 90, 360),
@@ -379,7 +380,7 @@ for a in (60, 120):
 mot = mot.union(cyl_x(1225, 16, 60, 270, 30))
 mot_bolts_rear = dl.axial_screws(1120, 165, 16, 12, 10, phase=15, toward=+1)
 mot_bolts = dl.axial_screws(X_MOT + 22, 335, 20, 8, 65, phase=22.5, toward=-1)
-# motor pilot plate (Rev I): Ø400 x 20, Ø300 f7 x 8 spigot into the adapter, Ø282 H8 x 6 recess for the motor spigot
+# motor pilot plate (Rev 0): Ø400 x 20, Ø300 f7 x 8 spigot into the adapter, Ø282 H8 x 6 recess for the motor spigot
 mplate = ring(X_AD1, X_MOT, 130.0, 200.0).union(ring(X_AD1 - 8, X_AD1 + 0.5, 130.0, 149.9)).cut(ring(X_MOT - 6.1, X_MOT + 1, 0, 141.1))
 mplate = holes(mplate, X_AD1 - 1, T_MPL + 2, 335, 22.0, 8, phase=22.5)
 hoses = comp([cyl(pt(1247, 80, a), V3(1, 0, 0), 34, 260) for a in (60, 120)] + [cyl(pt(1241, 60, 270), V3(1, 0, 0), 20, 266)])

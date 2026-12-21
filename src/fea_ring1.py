@@ -7,10 +7,10 @@ connection), shell Ø609.6 x 12.7 from x = -128 to 500.
 
 Pipe modes: "open"  = holes empty (pipes seal-welded at the front only: Rev H)
             "welded" = pipe fused to the hole over the full ring thickness (upper bound on the support the pipe gives);
-                       pipe OD x ID from env PIPE_OD, PIPE_ID (Rev I 76.2 x 63.5; the Oct 28 option runs used 76.1 x 65.0)
-            "facewelded" = Rev I as built: Ø77 hole, pipe inside with a 0.4 mm radial gap, joined only by the 6 x 45° front
+                       pipe OD x ID from env PIPE_OD, PIPE_ID (Rev 0 76.2 x 63.5; the Oct 28 option runs used 76.1 x 65.0)
+            "facewelded" = Rev 0 as built: Ø77 hole, pipe inside with a 0.4 mm radial gap, joined only by the 6 x 45° front
                        bevel weld (x = 0-6) and the 6 mm rear fillet (x = 110-116)
-Counterbore radius from env R1_RCB (Rev H 200, Rev I 196); bolt circle = counterbore - 30.
+Counterbore radius from env R1_RCB (Rev H 200, Rev 0 196); bolt circle = counterbore - 30.
 
 Stress linearization (ASME VIII-2 Annex 5.A style) along stress classification lines (SCL) through the governing
 ligament between the counterbore wall and the 12 o'clock pipe bore, and through the ring web; Pm = membrane,
@@ -22,7 +22,7 @@ over the pipe holes, the worst orientation); 0.1 MPa chamber pressure on the rin
 Supports: shell end x = 500 fixed axially, u_z = 0 on z = 0, one node fixed in y (rigid body).
 
 Results (out/fea/ring1_<tag>.json + .png): peak von Mises by zone. The weld root is a crack-like notch (singular in a
-linear model), so the weld is assessed by the line method in calc_revI.py, not by its FE peak.
+linear model), so the weld is assessed by the line method in calc_rev0.py, not by its FE peak.
 Run: python src/fea_ring1.py LC3 welded 245 [h]
 """
 import json

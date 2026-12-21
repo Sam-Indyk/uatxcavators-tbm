@@ -236,7 +236,7 @@ job("B20","B","H","Take the box to the job shop", hrs=3, ppl=2, dep=["B19","R07"
 job("G01","G","X","AR400 plate for the CH-110 blade on hand (BOM-320)", eta="2026-12-28",
     flag="BOM-320 is 'Needs sourcing'. A 1/2 in AR400 piece about 8 x 4 in is enough.")
 job("G02","G","H","Plasma-cut the AR400 wedge blade and grind the chamfers", hrs=2, ppl=1, dep=["G01","S10"],
-    steps=["Cut the blade profile from the CH-110 blade DXF (Documents\\Shamir V2 As-Ordered...\\Waterjet batch 1, still valid for the blade).","Grind the 4 edge chamfers by hand to the drawing. AR400 is hard: use a hard grinding wheel, not a flap disc, and expect it to take a while.","Grind the weld edge bright."])
+    steps=["Cut the blade profile from the CH-110 blade DXF (Documents\\Shamir V2 Rev I\\...\\Waterjet batch 1, still valid for the blade).","Grind the 4 edge chamfers by hand to the drawing. AR400 is hard: use a hard grinding wheel, not a flap disc, and expect it to take a while.","Grind the weld edge bright."])
 job("G03","G","H","Prep the wedge base layers", hrs=0.5, ppl=1, dep=["R14"],
     steps=["Deburr the 1/2 in and 1/4 in CH-110 base layers, grind the weld zones bright, check the 4 countersinks (17/32 holes, Ø0.938 countersink) are clean.","Stack them and clamp in line (pins or bolts through the countersunk holes)."])
 job("G04","G","W","Weld the AR400 blade to the base", hrs=1.5, dep=["G02","G03","S25"],

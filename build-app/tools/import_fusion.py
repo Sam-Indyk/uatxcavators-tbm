@@ -9,7 +9,7 @@ Output: data/mesh.bin (int16 positions in 1/100 cm, then uint16 per-body indices
 `bodies` list of data/parts.json. Part cards, steps and pins in parts.json are kept; new parts
 get cards from NEW_CARDS below.
 
-    python3 tools/import_fusion.py /path/to/export "Fusion SV-000 As-Ordered v6, Dec 20 2026"
+    python3 tools/import_fusion.py /path/to/export "Fusion SV-000 Rev I v6, Dec 20 2026"
 """
 import json, sys, re
 from pathlib import Path

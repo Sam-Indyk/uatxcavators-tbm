@@ -2077,7 +2077,7 @@
 "S10"
 ],
 "steps": [
-"Cut the blade profile from the CH-110 blade DXF (Documents\\Shamir V2 As-Ordered...\\Waterjet batch 1, still valid for the blade).",
+"Cut the blade profile from the CH-110 blade DXF (Documents\\Shamir V2 Rev I\\...\\Waterjet batch 1, still valid for the blade).",
 "Grind the 4 edge chamfers by hand to the drawing. AR400 is hard: use a hard grinding wheel, not a flap disc, and expect it to take a while.",
 "Grind the weld edge bright."
 ],

@@ -16,7 +16,7 @@ Iterated: facets that lift off (u_x > 0) are removed until the contact set is st
 Pass-through variants at 12 and 6 o'clock for the slurry lines (R245):
   none  : Rev A (plain Ø400 bore)
   hole  : Ø80 hole at R245
-  notch : U-notch open to the bore, width 84, to R287 (Rev I)
+  notch : U-notch open to the bore, width 84, to R287 (Rev 0)
   reg   : notch + register spigot Ø589.5 × 10 high × 9 wide ahead of the bearing face (Rev B); the 1.5 × 0.5 relief
           groove at the spigot root is not modelled (sub-mesh feature, compressive zone, outside the contact annulus)
 

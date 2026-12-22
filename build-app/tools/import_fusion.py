@@ -46,6 +46,7 @@ RULES = [
     # Dec 22 direct drive and muck hose path (they sit in SV-000 itself)
     ('DR-000', r'^(Hub|Chain|Key)', 'COUPLING'), ('DR-000', r'^Bolt.*hub to rod', 'BOLT-HUB'), ('DR-000', r'^Bolt', 'BOLT-MOUNT'), ('DR-000', r'^(Plate|Bracket)', 'MOUNT'), ('DR-000', r'^Motor', 'MOTOR'),
     ('MH-000', None, 'MUCK-HOSE'),
+    ('WH-000', r'^Bracket', 'WATER-BRKT'), ('WH-000', r'^Elbow', 'WATER-ELBOW'), ('WH-000', r'^(Manifold|Screw|Barb - 1 in)', 'WATER-MAN'), ('WH-000', r'^(Hose|Barb)', 'WATER-HOSE'),
 ]
 # bearings are modelled twice in the same place: keep the catalogue model, whose rings and rollers the jobs use
 SKIP = 'vendor STEP (3Dfindit'
@@ -82,6 +83,7 @@ for m in meta:
     pos_all.append(q.ravel()); idx_all.append(ix.astype('<u2'))
     lo, hi = co.min(0), co.max(0)
     col = m['col'] if (m['ap'] or '').startswith(('UATX', 'DR ', 'Hose')) and not k.startswith('SH-1') else None
+    if k == 'WATER-HOSE' and m['n'].startswith('Hose -'): col = m['col']  # blue water hoses
     if col and col[0] > 180 and col[1] < 150 and col[2] < 90:  # orange means 'being worked on' in the app: use bronze
         col = [176, 122, 74]
     bodies.append(dict(k=k, n=m['n'], comp=m['path'][-1], mat=m['mat'], kg=m['kg'], vo=vo, vn=int(nv), io=io, **{'in': int(ni)},

@@ -164,9 +164,9 @@ hub_seams = [circle([0, 0, z], [0, 0, 1], 8.25, 36) for z in np.arange(h[0][2] +
 # socket-ring nuts inside SH-117 (front face z = 90.81), 1-1/4-7 heavy hex ~2 in across flats
 nut_paths = [circle([x, 0, 90.75], [0, 0, 1], 2.7, 7) for x in (21.1, -21.1)]
 sc = M.centre(M.select('SH-109')[0])
-# intake-jet lateral port on SH-109 (45 deg), position approximate
-port_c = np.array([sc[0] + 4.4 * math.cos(math.radians(-45)), sc[1] + 4.4 * math.sin(math.radians(-45)), 36.0])
-port_d = np.array([sc[0], sc[1], 36.0]) - port_c; port_d /= np.linalg.norm(port_d)
+# intake-jet lateral on SH-109: its axis in Rev I SH-000 v14 (74 deg clock, 45 deg tilt), pointing into the pipe
+port_d = np.array([-0.680, -0.195, 0.707]); port_d /= np.linalg.norm(port_d)
+port_c = np.array([1.577, -6.798, 13.509]) * IN - port_d * 0.2 * IN
 # intermediate ring notches (Ø3.75 at (0,-6.92) in)
 r1, r2 = M.select('SH-105')
 notch1 = [circle([0, -6.92 * IN, M.centre(r1)[2] - 0.7], [0, 0, 1], 3.75 / 2 * IN, 48, -30, 240)]
@@ -252,9 +252,9 @@ J('R34', 'SH-113', [simple('deliver', 'SH-113', label='6 Sch 80 nipples, 4 hex p
 J('R35', 'JET-TIP@Body', [simple('deliver', 'JET-TIP@Body', label='Fan spray tips')])
 J('R33', 'SH-113', [saw('SH-113', label='Cut one threaded end off, 7-1/4 in left'), hole_list(noz_front, op='drill', dia=37 / 64 * IN, label='37/64 drill, 3/4 deep'), hole_list(noz_front, op='tap', dia=0.675 * IN, label='Tap 3/8-18 NPT'), grind('SH-113', 'SH-103 SH-112', label='Grind weld zones bright')])
 J('A27', 'JET-TIP SH-113 SH-103', [fit('JET-TIP', [0, 0, -12], label='2 fan tips on top, 2 sweep plugs below'), hole_list(noz_front, op='bolt', dia=0.675 * IN, label='Screw in 2 fan tips and 2 sweep plugs')], view='front')
-J('U05', 'SH-109', [hole_list([(port_c - port_d * 3, port_d, 4.0)], dia=11 / 64 * IN, label='11/64 in jet hole at 45 deg (position approximate)')], props=['lateral'])
-J('U06', 'SH-109', [wpath([circle(port_c, port_d, 1.15, 30)], label='Seal-weld the lateral all round')], props=['lateral'])
-J('U07', 'SH-109', [simple('inspect', 'SH-109', ref=['U06'], label='Wire-brush, fillet gauge, pinholes')], props=['lateral'])
+J('U05', 'SH-109', [hole_list([(port_c - port_d * 3, port_d, 4.0)], dia=11 / 64 * IN, label='11/64 in jet hole at 45 deg')])
+J('U06', 'SH-109', [wpath([circle(port_c, port_d, 1.15, 30)], label='Seal-weld the lateral all round')])
+J('U07', 'SH-109 WATER-ELBOW@intake', [simple('inspect', 'SH-109', ref=['U06'], label='Wire-brush, fillet gauge, pinholes'), fit('WATER-ELBOW@intake', [8.6, 2.5, -9], label='Elbow on now, open end outward')])
 # B: bulkhead box
 J('B21', 'THRUST-PLUG SEAT-BOX', [simple('decide', 'THRUST-PLUG SEAT-BOX', label='Weld sizes approved Dec 21')])
 J('R30', 'THRUST-DISC', [simple('count', 'THRUST-DISC', label='Shim ring 8.75 x 9.25 in, goes behind BX-T1')], note='The shim ring is not in the 3D model.')
@@ -375,16 +375,14 @@ J('A17', 'CUTTER BOLT-CUT', [fit('CUTTER', [0, 0, -12]), bolts('BOLT-CUT', label
 # D: drive bay
 J('D01', 'MOTOR COUPLING', [simple('deliver', 'MOTOR COUPLING', label='Chain coupling delivered')])
 J('D02', 'MOUNT BOLT-MOUNT', [simple('deliver', 'MOUNT BOLT-MOUNT', label='Plate steel, angle, bolts and nuts')])
-J('D03', 'MOUNT@Bracket', [simple('fixture', 'MOUNT@Bracket', label='Cut and prep 4 angle brackets')])
-J('D04', 'MOUNT@Bracket SH-101:l1,3,5,7 SH-101:l2,4,6,8', [weld('MOUNT@Bracket', 'SH-101', label='4 brackets to the tubes')], view='frame')
+J('D03', 'MOUNT WATER-BRKT', [simple('fixture', 'MOUNT', label='Mount plate with its notches, 4 angle brackets'), simple('fixture', 'WATER-BRKT', label='Water manifold bracket')])
+J('D04', 'MOUNT@Bracket WATER-BRKT SH-105#1 SH-101:l1,3,5,7 SH-101:l2,4,6,8', [weld('MOUNT@Bracket', 'SH-101', label='4 brackets to the tubes'), weld('WATER-BRKT', 'SH-105#1', label='Water manifold bracket to the second ring plate')], view='frame')
 J('D05', 'COUPLING BOLT-HUB MOUNT BOLT-MOUNT MOTOR', [fit('COUPLING@spindle BOLT-HUB', [0, 0, 20], label='Hub on the rod face, 8 x 1/2-13'), fit('MOUNT@Plate', [0, 0, 25], label='Mount plate'), fit('COUPLING@motor MOTOR', [0, 0, 35], label='Motor with its hub'), bolts('BOLT-MOUNT', label='8 x 1/2-13 bolts and nuts'), fit('COUPLING@chain', [0, 25, 0], label='Wrap the chain, grease it')], view='rear')
 J('D08', 'MOTOR', [simple('deliver', 'MOTOR', label='Motor on site')])
-J('U08', 'SH-109', [simple('deliver', 'SH-109', label='Elbow on hand')])
-J('D09', 'SH-113', [simple('deliver', 'SH-113', label='Manifold, hoses, elbows, barbs, clamps')])
+J('U08', 'WATER-ELBOW@intake', [simple('deliver', 'WATER-ELBOW@intake', label='Elbow on hand')])
+J('D09', 'WATER-MAN WATER-ELBOW WATER-HOSE', [simple('deliver', 'WATER-MAN WATER-ELBOW WATER-HOSE', label='Manifold, hoses, elbows, barbs, clamps')])
 J('D06', 'MOTOR', [simple('deliver', 'MOTOR', label='Hoses, fittings, HPU power')])
-# Dec 22: 5 nozzle hoses from the manifold at (3.36, 3.36, 27.9) in, and the 1 in supply hose; centrelines in cm
-water = [np.array(p) for p in [[[14.8, 14.8, 34.3], [14.5, 12.3, 36.8], [14.3, 10.4, 38.7], [14.1, 9.0, 40.2], [13.9, 8.0, 41.9], [13.4, 7.4, 44.0], [13.0, 7.1, 46.1], [12.5, 7.1, 47.9], [12.1, 7.3, 49.2], [11.8, 7.5, 50.3], [11.5, 7.7, 51.2], [11.2, 7.8, 52.2], [10.9, 7.8, 53.3], [10.7, 7.9, 54.3], [10.4, 8.0, 55.4], [10.0, 8.2, 56.6], [9.4, 8.3, 58.1], [8.9, 8.4, 59.8], [8.6, 8.5, 61.6], [8.5, 8.5, 63.5], [8.5, 8.5, 68.1]], [[-14.8, 14.8, 34.3], [-12.3, 14.7, 36.8], [-10.4, 14.6, 38.7], [-9.0, 14.5, 40.2], [-7.9, 14.4, 41.9], [-7.0, 14.4, 43.8], [-6.3, 14.3, 45.8], [-5.7, 14.4, 47.4], [-5.1, 14.5, 48.8], [-4.4, 14.7, 50.3], [-3.7, 14.8, 52.2], [-2.8, 14.9, 54.4], [-2.1, 15.1, 56.4], [-1.6, 15.3, 57.9], [-1.1, 15.5, 59.3], [-0.4, 15.6, 60.8], [0.5, 15.4, 62.6], [1.6, 15.0, 64.5], [2.8, 14.2, 66.0], [4.0, 13.1, 67.2], [6.8, 10.2, 69.5]], [[-20.9, 0.0, 34.3], [-19.0, 1.6, 36.8], [-17.5, 2.8, 38.7], [-16.4, 3.6, 40.2], [-15.6, 4.2, 42.1], [-14.9, 4.6, 44.5], [-14.3, 5.0, 47.1], [-13.6, 5.6, 49.5], [-13.0, 6.2, 51.7], [-12.5, 6.4, 53.6], [-12.2, 6.4, 55.7], [-12.2, 6.6, 58.2], [-12.3, 7.7, 61.5], [-12.1, 10.1, 65.6], [-11.3, 13.1, 70.0], [-9.1, 15.6, 73.6], [-5.6, 16.6, 75.8], [-1.7, 16.3, 76.5], [1.5, 15.0, 76.0], [3.8, 13.2, 74.7], [6.8, 10.2, 72.3]], [[20.9, 0.0, 34.3], [19.8, -2.2, 36.8], [18.9, -3.9, 38.7], [18.1, -5.2, 40.3], [16.3, -6.4, 42.6], [13.6, -7.6, 45.9], [11.2, -8.3, 49.5], [10.0, -8.6, 52.9], [10.1, -8.5, 55.7], [10.5, -8.7, 58.2], [10.5, -9.6, 60.7], [10.5, -10.7, 63.5], [11.0, -11.5, 66.5], [12.4, -11.3, 69.7], [14.5, -9.9, 72.7], [16.0, -7.3, 74.9], [16.5, -3.9, 76.2], [15.9, -0.6, 76.4], [14.7, 2.0, 75.8], [13.2, 3.9, 74.6], [10.2, 6.8, 72.3]], [[6.6, -16.5, 31.6], [9.5, -14.4, 31.3], [11.6, -12.8, 31.1], [14.5, -9.9, 31.2], [16.0, -7.0, 32.4], [16.7, -4.5, 34.7], [16.7, -2.9, 37.8], [16.3, -1.8, 41.1], [15.8, -1.2, 44.6], [15.4, -0.8, 48.0], [15.2, -0.6, 51.5], [15.3, -0.6, 55.0], [15.7, -0.5, 58.5], [15.6, 0.4, 61.9], [14.8, 1.9, 64.9], [12.7, 4.3, 67.4], [10.2, 6.8, 69.5]], [[8.5, 8.5, 73.7], [8.5, 8.5, 79.2], [8.8, 8.8, 86.4], [10.7, 10.7, 99.1], [13.2, 13.2, 114.3], [13.5, 13.5, 142.2]]]]
-J('D07', 'MUCK-HOSE MOTOR SH-113', [fit('MUCK-HOSE', [0, 0, 30], label='3 in muck hose through the ring notches'), dict(t='hose', paths=paths_out(hoses), label='Motor hoses (routes approximate)'), dict(t='hose', paths=paths_out(water), label='Water manifold: 1 in hose in, 5 hoses out to the jets')], view='rear')
+J('D07', 'MUCK-HOSE WATER-MAN WATER-ELBOW WATER-HOSE', [fit('MUCK-HOSE', [0, 0, 30], label='3 in muck hose through the ring notches'), dict(t='hose', paths=paths_out(hoses), label='Motor hoses (routes approximate)'), fit('WATER-ELBOW', [0, 0, 12], label='45 deg elbows on the nozzle stubs'), fit('WATER-MAN', [0, 0, 30], label='Manifold under its bracket, inlet to the rear'), fit('WATER-HOSE', [0, 0, 40], label='5 hoses to the jets, 1 in supply hose out the rear')], view='rear')
 # Z: close the shell
 J('Z02', 'SH-107', [edges('SH-107', label='Grind the inside step corners'), fit('SH-107@4,', [0, 0, -8], label='Smallest hole at the rear')] + [fit('SH-107@' + s, [0, 0, -20], label=t) for s, t in (('3,', 'Next 1/2 in ring'), ('2,', 'Next 1/2 in ring'), ('rear', 'First 1/4 in ring'), ('front', 'Second 1/4 in ring, line up the outsides, clamp'))])
 def ring_stitches(seams, per=8, L=1.0 * IN):

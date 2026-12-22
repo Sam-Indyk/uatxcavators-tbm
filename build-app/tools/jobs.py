@@ -342,42 +342,65 @@ job("T15","T","H","Clean and inspect the thrust box", hrs=1, ppl=2, dep=["T14"],
 # ---------------- C: cutterhead ----------------
 job("C01","C","X","Laser batch 2 delivered (SendCutSend SK637269)", eta="2026-12-28",
     steps=["Ordered Dec 21, in production. Ships about Dec 24, in hand about Dec 28.","Cutterhead: CH-101 lam1, lam2, lam3 (one each), CH-102 paddle x4, CH-114 gusset x4, CH-113 hub ring x10, CH-115 cutter mount plate x2, CH-117 wedge spacer x1.","Bearing seat rings (SH-121, 22 pieces) and the thrust ring spigot segments PJ-112 (12 pieces) are in the same order."])
-job("C02","C","X","Cutterhead weld sizes set (Daniel / Sam)", eta="2026-12-28",
-    steps=["Known: paddle root to hub stack to Z 3.75 plus a 1/2 in fillet each side; paddle and gussets to bar 5/16 in both sides; mount slices 3/16 in; weld return at the paddle tip (R 7.95).","Still missing: the seams between the 3 bar layers, the seams between the 10 hub rings, hub stack to bar, and the gap blocks CH-116."],
-    flag="Needs Daniel or Sam. Dec 28 is an assumed date. The welder needs a size on every joint.")
+job("C02","C","X","Cutterhead weld sizes: Sam's OK", eta="2026-12-28",
+    steps=["All sizes are calculated and written into C03 to C11. Sam decides them (Dec 21). Numbers: Google Doc 'Cutterhead and thrust ring welds (C02, N05, N06)' in the Drive.",
+           "Bar layer seams: V groove 5/16 in deep, all round. Hub ring seams: V groove 3/16 in deep, flush. Hub to bar: 1/4 in groove at the hub outside, flush, plus 1/4 in fillet at the front.",
+           "Paddle pairs: V groove 3/16 in deep. Paddles to bar and hub: 1/4 in grooves, flush, BEFORE the gussets go on. Gussets: 5/16 in flush groove at the bar, because a fillet there would hit the 7/16 nuts.",
+           "Mount slices and gap blocks: 3/16 in, but in new places: the nut slots, bolt heads and plate ends block the old ones."],
+    flag="Waiting on Sam's OK of the calculated sizes. Dec 28 is an assumed date.")
 job("C18","C","X","Cutter mount hardware (BOM-358) and F436 washers (BOM-040)", eta="2027-01-04",
     steps=["8 heavy hex nuts 1/2-13; 8 socket screws 1/2-13 x 2; 8 hex bolts 7/16-14 x 2-1/2 Grade 8 with nuts; 4 flat head screws 1/2-13 x 2; F436 washers for the cutters.","The screws already bought (1/2-13 x 1-3/4 cutter, x 1-1/2 wedge) are too short for the new mount."],
     flag="Not bought. Jan 4 is an assumed date.")
 job("C20","C","X","Flat bar 1/2 x 3/4 for the gap blocks CH-116", eta="2026-12-29",
     steps=["About 12 in of 1/2 x 3/4 in A36 flat bar makes the 8 blocks with saw waste. SendCutSend can't cut this part."],
     flag="Not on any order. Dec 29 is an assumed date.")
-job("C03","C","H","Receive, mark and prep the cutterhead parts", hrs=2, ppl=2, dep=["C01","S05"],
-    steps=["Count and mark every part. lam1 is the FRONT layer (it has the long nut pockets), lam2 the middle, lam3 the REAR (no small wedge holes).","Deburr, degrease, grind weld zones bright on all edges that get welded."])
+job("C03","C","H","Receive, mark and prep the cutterhead parts", hrs=5, ppl=2, dep=["C01","S05","C02"],
+    steps=["Count and mark every part. lam1 is the FRONT layer (it has the long nut pockets), lam2 the middle, lam3 the REAR (no small wedge holes).","Deburr, degrease, grind weld zones bright on all edges that get welded.",
+           "Grind the weld bevels while the parts are loose. Bar layers, all round the outside: lam1 rear edge, lam2 both edges, lam3 front edge, 30 deg and 5/16 in deep, so two layers together make a 60 deg V.",
+           "Hub rings: 3/16 in x 45 deg on both outside edges of all 10. On the ring that sits on the bar, make the bar-side edge 1/4 in.",
+           "Paddle plates: on the outer face, 1/4 in x 45 deg along the bar edge and the hub edge. On the inner face (where the two plates meet), 3/16 in x 45 deg along the top, the step and the tip.",
+           "Gussets: 5/16 in x 45 deg on the outer face along the bar edge. Make 2 left and 2 right."])
 job("C04","C","H","Stack and clamp the 3 bar layers", hrs=1, ppl=2, dep=["C03","F05"],
     steps=["lam1 front, lam2, lam3 rear. Line up the 12 Ø10.5 mm holes with 3 M10 bolts and the 15/32 in holes with 2 bolts; clamp every 4 in with C-clamps so there is no gap between plates.","Feeler the seams: no gap over 0.010 in."])
-job("C05","C","W","Weld the bar layer seams", hrs=2.5, dep=["C04","C02","S25"],
-    steps=["Weld the outside seams fully. Short alternating runs on opposite sides to keep the bar flat.","Check flatness of the rear face with the straightedge between runs."],
-    weld=[("CH-101 layer seams (2 seams, full perimeter)","Continuous, size per C02","2 seams")])
+job("C05","C","W","Weld the bar layer seams", hrs=4, dep=["C04","C02","S25"],
+    steps=["Fill both V grooves all the way round, including both ends of the bar. The ends matter: they nearly double the strength outside the paddles.","About 2 passes. Runs of 3 in at most, swapping between the two seams and between opposite sides, so the bar stays flat.","Grind flush. No weld on the front or rear face.","Check flatness of the rear face with the straightedge between runs."],
+    weld=[("CH-101 layer seams (2 seams, full perimeter)","V groove 5/16 in deep, 60 deg, continuous, ground flush","2 seams, about 57 in each")])
 job("C06","C","H","Stack the 10 CH-113 hub rings on the mandrel", hrs=0.5, ppl=1, dep=["C03","F05"],
     steps=["10 rings, 140.5 mm bore, on the wooden mandrel. The hub is 5 in long and stands on the bar's REAR face.","Never use the real 140 mm rod as the welding mandrel: no heat, arc or spatter on it."])
-job("C07","C","W","Weld the hub ring stack and the stack to the bar", hrs=2.5, dep=["C05","C06"],
-    steps=["Weld the ring-to-ring seams on the OD (rotate around, short runs), then the stack to the bar, centred on the 12 bolt holes.","After cooling, check the bore with calipers at 4 depths. Welding can shrink it. File or flap-wheel high spots until a 140.2 mm gauge disc passes."],
-    weld=[("CH-113 ring-to-ring seams (9)","Size per C02","9 ring welds"),("CH-113 stack to bar rear face","Size per C02","1 ring weld")],
+job("C07","C","W","Weld the hub ring stack and the stack to the bar", hrs=3.5, dep=["C05","C06"],
+    steps=["Weld the 9 ring seams on the outside: short runs, opposite sides, turn as you go. Keep the heat low, the wall is only 0.53 in. Grind flush.","Set the stack on the bar, centred on the 12 bolt holes. The hub is wider than the bar's middle, so it only sits on the bar along two arcs, about 4.3 in each.","Outside: fill the 1/4 in groove along both arcs and grind it flush. The paddles and gussets sit right against it.","Front side: 1/4 in fillet in the corner between the bar's round middle and the front face of the first ring, and along the short straight bar edges. Reach it from the front, top and bottom.","After cooling, check the bore with calipers at 4 depths. Welding can shrink it. File or flap-wheel high spots until a 140.2 mm gauge disc passes."],
+    weld=[("CH-113 ring-to-ring seams (9)","V groove 3/16 in deep, ground flush","9 ring welds"),("CH-113 stack to bar, hub outside","1/4 in groove, ground flush","2 arcs x 4.3 in"),
+          ("CH-113 first ring to the bar's round middle, front side","1/4 in fillet","2 places x 5.6 in")],
     check="Bore over 140.1 mm at every depth, so the rod slides in. Rear end of the hub flat (it pushes on the front bearing).")
-job("C08","C","H","Fit the 4 paddle plates and 4 gussets on F5", hrs=1, ppl=2, dep=["C07"],
-    steps=["2 paddle plates per arm side by side make each 1 in paddle, on the bar's rear face, from R 3.30 to 7.95 in. Gussets either side.","Square to the bar within 1/2 deg with F5."])
-job("C09","C","W","Weld the paddles and gussets", hrs=3.5, dep=["C08"],
-    steps=["Stitch each paddle plate pair together.","Paddles and gussets to the bar, 5/16 in both sides, continuous.","Paddle root to the hub stack up to Z 3.75, plus a 1/2 in fillet each side (this joint carries the arm load).","Weld return around the paddle tip at R 7.95 (it is a hot spot).","Alternate arms to balance heat."],
-    weld=[("Paddle plate pairs stitched","Size per C02","2 pairs"),("Paddles and gussets to bar","5/16 in fillet, both sides, continuous","2 arms"),
-          ("Paddle root to hub stack","Fill to Z 3.75 + 1/2 in fillet each side","2 arms"),("Paddle tip return at R 7.95","Return","2 tips")])
+job("C08","C","H","Fit the 4 paddle plates on F5", hrs=1, ppl=2, dep=["C07"],
+    steps=["2 paddle plates per arm side by side make each 1 in paddle, on the bar's rear face, from R 3.30 to 7.95 in. The 1/4 in bevels face out. Clamp the pair tight together.","Square to the bar within 1/2 deg with F5.","Keep the gussets off for now: they cover the paddle welds. Check that each one sits flat against its paddle, then set it aside."])
+job("C09","C","W","Weld the paddles, then the gussets", hrs=5.5, ppl=2, dep=["C08"],
+    steps=["Paddle pair: fill the V along the top, the step and the tip. Leave it flush.",
+           "Paddles to bar and to hub: fill the 1/4 in grooves on both sides. Grind flush, because the gussets sit flat over them.",
+           "Clamp the 4 gussets on (helper). The outer edge at the hub is up to 1/8 in open: that is normal, fill it.",
+           "Gussets to bar: fill the 5/16 in groove on the outer edge. Keep it flush, 1/16 in crown at most. The 7/16 plate-bolt nuts sit 0.15 in away, so a fillet does not fit.",
+           "Gussets to paddle: 1/4 in fillet along the slope and the short top edge.",
+           "Gussets to hub: 1/2 in fillet, 3 passes, plus the gap. Close the paddle root up to Z 3.75.",
+           "Paddle tip at R 7.95: 3/8 in fillet across the end (it is a hot spot).",
+           "Alternate arms to balance heat."],
+    weld=[("Paddle plate pairs: top, step and tip","V groove 3/16 in deep, flush","2 pairs x 10.6 in"),("Paddles to bar, both sides","1/4 in groove, flush, before the gussets","4 x 4.65 in"),
+          ("Paddles to hub, both sides","1/4 in groove, flush, before the gussets","4 x 4.25 in"),("Gussets to bar, outer edge","5/16 in groove, flush (not a fillet: the nuts are in the way)","4 x 4.7 in"),
+          ("Gussets to paddle, slope and top","1/4 in fillet","4 x 6.3 in"),("Gussets to hub, outer edge, and paddle root","1/2 in fillet + gap, fill to Z 3.75","4 x 4 in"),("Paddle tip to bar at R 7.95","3/8 in fillet","2 x 1 in")],
+    check="Try a 7/16 nut at all 8 bolt holes on the rear face: it sits flat and clears the weld.")
 job("C19","C","H","Cut and slot the 8 gap blocks CH-116", hrs=3, ppl=1, dep=["C20","S05","S09"],
     steps=["Saw 8 pieces of the 1/2 x 3/4 in flat bar, 1.03 in long, with the ends at 27 deg (CH-116 DXF printed 1:1 as the template).","Slot each one along the line of the cutter bolt so the bolt passes: drill a row of holes and file out. Check with a 1/2 in bolt.","Deburr, grind bright."],
     check="A 1/2 in bolt passes freely through every block at 27 deg.")
 job("C10","C","H","Fit the CH-103 slices and gap blocks on the CH-115 plates in F6", hrs=2, ppl=2, dep=["C03","C19","R14","F06"],
-    steps=["Two mount plates, one per arm. Each carries 2 mount blocks: 4 slices per block, 8 slices and 4 gap blocks per plate.","Clamp each plate flat on a thick backing bar so it doesn't bow while it is welded.","The gap blocks set the 3/4 in gaps. The nut slots in the plate must line up with the gaps.","Roof flat across all 4 slices: check with a straightedge, or bolt a cutter on as the fixture."])
+    steps=["Two mount plates, one per arm. Each carries 2 mount blocks: 4 slices per block, 8 slices and 4 gap blocks per plate.","Clamp each plate flat on a thick backing bar so it doesn't bow while it is welded.","First grind 3/16 in x 45 deg on the bottom outside edge of the 2 end slices on each plate: they sit at the plate ends, so there is no room for a fillet.","The gap blocks set the 3/4 in gaps. The nut slots in the plate must line up with the gaps.","Gap blocks sit level with the roof or up to 0.010 in below it, never above, so the cutter rests on the slices. Roof flat across all 4 slices: check with a straightedge, or bolt a cutter on as the fixture."])
 job("C11","C","W","Weld the slices and gap blocks to the CH-115 plates", hrs=3, dep=["C10","C02","S25"],
-    steps=["Tack, then weld each block: the full 4 in on the two outer faces, and only 1.5 in centred on each of the 4 gap faces, so the welds stay clear of the bolt line.","Short runs, alternate ends. Leave it clamped until it is cold.","Keep weld out of the nut slots."],
-    weld=[("CH-103 slices to CH-115, outer faces","3/16 in fillet, full 4 in","8 welds"),("CH-103 slices to CH-115, gap faces","3/16 in fillet, 1.5 in centred","16 welds"),("CH-116 gap blocks","Size per C02","8 blocks")])
+    steps=["Tack, then take the gap blocks out. They sit over the slice welds.",
+           "In each gap, weld both slices to the plate: 1.1 in long, from the edge of the nut slot toward the bolt hole. Stop 1.05 in from the plate's centreline: the 7/16 bolt head goes right behind it.",
+           "Plate ends: fill the 3/16 in groove along the end slices, full 4 in, flush.",
+           "Slices that touch each other in pairs get no weld between them.",
+           "Put the gap blocks back. Weld each one to both slices from the open side of the gap: 1/2 in down the inner end and 1/2 in along the underside.",
+           "Short runs, alternate ends. Leave it clamped until it is cold.","Keep weld out of the nut slots and off the roof."],
+    weld=[("CH-103 slices to CH-115, in the gaps","3/16 in fillet, 1.1 in, on the side away from the nut slot","16 welds"),("CH-103 end slices to CH-115 at the plate ends","3/16 in groove, flush, full 4 in","4 welds"),("CH-116 gap blocks to the slices","3/16 in fillet, 1 in each side","16 welds")],
+    check="A 7/16 bolt head drops into every gap and sits flat.")
 job("C21","C","H","Check the mount plates: flat, nuts and cutter bolts fit", hrs=1, ppl=1, dep=["C11","C18"], hold=True,
     steps=["Straightedge along the back of each plate.","Drop a heavy hex nut in each of the 8 slots and run a cutter bolt into it through the slices at 27 deg.","Trial-fit a cutter on each seat."],
     check="Plate back flat within 1/32 in, every cutter sits flat on its seat, every bolt starts by hand.", flag="The 1/32 in is a suggestion.")
@@ -572,20 +595,31 @@ job("N01","N","X","Thrust plate PJ-111 cut by an outside shop (BOM-241)",
     steps=["One solid 2.5 in A36 plate with an open 5 in slot at the top so the hoses lift out, 2 pin-bolt holes and 2 lift holes. About 213 lb.","The DXF (RevD) is ready. Needs a burn or waterjet shop: Xometry and SendCutSend stop at 1 in and 1/2 in."],
     flag="Not quoted, not ordered. No date.")
 job("N02","N","X","Saddle blocks PJ-113 (x4) and ears PJ-114 (x8)",
-    steps=["Blocks: 2 in A36 with a half-round seat for the cylinder cross tube. Ears: 20 mm plate, or 2 layers of 3/8 in welded together (16 pieces; DXF ready in the batch 2 pending-card folder)."],
+    steps=["Blocks: 4.10 x 3.94 in and 3.29 in tall, with a half-round seat for the cylinder cross tube. One piece of 2 in plate is too thin. Cut 2 slices of 2 in A36 per block with the seat in the outline, and stand them side by side along the pin (8 slices). Ears: 20 mm plate, or 2 layers of 3/8 in welded together (16 pieces; DXF ready in the batch 2 pending-card folder)."],
     flag="No supplier and no order. No date.")
 job("N03","N","H","Prep the 12 spigot segments PJ-112", hrs=1, ppl=1, dep=["C01","S05"],
-    steps=["12 pieces of 1/4 in: 8 top segments (flip 4 of them for the left side) and 4 bottom segments. 4 layers = 1 in.","Deburr, degrease, grind the inside edges bright."])
-job("N04","N","H","Lay out the plate, fit the spigot and saddles", hrs=2.5, ppl=2, dep=["N01","N02","N03"],
-    steps=["Spigot layers on the FRONT face, centred on the bore, gap at the top slot, notches at 3 and 9 o'clock for the pipe's pin blocks.","Saddles on the REAR face at R 10 in, 62 deg either side of 12 and of 6 o'clock. The pins must be HORIZONTAL (left to right) on all 4, to match the cylinder rods.","Slot the ear pin holes 3 mm toward the plate, so the pin only carries load on retract. Use a pin and a piece of 2.5 in round as the fixture."],
+    steps=["12 pieces of 1/4 in: 8 top segments (flip 4 of them for the left side) and 4 bottom segments. 4 layers = 1 in.","Deburr, degrease, grind the inside edges bright.","Grind 1/8 in x 45 deg on the inside edge wherever two layers touch. Leave the outside square: it slides into the pipe."])
+job("N08","N","W","Join the saddle ear layers and block slices", hrs=2.5, dep=["N02","S05","S25"],
+    steps=["Ears: grind a 1/8 in x 45 deg bevel on the long edges where the two 3/8 in layers touch. Clamp each pair with the pin holes in line (use a pin). 6 welds, 1 in long: 3 down each long edge. Grind flush.",
+           "Blocks: grind a 1/4 in x 45 deg bevel where the two 2 in slices meet, on the 2 outside faces that have no ears. Clamp with the half-round seats in line (use a piece of 2.5 in round). Fill both seams, grind flush.",
+           "Grind the bottom of each block flat: it must sit tight on the thrust plate."],
+    weld=[("Ear layers PJ-114, long edges","V groove 1/8 in deep, 6 x 1 in, flush","8 ears"),("Saddle block slices PJ-113, outside seams","V groove 1/4 in deep, 3.3 in, flush","8 seams")],
+    check="A pin slides through every ear. A 0.010 in feeler does not go under a block on a flat plate.",
+    flag="Skip the parts that arrive in one piece: it depends on the shop picked in N02.")
+job("N04","N","H","Lay out the plate, fit the spigot and saddles", hrs=2.5, ppl=2, dep=["N01","N02","N03","N08"],
+    steps=["Spigot layers on the FRONT face, centred on the bore, gap at the top slot, notches at 3 and 9 o'clock for the pipe's pin blocks.","Saddles on the REAR face at R 10 in, 62 deg either side of 12 and of 6 o'clock. The pins must be HORIZONTAL (left to right) on all 4, to match the cylinder rods.","Grind both faces flat where they meet: a 0.010 in feeler should not go under a saddle block. The plate then takes the jack push, not the weld.","The inner ear hangs about 0.5 in over the edge of the bore at one corner, and the outer ear about 0.25 in over the plate's outside edge. That is how it is drawn.","Slot the ear pin holes 3 mm toward the plate, so the pin only carries load on retract. Use a pin and a piece of 2.5 in round as the fixture."],
     check="A real cylinder rod end drops into each saddle and the pin goes through.")
-job("N05","N","W","Weld the spigot to the thrust plate", hrs=1.5, dep=["N04","S25"],
-    steps=["Preheat the 2.5 in plate to about 150 F: thick cold plate cracks small welds.","Stack and weld each layer at the inside edge, then the stack to the plate."],
-    weld=[("PJ-112 spigot to PJ-111, inside edge","1/4 in fillet","3 segments"),("Spigot layer seams, inside edge","Size not in the schedule: confirm","3 seams")])
+job("N05","N","W","Weld the spigot to the thrust plate", hrs=2, dep=["N04","S25"],
+    steps=["Preheat the 2.5 in plate to 150 F around the weld: thick cold plate cracks small welds.","Clamp the 4 layers in line. Weld the 3 layer seams on the inside edge: 1 in long, one every 3 in, staggered from seam to seam. Grind flush.","Then weld the first layer to the plate, all along the inside edge.","No weld on the outside: it slides into the pipe."],
+    weld=[("Spigot layer seams, inside edge (3 seams)","V groove 1/8 in deep, 1 in long every 3 in, flush","about 16 per seam"),("PJ-112 spigot to PJ-111, inside edge","3/16 in fillet, continuous","3 segments, 47 in total")])
 job("N06","N","W","Weld the 4 saddles and 8 ears", hrs=5, dep=["N05"],
-    steps=["Same preheat. Pins in place while tacking so the ears stay in line.","Alternate saddles so the plate stays flat."],
-    weld=[("4 saddle blocks PJ-113 to PJ-111","Size not in the schedule: confirm","4 blocks"),("8 ears PJ-114 to block and plate","Size not in the schedule: confirm","8 ears")],
-    flag="No weld sizes for the saddles are in the records. Sam to set them before this job.")
+    steps=["Same 150 F preheat. Pins in place while tacking so the ears stay in line.",
+           "Blocks to plate first: 3/8 in fillet, 2 to 3 passes, along the two 4.1 in sides that have no ears.",
+           "Ears to block: 5/16 in fillet down both edges of each ear, full block height.",
+           "Ears to plate: 5/16 in fillet along the outer face and round the ends, only where there is plate under it. Stop 5/16 in before an edge of the plate. Do not weld over the edge.",
+           "Alternate saddles so the plate stays flat. Let it cool slowly."],
+    weld=[("4 saddle blocks PJ-113 to PJ-111","3/8 in fillet, the 2 sides without ears","8 x 4.1 in"),("8 ears PJ-114 to the block","5/16 in fillet, both edges","16 x 3.3 in"),("8 ears PJ-114 to the plate","5/16 in fillet, outer face and ends, stop 5/16 in before a plate edge","8 ears, 1.7 in or more each")],
+    check="Fillet gauge on every weld. Pins still slide in and out by hand.")
 job("N07","N","H","Inspect the thrust ring and hang it on the cylinders", hrs=2, ppl=3, dep=["N06","X01","L09"], hold=True,
     steps=["Inspect every weld. Lift the ring (about 305 lb) with a 2-leg sling and 1/2 in shackles in the 2 lift holes; it hangs upright.","Rod ends into the saddles, 4 pins in. The ring stays on the cylinders from here on.","Try the 3 in hose through the slot."], safety="305 lb: hoist or forklift, nobody under it.")
 

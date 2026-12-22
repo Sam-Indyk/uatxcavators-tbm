@@ -2870,19 +2870,21 @@
 "id": "C02",
 "ph": "C",
 "lane": "X",
-"t": "Cutterhead weld sizes set (Daniel / Sam)",
+"t": "Cutterhead weld sizes: Sam's OK",
 "hrs": 1.0,
 "ppl": 1,
 "dep": [],
 "steps": [
-"Known: paddle root to hub stack to Z 3.75 plus a 1/2 in fillet each side; paddle and gussets to bar 5/16 in both sides; mount slices 3/16 in; weld return at the paddle tip (R 7.95).",
-"Still missing: the seams between the 3 bar layers, the seams between the 10 hub rings, hub stack to bar, and the gap blocks CH-116."
+"All sizes are calculated and written into C03 to C11. Sam decides them (Dec 21). Numbers: Google Doc 'Cutterhead and thrust ring welds (C02, N05, N06)' in the Drive.",
+"Bar layer seams: V groove 5/16 in deep, all round. Hub ring seams: V groove 3/16 in deep, flush. Hub to bar: 1/4 in groove at the hub outside, flush, plus 1/4 in fillet at the front.",
+"Paddle pairs: V groove 3/16 in deep. Paddles to bar and hub: 1/4 in grooves, flush, BEFORE the gussets go on. Gussets: 5/16 in flush groove at the bar, because a fillet there would hit the 7/16 nuts.",
+"Mount slices and gap blocks: 3/16 in, but in new places: the nut slots, bolt heads and plate ends block the old ones."
 ],
 "check": "",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Needs Daniel or Sam. Dec 28 is an assumed date. The welder needs a size on every joint.",
+"flag": "Waiting on Sam's OK of the calculated sizes. Dec 28 is an assumed date.",
 "safety": "",
 "eta": "2026-12-28",
 "hold": false,
@@ -2936,7 +2938,7 @@
 "ph": "C",
 "lane": "H",
 "t": "Receive, mark and prep the cutterhead parts",
-"hrs": 2,
+"hrs": 5,
 "ppl": 2,
 "dep": [
 "C01",
@@ -2944,7 +2946,11 @@
 ],
 "steps": [
 "Count and mark every part. lam1 is the FRONT layer (it has the long nut pockets), lam2 the middle, lam3 the REAR (no small wedge holes).",
-"Deburr, degrease, grind weld zones bright on all edges that get welded."
+"Deburr, degrease, grind weld zones bright on all edges that get welded.",
+"Grind the weld bevels while the parts are loose. Bar layers, all round the outside: lam1 rear edge, lam2 both edges, lam3 front edge, 30 deg and 5/16 in deep, so two layers together make a 60 deg V.",
+"Hub rings: 3/16 in x 45 deg on both outside edges of all 10. On the ring that sits on the bar, make the bar-side edge 1/4 in.",
+"Paddle plates: on the outer face, 1/4 in x 45 deg along the bar edge and the hub edge. On the inner face (where the two plates meet), 3/16 in x 45 deg along the top, the step and the tip.",
+"Gussets: 5/16 in x 45 deg on the outer face along the bar edge. Make 2 left and 2 right."
 ],
 "check": "",
 "parts": "",
@@ -2986,7 +2992,7 @@
 "ph": "C",
 "lane": "W",
 "t": "Weld the bar layer seams",
-"hrs": 2.5,
+"hrs": 4,
 "ppl": 1,
 "dep": [
 "C04",
@@ -2994,7 +3000,9 @@
 "S25"
 ],
 "steps": [
-"Weld the outside seams fully. Short alternating runs on opposite sides to keep the bar flat.",
+"Fill both V grooves all the way round, including both ends of the bar. The ends matter: they nearly double the strength outside the paddles.",
+"About 2 passes. Runs of 3 in at most, swapping between the two seams and between opposite sides, so the bar stays flat.",
+"Grind flush. No weld on the front or rear face.",
 "Check flatness of the rear face with the straightedge between runs."
 ],
 "check": "",
@@ -3003,8 +3011,8 @@
 "weld": [
 {
 "j": "CH-101 layer seams (2 seams, full perimeter)",
-"s": "Continuous, size per C02",
-"n": "2 seams"
+"s": "V groove 5/16 in deep, 60 deg, continuous, ground flush",
+"n": "2 seams, about 57 in each"
 }
 ],
 "flag": "",
@@ -3043,14 +3051,17 @@
 "ph": "C",
 "lane": "W",
 "t": "Weld the hub ring stack and the stack to the bar",
-"hrs": 2.5,
+"hrs": 3.5,
 "ppl": 1,
 "dep": [
 "C05",
 "C06"
 ],
 "steps": [
-"Weld the ring-to-ring seams on the OD (rotate around, short runs), then the stack to the bar, centred on the 12 bolt holes.",
+"Weld the 9 ring seams on the outside: short runs, opposite sides, turn as you go. Keep the heat low, the wall is only 0.53 in. Grind flush.",
+"Set the stack on the bar, centred on the 12 bolt holes. The hub is wider than the bar's middle, so it only sits on the bar along two arcs, about 4.3 in each.",
+"Outside: fill the 1/4 in groove along both arcs and grind it flush. The paddles and gussets sit right against it.",
+"Front side: 1/4 in fillet in the corner between the bar's round middle and the front face of the first ring, and along the short straight bar edges. Reach it from the front, top and bottom.",
 "After cooling, check the bore with calipers at 4 depths. Welding can shrink it. File or flap-wheel high spots until a 140.2 mm gauge disc passes."
 ],
 "check": "Bore over 140.1 mm at every depth, so the rod slides in. Rear end of the hub flat (it pushes on the front bearing).",
@@ -3059,13 +3070,18 @@
 "weld": [
 {
 "j": "CH-113 ring-to-ring seams (9)",
-"s": "Size per C02",
+"s": "V groove 3/16 in deep, ground flush",
 "n": "9 ring welds"
 },
 {
-"j": "CH-113 stack to bar rear face",
-"s": "Size per C02",
-"n": "1 ring weld"
+"j": "CH-113 stack to bar, hub outside",
+"s": "1/4 in groove, ground flush",
+"n": "2 arcs x 4.3 in"
+},
+{
+"j": "CH-113 first ring to the bar's round middle, front side",
+"s": "1/4 in fillet",
+"n": "2 places x 5.6 in"
 }
 ],
 "flag": "",
@@ -3078,15 +3094,16 @@
 "id": "C08",
 "ph": "C",
 "lane": "H",
-"t": "Fit the 4 paddle plates and 4 gussets on F5",
+"t": "Fit the 4 paddle plates on F5",
 "hrs": 1,
 "ppl": 2,
 "dep": [
 "C07"
 ],
 "steps": [
-"2 paddle plates per arm side by side make each 1 in paddle, on the bar's rear face, from R 3.30 to 7.95 in. Gussets either side.",
-"Square to the bar within 1/2 deg with F5."
+"2 paddle plates per arm side by side make each 1 in paddle, on the bar's rear face, from R 3.30 to 7.95 in. The 1/4 in bevels face out. Clamp the pair tight together.",
+"Square to the bar within 1/2 deg with F5.",
+"Keep the gussets off for now: they cover the paddle welds. Check that each one sits flat against its paddle, then set it aside."
 ],
 "check": "",
 "parts": "",
@@ -3102,42 +3119,60 @@
 "id": "C09",
 "ph": "C",
 "lane": "W",
-"t": "Weld the paddles and gussets",
-"hrs": 3.5,
-"ppl": 1,
+"t": "Weld the paddles, then the gussets",
+"hrs": 5.5,
+"ppl": 2,
 "dep": [
 "C08"
 ],
 "steps": [
-"Stitch each paddle plate pair together.",
-"Paddles and gussets to the bar, 5/16 in both sides, continuous.",
-"Paddle root to the hub stack up to Z 3.75, plus a 1/2 in fillet each side (this joint carries the arm load).",
-"Weld return around the paddle tip at R 7.95 (it is a hot spot).",
+"Paddle pair: fill the V along the top, the step and the tip. Leave it flush.",
+"Paddles to bar and to hub: fill the 1/4 in grooves on both sides. Grind flush, because the gussets sit flat over them.",
+"Clamp the 4 gussets on (helper). The outer edge at the hub is up to 1/8 in open: that is normal, fill it.",
+"Gussets to bar: fill the 5/16 in groove on the outer edge. Keep it flush, 1/16 in crown at most. The 7/16 plate-bolt nuts sit 0.15 in away, so a fillet does not fit.",
+"Gussets to paddle: 1/4 in fillet along the slope and the short top edge.",
+"Gussets to hub: 1/2 in fillet, 3 passes, plus the gap. Close the paddle root up to Z 3.75.",
+"Paddle tip at R 7.95: 3/8 in fillet across the end (it is a hot spot).",
 "Alternate arms to balance heat."
 ],
-"check": "",
+"check": "Try a 7/16 nut at all 8 bolt holes on the rear face: it sits flat and clears the weld.",
 "parts": "",
 "tools": "",
 "weld": [
 {
-"j": "Paddle plate pairs stitched",
-"s": "Size per C02",
-"n": "2 pairs"
+"j": "Paddle plate pairs: top, step and tip",
+"s": "V groove 3/16 in deep, flush",
+"n": "2 pairs x 10.6 in"
 },
 {
-"j": "Paddles and gussets to bar",
-"s": "5/16 in fillet, both sides, continuous",
-"n": "2 arms"
+"j": "Paddles to bar, both sides",
+"s": "1/4 in groove, flush, before the gussets",
+"n": "4 x 4.65 in"
 },
 {
-"j": "Paddle root to hub stack",
-"s": "Fill to Z 3.75 + 1/2 in fillet each side",
-"n": "2 arms"
+"j": "Paddles to hub, both sides",
+"s": "1/4 in groove, flush, before the gussets",
+"n": "4 x 4.25 in"
 },
 {
-"j": "Paddle tip return at R 7.95",
-"s": "Return",
-"n": "2 tips"
+"j": "Gussets to bar, outer edge",
+"s": "5/16 in groove, flush (not a fillet: the nuts are in the way)",
+"n": "4 x 4.7 in"
+},
+{
+"j": "Gussets to paddle, slope and top",
+"s": "1/4 in fillet",
+"n": "4 x 6.3 in"
+},
+{
+"j": "Gussets to hub, outer edge, and paddle root",
+"s": "1/2 in fillet + gap, fill to Z 3.75",
+"n": "4 x 4 in"
+},
+{
+"j": "Paddle tip to bar at R 7.95",
+"s": "3/8 in fillet",
+"n": "2 x 1 in"
 }
 ],
 "flag": "",
@@ -3189,8 +3224,9 @@
 "steps": [
 "Two mount plates, one per arm. Each carries 2 mount blocks: 4 slices per block, 8 slices and 4 gap blocks per plate.",
 "Clamp each plate flat on a thick backing bar so it doesn't bow while it is welded.",
+"First grind 3/16 in x 45 deg on the bottom outside edge of the 2 end slices on each plate: they sit at the plate ends, so there is no room for a fillet.",
 "The gap blocks set the 3/4 in gaps. The nut slots in the plate must line up with the gaps.",
-"Roof flat across all 4 slices: check with a straightedge, or bolt a cutter on as the fixture."
+"Gap blocks sit level with the roof or up to 0.010 in below it, never above, so the cutter rests on the slices. Roof flat across all 4 slices: check with a straightedge, or bolt a cutter on as the fixture."
 ],
 "check": "",
 "parts": "",
@@ -3215,28 +3251,32 @@
 "S25"
 ],
 "steps": [
-"Tack, then weld each block: the full 4 in on the two outer faces, and only 1.5 in centred on each of the 4 gap faces, so the welds stay clear of the bolt line.",
+"Tack, then take the gap blocks out. They sit over the slice welds.",
+"In each gap, weld both slices to the plate: 1.1 in long, from the edge of the nut slot toward the bolt hole. Stop 1.05 in from the plate's centreline: the 7/16 bolt head goes right behind it.",
+"Plate ends: fill the 3/16 in groove along the end slices, full 4 in, flush.",
+"Slices that touch each other in pairs get no weld between them.",
+"Put the gap blocks back. Weld each one to both slices from the open side of the gap: 1/2 in down the inner end and 1/2 in along the underside.",
 "Short runs, alternate ends. Leave it clamped until it is cold.",
-"Keep weld out of the nut slots."
+"Keep weld out of the nut slots and off the roof."
 ],
-"check": "",
+"check": "A 7/16 bolt head drops into every gap and sits flat.",
 "parts": "",
 "tools": "",
 "weld": [
 {
-"j": "CH-103 slices to CH-115, outer faces",
-"s": "3/16 in fillet, full 4 in",
-"n": "8 welds"
-},
-{
-"j": "CH-103 slices to CH-115, gap faces",
-"s": "3/16 in fillet, 1.5 in centred",
+"j": "CH-103 slices to CH-115, in the gaps",
+"s": "3/16 in fillet, 1.1 in, on the side away from the nut slot",
 "n": "16 welds"
 },
 {
-"j": "CH-116 gap blocks",
-"s": "Size per C02",
-"n": "8 blocks"
+"j": "CH-103 end slices to CH-115 at the plate ends",
+"s": "3/16 in groove, flush, full 4 in",
+"n": "4 welds"
+},
+{
+"j": "CH-116 gap blocks to the slices",
+"s": "3/16 in fillet, 1 in each side",
+"n": "16 welds"
 }
 ],
 "flag": "",
@@ -4974,7 +5014,7 @@
 "ppl": 1,
 "dep": [],
 "steps": [
-"Blocks: 2 in A36 with a half-round seat for the cylinder cross tube. Ears: 20 mm plate, or 2 layers of 3/8 in welded together (16 pieces; DXF ready in the batch 2 pending-card folder)."
+"Blocks: 4.10 x 3.94 in and 3.29 in tall, with a half-round seat for the cylinder cross tube. One piece of 2 in plate is too thin. Cut 2 slices of 2 in A36 per block with the seat in the outline, and stand them side by side along the pin (8 slices). Ears: 20 mm plate, or 2 layers of 3/8 in welded together (16 pieces; DXF ready in the batch 2 pending-card folder)."
 ],
 "check": "",
 "parts": "",
@@ -4999,13 +5039,52 @@
 ],
 "steps": [
 "12 pieces of 1/4 in: 8 top segments (flip 4 of them for the left side) and 4 bottom segments. 4 layers = 1 in.",
-"Deburr, degrease, grind the inside edges bright."
+"Deburr, degrease, grind the inside edges bright.",
+"Grind 1/8 in x 45 deg on the inside edge wherever two layers touch. Leave the outside square: it slides into the pipe."
 ],
 "check": "",
 "parts": "",
 "tools": "",
 "weld": [],
 "flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "N08",
+"ph": "N",
+"lane": "W",
+"t": "Join the saddle ear layers and block slices",
+"hrs": 2.5,
+"ppl": 1,
+"dep": [
+"N02",
+"S05",
+"S25"
+],
+"steps": [
+"Ears: grind a 1/8 in x 45 deg bevel on the long edges where the two 3/8 in layers touch. Clamp each pair with the pin holes in line (use a pin). 6 welds, 1 in long: 3 down each long edge. Grind flush.",
+"Blocks: grind a 1/4 in x 45 deg bevel where the two 2 in slices meet, on the 2 outside faces that have no ears. Clamp with the half-round seats in line (use a piece of 2.5 in round). Fill both seams, grind flush.",
+"Grind the bottom of each block flat: it must sit tight on the thrust plate."
+],
+"check": "A pin slides through every ear. A 0.010 in feeler does not go under a block on a flat plate.",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Ear layers PJ-114, long edges",
+"s": "V groove 1/8 in deep, 6 x 1 in, flush",
+"n": "8 ears"
+},
+{
+"j": "Saddle block slices PJ-113, outside seams",
+"s": "V groove 1/4 in deep, 3.3 in, flush",
+"n": "8 seams"
+}
+],
+"flag": "Skip the parts that arrive in one piece: it depends on the shop picked in N02.",
 "safety": "",
 "eta": "",
 "hold": false,
@@ -5021,11 +5100,14 @@
 "dep": [
 "N01",
 "N02",
-"N03"
+"N03",
+"N08"
 ],
 "steps": [
 "Spigot layers on the FRONT face, centred on the bore, gap at the top slot, notches at 3 and 9 o'clock for the pipe's pin blocks.",
 "Saddles on the REAR face at R 10 in, 62 deg either side of 12 and of 6 o'clock. The pins must be HORIZONTAL (left to right) on all 4, to match the cylinder rods.",
+"Grind both faces flat where they meet: a 0.010 in feeler should not go under a saddle block. The plate then takes the jack push, not the weld.",
+"The inner ear hangs about 0.5 in over the edge of the bore at one corner, and the outer ear about 0.25 in over the plate's outside edge. That is how it is drawn.",
 "Slot the ear pin holes 3 mm toward the plate, so the pin only carries load on retract. Use a pin and a piece of 2.5 in round as the fixture."
 ],
 "check": "A real cylinder rod end drops into each saddle and the pin goes through.",
@@ -5043,29 +5125,31 @@
 "ph": "N",
 "lane": "W",
 "t": "Weld the spigot to the thrust plate",
-"hrs": 1.5,
+"hrs": 2,
 "ppl": 1,
 "dep": [
 "N04",
 "S25"
 ],
 "steps": [
-"Preheat the 2.5 in plate to about 150 F: thick cold plate cracks small welds.",
-"Stack and weld each layer at the inside edge, then the stack to the plate."
+"Preheat the 2.5 in plate to 150 F around the weld: thick cold plate cracks small welds.",
+"Clamp the 4 layers in line. Weld the 3 layer seams on the inside edge: 1 in long, one every 3 in, staggered from seam to seam. Grind flush.",
+"Then weld the first layer to the plate, all along the inside edge.",
+"No weld on the outside: it slides into the pipe."
 ],
 "check": "",
 "parts": "",
 "tools": "",
 "weld": [
 {
-"j": "PJ-112 spigot to PJ-111, inside edge",
-"s": "1/4 in fillet",
-"n": "3 segments"
+"j": "Spigot layer seams, inside edge (3 seams)",
+"s": "V groove 1/8 in deep, 1 in long every 3 in, flush",
+"n": "about 16 per seam"
 },
 {
-"j": "Spigot layer seams, inside edge",
-"s": "Size not in the schedule: confirm",
-"n": "3 seams"
+"j": "PJ-112 spigot to PJ-111, inside edge",
+"s": "3/16 in fillet, continuous",
+"n": "3 segments, 47 in total"
 }
 ],
 "flag": "",
@@ -5085,25 +5169,33 @@
 "N05"
 ],
 "steps": [
-"Same preheat. Pins in place while tacking so the ears stay in line.",
-"Alternate saddles so the plate stays flat."
+"Same 150 F preheat. Pins in place while tacking so the ears stay in line.",
+"Blocks to plate first: 3/8 in fillet, 2 to 3 passes, along the two 4.1 in sides that have no ears.",
+"Ears to block: 5/16 in fillet down both edges of each ear, full block height.",
+"Ears to plate: 5/16 in fillet along the outer face and round the ends, only where there is plate under it. Stop 5/16 in before an edge of the plate. Do not weld over the edge.",
+"Alternate saddles so the plate stays flat. Let it cool slowly."
 ],
-"check": "",
+"check": "Fillet gauge on every weld. Pins still slide in and out by hand.",
 "parts": "",
 "tools": "",
 "weld": [
 {
 "j": "4 saddle blocks PJ-113 to PJ-111",
-"s": "Size not in the schedule: confirm",
-"n": "4 blocks"
+"s": "3/8 in fillet, the 2 sides without ears",
+"n": "8 x 4.1 in"
 },
 {
-"j": "8 ears PJ-114 to block and plate",
-"s": "Size not in the schedule: confirm",
-"n": "8 ears"
+"j": "8 ears PJ-114 to the block",
+"s": "5/16 in fillet, both edges",
+"n": "16 x 3.3 in"
+},
+{
+"j": "8 ears PJ-114 to the plate",
+"s": "5/16 in fillet, outer face and ends, stop 5/16 in before a plate edge",
+"n": "8 ears, 1.7 in or more each"
 }
 ],
-"flag": "No weld sizes for the saddles are in the records. Sam to set them before this job.",
+"flag": "",
 "safety": "",
 "eta": "",
 "hold": false,

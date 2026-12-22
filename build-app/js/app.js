@@ -1,5 +1,5 @@
 // Shamir V2 build app: every build job on the 3D model, who can do what right now, shared ticks.
-import {Viewer, GROUPS} from './viewer.js';
+import {Viewer, GROUPS} from './viewer.js?v=20261222';
 import {SYNC_URL} from './config.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -287,7 +287,7 @@ function playJob(id) {
   const s = status(j);
   $('#right').innerHTML = `<div class="jh">${chk(j)}<div><div class="sub">${esc(PH[j.ph].n)}</div><h2>${esc(j.id)} · ${esc(j.t)}</h2><div class="meta"><span class="tag t${j.lane}">${LANE[j.lane]}</span>${j.lane !== 'X' ? `<span>${j.hrs} h${j.ppl > 1 ? ' · ' + j.ppl + ' people' : ''}</span>` : ''}${j.hold ? '<span class="tag tX">Hold point</span>' : ''}${stTxt(j)}${s !== 'D' ? `<span>Proj. ${esc(when(id))}</span>` : ''}</div></div></div>
     <div class="legend3"><span><i style="background:#f26b1d"></i>this job</span><span><i style="background:#7f93a8"></i>already built</span><span><i style="background:#dfe5eb;border:1px solid #b8c2cc"></i>rest of the machine</span></div>` + why(j) + detail(j);
-  bindRight();
+  bindRight(); setPane('right'); toTop();
 }
 viewerStepHook = (i, sub, frac) => {
   $$('.stp').forEach((b, k) => b.classList.toggle('on', k === i));
@@ -323,6 +323,7 @@ function showPart(k) {
     ${p.notes ? `<dt>Notes</dt><dd>${esc(p.notes)}</dd>` : ''}
     <dt>Jobs on this part (${js.length})</dt><dd>${js.map(j => `<div class="pj s${status(j)}"><a data-play="${esc(j.id)}">▶ ${esc(j.id)} ${esc(j.t)}</a> <span class="mut">${status(j) === 'D' ? 'done' : status(j) === 'C' ? 'cancelled' : status(j) === 'P' ? 'on hold' : status(j) === 'R' ? 'ready now' : esc(when(j.id))}</span></div>`).join('') || '<span class="mut">None</span>'}</dd></dl>`;
   bindRight();
+  setPane('right'); toTop();
 }
 
 // ================= Build view: the machine coming together =================
@@ -430,20 +431,31 @@ function render() {
   if (view === 'job') { if (curJob) { const keepT = viewer.t; const y = $('#right').scrollTop; $('#left').innerHTML = jobList(); bindLeft(); refreshJobHeader(); $('#right').scrollTop = y; viewer.t = keepT; } return; }
   if (view === 'parts') return;
   if (view === 'build') { renderBuild(); return; }
-  const y = scrollY;
+  const y = scrollY, SX = '#main .chips,#main .scroll,#main .lanes', xs = $$(SX).map(e => e.scrollLeft);
   $('#main').innerHTML = ({now: vNow, all: vAll, plan: vPlan}[view])();
+  const sx = $$(SX); if (sx.length === xs.length) sx.forEach((e, i) => { e.scrollLeft = xs[i]; });
   if (view === 'all') { $('#fp').value = filt.ph; $('#fq').value = filt.q; }
   scrollTo(0, y); runThumbs();
 }
 function refreshJobHeader() { const j = BY[curJob]; const c = $('#right .jh .chk'); if (c) c.outerHTML = chk(j); const m = $('#right .jh .meta'); if (m) m.innerHTML = `<span class="tag t${j.lane}">${LANE[j.lane]}</span>${j.lane !== 'X' ? `<span>${j.hrs} h</span>` : ''}${stTxt(j)}${status(j) !== 'D' ? `<span>Proj. ${esc(when(curJob))}</span>` : ''}`; }
 let rq = 0; function soon() { cancelAnimationFrame(rq); rq = requestAnimationFrame(render); }
+// Small screens show one side panel at a time under the 3D view; these buttons pick which (css: #work.pl = left panel).
+const PANES = {job: ['This job', 'All jobs'], parts: ['This part', 'All parts'], build: ['Can start now', 'Build stages']};
+const small = matchMedia('(max-width:820px), (max-height:500px) and (min-width:560px) and (max-width:1000px) and (orientation:landscape)');
+function setPane(p) {
+  $('#work').classList.toggle('pl', p === 'left');
+  $$('#panes button').forEach(b => { b.textContent = PANES[view]?.[b.dataset.pane === 'left' ? 1 : 0] || ''; b.setAttribute('aria-pressed', b.dataset.pane === p); });
+}
+function toTop() { if (small.matches) { scrollTo(0, 0); $('#right').scrollTop = 0; } }
+const keepY = {}; // scroll position of each page, so Back from a job returns to the same place in the list
 function setView(v, doRender = true) {
+  if (!$('#main').hidden) keepY[view] = scrollY;
   if (view === 'build' && v !== 'build') stopReplay();
   view = v; $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v || (v === 'job' && b.dataset.v === 'all')));
   const w = v === 'job' || v === 'parts' || v === 'build';
   $('#work').hidden = !w; $('#main').hidden = w; $('#playbar').hidden = v !== 'job'; $('#buildbar').hidden = v !== 'build'; $('#hud').hidden = v !== 'build';
-  $('#work').className = v; document.body.classList.toggle('w3d', w);
-  viewer && (viewer.active = w, requestAnimationFrame(() => viewer.resize()));
+  $('#work').className = v; document.body.classList.toggle('w3d', w); if (w) setPane(v === 'parts' && !curPart ? 'left' : 'right');
+  viewer && (viewer.active = w, viewer.resize()); // before anything is framed, so it fits the new shape
   if (!w || v === 'build') location.hash = v;
   if (doRender) {
     if (v === 'job') playJob(curJob || firstReady());
@@ -461,9 +473,14 @@ function bindRight() {}
 
 // ---------- events ----------
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-gone],[data-go-now],[data-t],[data-o],[data-go],[data-play],[data-part],[data-stp],[data-hold],[data-chip],[data-phase],[data-bb],nav button');
+  const t = e.target.closest('[data-gone],[data-go-now],[data-t],[data-o],[data-go],[data-play],[data-part],[data-stp],[data-hold],[data-chip],[data-phase],[data-bb],[data-pane],nav button');
   if (!t) return;
   if (t.matches('nav button')) { setView(t.dataset.v); scrollTo(0, 0); return; }
+  if (t.dataset.pane) {
+    setPane(t.dataset.pane); toTop();
+    if (t.dataset.pane === 'left') $('#left .ji.sel')?.scrollIntoView({block: 'center'});
+    return;
+  }
   if (t.dataset.t) {
     e.stopPropagation(); const id = t.dataset.t, j = BY[id], on = !isDone(id);
     if (on && (j.paused || j.cancel) && !t.dataset.sure) { t.dataset.sure = 1; t.textContent = '?'; banner(`${id} is ${j.cancel ? 'cancelled' : 'on hold'}: ${j.cancel || j.paused} Tap its square again to mark it done anyway.`); return; }
@@ -475,7 +492,7 @@ document.addEventListener('click', e => {
   if (t.hasAttribute('data-go-now')) { setView('now'); return; }
   if (t.dataset.hold) { filt = {chip: t.dataset.hold, q: '', ph: ''}; setView('all'); scrollTo(0, 0); return; }
   if (t.dataset.chip != null) { filt.chip = t.dataset.chip; render(); return; }
-  if (t.dataset.phase) { focusPhase(t.dataset.phase); return; }
+  if (t.dataset.phase) { focusPhase(t.dataset.phase); toTop(); return; }
   if (t.dataset.bb) { buildAction(t.dataset.bb, t); return; }
   if (t.dataset.stp != null) { viewer.seekStep(+t.dataset.stp); return; }
   if (t.dataset.play) { playJob(t.dataset.play); return; }
@@ -506,7 +523,7 @@ function hashRoute() {
   const h = decodeURIComponent(location.hash.slice(1)); const [v, arg] = h.split('/');
   if (v === 'job' && arg && BY[arg]) { if (arg !== curJob || view !== 'job') playJob(arg); }
   else if (v === 'parts') { if (arg && PARTS[arg]) { if (arg !== curPart || view !== 'parts') showPart(arg); } else if (view !== 'parts') setView('parts'); }
-  else if (['build', 'now', 'all', 'plan'].includes(v) && v !== view) setView(v);
+  else if (['build', 'now', 'all', 'plan'].includes(v) && v !== view) { setView(v); scrollTo(0, keepY[v] || 0); }
   else if (['welder', 'welds', 'waiting', 'dates', 'open'].includes(v)) { filt.chip = {welder: 'W', welds: 'WL', waiting: 'X', open: 'F', dates: ''}[v]; setView(v === 'dates' ? 'plan' : 'all'); }
 }
 
@@ -525,8 +542,8 @@ function topo() { const seen = new Set(); ORDER = []; const visit = id => { if (
     viewer.onStep = (i, sub, f) => viewerStepHook(i, sub, f);
     $('#loading').remove(); buildIntro();
     const c = $('#c'); let down = null;
-    c.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
-    c.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return; const o = viewer.pick(e); if (o && PARTS[o.userData.key]) showPart(o.userData.key); });
+    c.addEventListener('pointerdown', e => down = e.isPrimary ? [e.clientX, e.clientY] : null); // second finger = pinch, not a tap
+    c.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > (e.pointerType === 'touch' ? 10 : 4)) return; const o = viewer.pick(e); if (o && PARTS[o.userData.key]) showPart(o.userData.key); });
     c.addEventListener('pointermove', e => { if (e.buttons) return; const o = viewer.pick(e), tip = $('#tip'); if (!o) { tip.hidden = true; return; } const r = c.getBoundingClientRect(); tip.hidden = false; tip.style.left = (e.clientX - r.left + 12) + 'px'; tip.style.top = (e.clientY - r.top + 12) + 'px'; const k = o.userData.key; const bi = o.userData.bi, ij = INTROJOB[bi]; tip.innerHTML = `<b>${esc((/^[A-Z]{2}-\d/.test(k) ? k + ' · ' : '') + (PARTS[k]?.name || k))}</b>` + (view === 'build' && ij ? `<span>${bodyDone(bi) ? 'In place (' + esc(ij) + ' done)' : 'Goes on in ' + esc(ij) + ' · ' + esc(BY[ij].t)}</span>` : ''); });
     $('#pp').onclick = () => { viewer.playing = !viewer.playing; $('#pp').textContent = viewer.playing ? '❚❚' : '▶'; };
     $('#scrub').oninput = e => { viewer.playing = false; $('#pp').textContent = '▶'; viewer.seek(e.target.value / 1000); };

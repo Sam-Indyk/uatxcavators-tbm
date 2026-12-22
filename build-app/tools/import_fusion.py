@@ -9,13 +9,12 @@ Output: data/mesh.bin (int16 positions in 1/100 cm, then uint16 per-body indices
 `bodies` list of data/parts.json. Part cards and pins in parts.json are kept; new parts
 get cards from tools/cards.py.
 
-    python3 tools/import_fusion.py /path/to/export "Fusion SV-000 Rev I v6, Dec 20 2026"
+    python3 tools/import_fusion.py /path/to/export "Fusion SV-000 Rev I v22, Dec 22 2026"
 """
 import json, sys, re
 from pathlib import Path
 import numpy as np
 from cards import update_cards
-from front_ring import split_front_ring
 
 HERE = Path(__file__).resolve().parent.parent
 src, label = Path(sys.argv[1]), sys.argv[2]
@@ -32,22 +31,30 @@ RULES = [
     ('Front Ring', None, 'SH-107'), ('Skin Panel', None, 'SH-108'), ('Skin Screw - BHCS 1/4-20 x 1/2', None, 'SCREW-SKIN'), ('Skin Spacer', None, 'SH-121'),
     ('Jacking Pipe', None, 'PJ-101'), ('Thrust Plate', None, 'PJ-111'), ('Spigot Ring', None, 'PJ-112'), ('Saddle Ear', None, 'PJ-114'),
     ('Saddle Pin', None, 'PJ-115'), ('Saddle Block', None, 'PJ-113'), ('Pin Bolt - HHCS 1-1/4-7 x 5 Gr 5', None, 'BOLT-PIN'), ('Pin Washer - F436 1-1/4', None, 'BOLT-PIN'),
-    ('Cutterhead Bar', None, 'CH-101'), ('Mount Block', None, 'CH-103'), ('Wisdom Tooth Cutter', None, 'CUTTER'),
-    ('Head Bolt M10x60 SHCS 12.9', None, 'BOLT-HEAD'), ('Washer F436 1/2', None, 'BOLT-CUT'), ('Cutter Bolt 1/2-13 x 1.75', None, 'BOLT-CUT'),
-    ('Centre Wedge', None, 'CH-110'), ('Wedge Screw 1/2-13 x 1.5 FHCS', None, 'BOLT-WEDGE'), ('Paddle', None, 'CH-102'),
+    ('Cutterhead Bar', r'^CH-102', 'CH-102'), ('Cutterhead Bar', r'^CH-114', 'CH-114'), ('Cutterhead Bar', None, 'CH-101'), ('Mount Block', None, 'CH-103'),
+    ('Cutter Mount Plate (CH-115)', None, 'CH-115'), ('Cutter Gap Blocks (CH-116)', None, 'CH-116'), ('Wedge Spacer (CH-117)', None, 'CH-117'),
+    ('Cutter Bolt Nut 1/2-13', None, 'NUT-CUT'), ('Plate Bolts 7/16-14', None, 'BOLT-PLATE'), ('Wisdom Tooth Cutter', None, 'CUTTER'),
+    ('Head Bolt M10x60 SHCS 12.9', None, 'BOLT-HEAD'), ('Washer F436 1/2', None, 'BOLT-CUT'), ('Cutter Bolt 1/2-13 x 2', None, 'BOLT-CUT'),
+    ('Centre Wedge', None, 'CH-110'), ('Wedge Screw 1/2-13 x 2 FHCS', None, 'BOLT-WEDGE'),
     # Dec 20 no-lathe spindle and bearing seats
     ('Koyo 23228 front', None, 'KOYO-23228'), ('Koyo 23228 rear', None, 'KOYO-23228'), ('Koyo 29328N', None, 'KOYO-29328'),
+    ('SP-000', r'V-ring', 'SEAL-VRING'), ('SH-125', None, 'SEAL-COVER'), ('Jet tip', None, 'JET-TIP'),
     ('SP-000', r'^CH-106', 'CH-106'), ('SP-000', r'^CH-113', 'CH-113'), ('SP-000', r'^BR ', 'SP-BR'), ('SP-000', r'lip seal', 'SEAL-140'),
     ('SH-121 Spindle', r'^BX-A', 'SEAT-BOX'), ('SH-121 Spindle', r'^FS ', 'SEAT-FRONT'), ('SH-121 Spindle', r'^RS ', 'SEAT-REAR'),
     ('SH-121 Spindle', r'^BX-T1', 'THRUST-DISC'), ('SH-121 Spindle', r'^BX-T2', 'THRUST-PLUG'), ('SH-121 Spindle', r'^Box sleeve', 'BOX-SLEEVE'),
     ('SH-121 Spindle', r'^FR ', 'RETAINER-F'), ('SH-121 Spindle', r'^RC2', 'SEAL-LIP'), ('SH-121 Spindle', r'^RC ', 'SEAL-CAP'),
+    # Dec 22 direct drive and muck hose path (they sit in SV-000 itself)
+    ('DR-000', r'^(Hub|Chain)', 'COUPLING'), ('DR-000', r'^Bolt', 'BOLT-HUB'), ('DR-000', r'^(Plate|Bracket)', 'MOUNT'), ('DR-000', r'^Motor', 'MOTOR'),
+    ('MH-000', None, 'MUCK-HOSE'),
 ]
-# drawn in the SV-000 v6 export but dropped from Rev I (Daniel's arms have no struts)
-# and the breather flush port (Sam, Dec 22: the pipe's rear end is open, so it could never build pressure)
-DROP = [('Paddle', 'Strut'), ('Breather Flush Port - 1/2 NPT half coupling', '')]
+# bearings are modelled twice in the same place: keep the catalogue model, whose rings and rollers the jobs use
+SKIP = 'vendor STEP (3Dfindit'
 # copies of shell parts that the PJ master also carries (same place): keep the SH-000 ones
 DUP = [('PJ-000', 'Plate - Thrust Box Rear'), ('PJ-000', 'Socket Ring')]
 
+
+RING_NAMES = {'Layer 1a': 'Layer 1 front piece, 1/4 in', 'Layer 1b': 'Layer 1 rear piece, 1/4 in',
+              'Layer 2': 'Layer 2, 1/2 in', 'Layer 3': 'Layer 3, 1/2 in', 'Layer 4': 'Layer 4, 1/2 in'}
 
 meta = json.loads((src / 'all.json').read_text()); raw = (src / 'all.bin').read_bytes()
 
@@ -62,9 +69,11 @@ bodies, pos_all, idx_all, vo, io, miss = [], [], [], 0, 0, []
 for m in meta:
     if any(m['path'][0].startswith(a) and b in m['path'] for a, b in DUP):
         continue
-    if any(m['path'][-1] == c and m['n'].startswith(n) for c, n in DROP):
+    if any(SKIP in p for p in m['path']):
         continue
     k = key_for(m)
+    if k == 'SH-107':  # the jobs pick the front-ring pieces by these names
+        m['n'] = next(v for a, v in RING_NAMES.items() if m['n'].startswith(a))
     if not k: miss.append(' / '.join(m['path']) + ' :: ' + m['n']); continue
     b = raw[m['off']:m['off'] + m['len']]; nv, ni = np.frombuffer(b[:8], '<u4')
     co = np.frombuffer(b[8:8 + 12 * nv], '<f4').reshape(-1, 3); ix = np.frombuffer(b[8 + 12 * nv:], '<u4')
@@ -85,7 +94,6 @@ if miss:
 pos = np.concatenate(pos_all); idx = np.concatenate(idx_all)
 pj = HERE / 'data/parts.json'; P = json.loads(pj.read_text())
 P.update(bodies=bodies, posBytes=int(pos.nbytes), nVert=int(vo), nIdx=int(io), source=label)
-pos, idx = split_front_ring(P, pos, idx)
 (HERE / 'data/mesh.bin').write_bytes(pos.tobytes() + idx.tobytes())
 update_cards(P['parts'])
 pj.write_text(json.dumps(P, separators=(',', ':')))

@@ -15,8 +15,6 @@ ROOT = os.path.dirname(HERE)
 M = Model(os.path.join(ROOT, 'data/parts.json'), os.path.join(ROOT, 'data/mesh.bin'))
 # stand-ins for parts not in the CAD get the indices the web viewer gives them (after the CAD bodies)
 _n = len(M.bodies)
-for k in ['COUPLING', 'MOUNT', 'MOTOR']:
-    M.by_key[k] = [_n]; _n += 1
 M.by_key['CYL'] = list(range(_n, _n + 2 * len(M.d['pins'])))
 JOBS = json.load(open(os.path.join(ROOT, 'data/jobs.json')))['jobs']
 IN = 2.54
@@ -132,12 +130,14 @@ SEATS = 'RETAINER-F SEAT-FRONT SEAT-BOX THRUST-DISC THRUST-PLUG SEAT-REAR SEAL-L
 TBOX = 'SH-104 SH-117 SH-111 SH-114 SH-106'
 SOCK = 'SH-118'
 FRAME = 'SH-101 SH-105'
-HEAD = 'CH-101 CH-113 CH-102'
-MOUNTS = 'CH-103'
+HEAD = 'CH-101 CH-113 CH-102 CH-114'
+MOUNTS = 'CH-103 CH-115 CH-116 NUT-CUT BOLT-PLATE'
+PLATES = 'CH-103 CH-115 CH-116'  # the 2 bolt-on cutter plates
 RING = 'PJ-111 PJ-112 PJ-113 PJ-114'
 ROD = 'CH-106'
-ALLBOLTS = 'BOLT-HEAD BOLT-CUT BOLT-WEDGE'
-NOT_DRAWN = 'The new cutter mount plates (CH-115), gap blocks (CH-116) and trapped nuts are not in this 3D model yet; the slices are drawn in their old place, 1/2 in too far back.'
+ALLBOLTS = 'BOLT-HEAD BOLT-CUT BOLT-WEDGE BOLT-PLATE'
+WEDGE = 'CH-110 CH-117'
+SPIN = HEAD + ' ' + MOUNTS + ' ' + WEDGE + ' CUTTER SEAL-VRING ' + ALLBOLTS
 LF_NOTE = 'The launch frame (LF-200) is not in this 3D model.'
 
 def br_front(): return 'KOYO-23228~z<19'
@@ -188,9 +188,8 @@ HUB8 = [(2.0 * math.cos(a), 2.0 * math.sin(a)) for a in np.radians(np.arange(0, 
 HEAD12 = [(1.875 * math.cos(a), 1.875 * math.sin(a)) for a in np.radians(np.arange(0, 360, 30))]
 ROD_F = M.bbox(M.select('CH-106')[0])[0][2]
 WEDGE4 = [(2.85, 1.25), (2.85, -1.25), (-2.85, 1.25), (-2.85, -1.25)]
-# front seal cover screws in FR (cover itself is not drawn)
+# front seal cover screws in FR
 COVER6 = [(4.85 * math.cos(a), 4.85 * math.sin(a)) for a in np.radians(np.arange(0, 360, 60))]
-SEAL_NOTE = 'The seal cover and the V-ring are not in this 3D model yet.'
 # BX-T2 plug seam in the rear plate bore, and the seams of the BX-A rings
 plug_seam = [circle([0, 0, z], [0, 0, 1], 11.0, 48) for z in (M.bbox(M.select('SH-112')[0])[0][2], ZR)]
 _b = M.bbox(M.select('SEAT-BOX')[0])
@@ -200,14 +199,8 @@ seat_seams = [circle([0, 0, z], [0, 0, 1], 13.7, 48) for z in np.linspace(_z0, _
 rear_seams = [circle([0, 0, ZR + 1.27 * k], [0, 0, 1], 15.3, 60, 104, 332) for k in range(1, 7)]
 rear_stitch = [circle([0, 0, ZR + 1.27 * k], [0, 0, 1], 15.3, 8, a0, 19) for k in (4, 5, 6) for a0 in np.linspace(104, 417, 8)]
 rear_base = [circle([0, 0, ZR + 0.3], [0, 0, 1], 15.6, 60, 104, 332)]
-# motor-mount bracket welds (approximate: 4 tubes at the mount plate station)
-brk = []
-for i in M.select('SH-101:l2,4,6,8'):
-    c = M.centre(i); r = math.hypot(c[0], c[1]); u = -np.array([c[0], c[1], 0]) / r
-    p0 = np.array([c[0], c[1], 57.0]) + u * 2.6
-    brk.append(np.array([p0 + [0, 0, -2], p0 + [0, 0, 2]]))
 # hose routes from the motor back to the thrust box
-hoses = [np.array([[x, y, 68], [x * 1.4, y * 1.4, 75], [x * 1.6, y * 1.6, 92], [x * 1.6, y * 1.6, 110]]) for x, y in ((5, 5), (-5, 5), (0, -7))]
+hoses = [np.array([[x, 8.5, 62], [x * 2, 12.5, 72], [x * 2.4, 13.5, 92], [x * 2.4, 13.5, 110]]) for x in (3.5, -3.5)]
 
 # ================= jobs =================
 # S: setup (no CAD parts)
@@ -222,7 +215,7 @@ J('F02', 'SH-103 SH-112', [simple('clamp', 'SH-103 SH-112', label='Clamp set for
 J('F03', 'SEAT-BOX SH-118@Socket', [simple('fixture', 'SEAT-BOX SH-118@Socket', label='Plywood discs that centre the bearing seat and the socket ring')])
 J('F04', FRAME + ' SH-104', [simple('fixture', FRAME, label='Stand and spacers that hold the ring plates')], props=['table'])
 J('F05', HEAD, [simple('fixture', HEAD, label='Squaring fixture and wooden hub mandrel')])
-J('F06', 'CH-103', [simple('clamp', 'CH-103', label='Clamp that holds each 4-slice stack')], note=NOT_DRAWN)
+J('F06', 'CH-103', [simple('clamp', 'CH-103', label='Clamp that holds each 4-slice stack')])
 J('F07', 'SH-108', [simple('fixture', 'SH-108', label='R 10.0 in template for checking the skin roll')])
 # R: receiving and prep
 J('R01', LASER1, [simple('deliver', LASER1, label='SendCutSend pallet, 370 lb')])
@@ -239,7 +232,7 @@ J('R13', LASER1, [simple('inspect', LASER1, label='Feel both faces for leftover 
 J('R14', LASER1, [simple('wipe', LASER1, label='Acetone on both faces')])
 J('R15', 'SH-103', [hole_list(ring_bolts(FRONT12, ZF, 1), op='tap', dia=0.375 * IN, label='Tap 3/8-16, 12 holes')], view='front')
 J('R29', SEATS, [simple('count', SEATS, label='22 seat rings: count and mark'), simple('inspect', SEATS, label='Check for leftover burrs'), simple('measure', SEATS, label='Stack heights, try the bearing')], view='bench', note='BX-A is drawn as 3 rings of 1/2 in; the real parts are 6 rings of 1/4 in.')
-J('R31', 'RETAINER-F', [hole_list(ring_bolts(COVER6, ZF - 4.4, 1), op='drill', dia=0.201 * IN, label='6 x #7 drill'), hole_list(ring_bolts(COVER6, ZF - 4.4, 1), op='tap', dia=0.25 * IN, label='Tap 1/4-20')], note=SEAL_NOTE)
+J('R31', 'RETAINER-F', [hole_list(ring_bolts(COVER6, ZF - 4.4, 1), op='drill', dia=0.201 * IN, label='6 x #7 drill'), hole_list(ring_bolts(COVER6, ZF - 4.4, 1), op='tap', dia=0.25 * IN, label='Tap 1/4-20')])
 J('R27', 'SEAT-REAR SEAL-LIP SEAL-CAP', [edges('SEAT-REAR', label='Bevel the outside edges', t='deburr'), hole_list(ring_bolts(REAR8, ZR + 10.8, -1), op='drill', dia=0.53 * IN, label='Seal parts: open the 8 holes to 17/32')], view='rear')
 J('R28', 'SH-124', [simple('deliver', 'SH-124', label='1/4 in pipe nipple')])
 J('R17', 'SH-103 SH-112', [hole_list(ring_bolts(FRONT12, ZF, 1, 1.2), op='plug', dia=0.375 * IN, label='Front seat holes')])
@@ -253,13 +246,12 @@ J('R22', 'SH-103 SH-112', [scribe('SH-103 SH-112', 'SH-119 SH-116 ' + CORE, labe
 J('R23', TBOX + ' ' + SOCK, [grind('SH-104 SH-117', 'SH-111 SH-114 SH-106 SH-118@Socket', label='Strut footprints, band and gusset lines, socket circle'), grind('SH-114 SH-106', 'SH-104 SH-117', label='Welded edges')])
 J('R24', 'SH-104 SH-117', [scribe('SH-104 SH-117', 'SH-111 SH-114 SH-106', label='Lay out struts, bands, gussets')])
 # U: sub-welds
-JET_NOTE = 'The jet tips are not drawn in this 3D view yet.'
 NOZ = [M.centre(i) for i in M.select('SH-113')]
 noz_front = [(np.array([c[0], c[1], ZF]), np.array([0, 0, 1.0]), 0.75 * IN) for c in NOZ]
-J('R34', 'SH-113', [simple('deliver', 'SH-113', label='6 Sch 80 nipples, 4 hex plugs, tap and drill')], note=JET_NOTE)
-J('R35', 'SH-113', [simple('deliver', 'SH-113', label='Fan spray tips')], note=JET_NOTE)
-J('R33', 'SH-113', [saw('SH-113', label='Cut one threaded end off, 7-1/4 in left'), hole_list(noz_front, op='drill', dia=37 / 64 * IN, label='37/64 drill, 3/4 deep'), hole_list(noz_front, op='tap', dia=0.675 * IN, label='Tap 3/8-18 NPT'), grind('SH-113', 'SH-103 SH-112', label='Grind weld zones bright')], note=JET_NOTE)
-J('A27', 'SH-113 SH-103', [hole_list(noz_front, op='bolt', dia=0.675 * IN, label='Screw in 2 fan tips and 2 sweep plugs')], note=JET_NOTE, view='front')
+J('R34', 'SH-113', [simple('deliver', 'SH-113', label='6 Sch 80 nipples, 4 hex plugs, tap and drill')])
+J('R35', 'JET-TIP@Body', [simple('deliver', 'JET-TIP@Body', label='Fan spray tips')])
+J('R33', 'SH-113', [saw('SH-113', label='Cut one threaded end off, 7-1/4 in left'), hole_list(noz_front, op='drill', dia=37 / 64 * IN, label='37/64 drill, 3/4 deep'), hole_list(noz_front, op='tap', dia=0.675 * IN, label='Tap 3/8-18 NPT'), grind('SH-113', 'SH-103 SH-112', label='Grind weld zones bright')])
+J('A27', 'JET-TIP SH-113 SH-103', [fit('JET-TIP', [0, 0, -12], label='2 fan tips on top, 2 sweep plugs below'), hole_list(noz_front, op='bolt', dia=0.675 * IN, label='Screw in 2 fan tips and 2 sweep plugs')], view='front')
 J('U05', 'SH-109', [hole_list([(port_c - port_d * 3, port_d, 4.0)], dia=11 / 64 * IN, label='11/64 in jet hole at 45 deg (position approximate)')], props=['lateral'])
 J('U06', 'SH-109', [wpath([circle(port_c, port_d, 1.15, 30)], label='Seal-weld the lateral all round')], props=['lateral'])
 J('U07', 'SH-109', [simple('inspect', 'SH-109', ref=['U06'], label='Wire-brush, fillet gauge, pinholes')], props=['lateral'])
@@ -321,22 +313,22 @@ J('T15', TBOX + ' ' + SOCK, [simple('inspect', TBOX + ' ' + SOCK, ref=['T03', 'T
 B2 = HEAD + ' ' + SEATS + ' PJ-112'
 J('C01', B2, [simple('deliver', B2, label='SK637269: cutterhead, seat rings, spigot')])
 J('C02', HEAD, [simple('decide', HEAD, label='Weld sizes approved Dec 21')])
-J('C18', 'BOLT-CUT BOLT-WEDGE', [simple('deliver', 'BOLT-CUT BOLT-WEDGE', label='Nuts, cutter screws, 7/16 bolts, wedge screws')])
-J('C20', 'CH-103', [simple('deliver', 'CH-103', label='1/2 x 3/4 flat bar for the gap blocks')], note=NOT_DRAWN)
+J('C18', 'NUT-CUT BOLT-CUT BOLT-PLATE BOLT-WEDGE', [simple('deliver', 'NUT-CUT BOLT-CUT BOLT-PLATE BOLT-WEDGE', label='Nuts, cutter screws, 7/16 bolts, wedge screws')])
+J('C20', 'CH-116', [simple('deliver', 'CH-116', label='1/2 x 3/4 flat bar for the gap blocks')])
 J('C03', HEAD, [simple('mark', HEAD, label='Mark lam1 / lam2 / lam3 and the rest'), edges(HEAD, label='Check for burrs, grind weld zones')])
 J('C04', 'CH-101', [simple('laminate', 'CH-101', label='lam1 front, lam2, lam3 rear; pin the holes; clamp every 4 in')])
 J('C05', 'CH-101', [wpath(seams, label='Both layer seams, 5/16 V, all round, alternating sides')], view='head')
 J('C06', 'CH-113', [simple('laminate', 'CH-113', label='10 rings on the wooden mandrel'), fit('CH-113', [0, 0, 12])], view='head')
 J('C07', 'CH-113 CH-101', [wpath(hub_seams, label='9 ring seams, 3/16 V, flush'), weld('CH-113', 'CH-101', label='Hub to bar: 1/4 groove outside, 1/4 fillet in front')], view='head')
-J('C08', 'CH-102', [fit('CH-102', [0, 0, 15], label='4 paddle plates on F5, gussets later')], note='The gussets (CH-114) are not drawn.', view='head')
-J('C09', 'CH-102 CH-101 CH-113', [weld('CH-102', 'CH-101', label='Paddles to bar, 1/4 groove both sides, then gussets 5/16 groove'), weld('CH-102', 'CH-113', label='Paddles to hub 1/4 groove, gussets to hub 1/2 fillet', tol=0.6)], note='The gussets (CH-114) are not drawn.', view='head')
-J('C19', 'CH-103', [simple('fixture', 'CH-103', label='Saw and slot 8 gap blocks at 27 deg')], note=NOT_DRAWN)
-J('C10', 'CH-103', [simple('laminate', 'CH-103', label='8 slices + 4 gap blocks per plate in F6'), fit('CH-103', [0, 0, -10])], note=NOT_DRAWN, view='headfront')
-J('C11', 'CH-103', [weld('CH-103', 'CH-101', label='Gaps: 1.1 in away from the nut slot; plate ends: 4 in groove')], note=NOT_DRAWN, view='headfront')
-J('C21', 'CH-103 CUTTER', [simple('inspect', 'CH-103', ref=['C11'], label='Plate flat, nuts and cutter bolts fit')], note=NOT_DRAWN, view='headfront')
+J('C08', 'CH-102', [fit('CH-102', [0, 0, 15], label='4 paddle plates on F5, gussets later')], view='head')
+J('C09', 'CH-102 CH-114 CH-101 CH-113', [weld('CH-102', 'CH-101', label='Paddles to bar, 1/4 groove both sides'), weld('CH-102', 'CH-113', label='Paddles to hub, 1/4 groove', tol=0.6), fit('CH-114', [0, 0, 15], label='4 gussets'), weld('CH-114', 'CH-101 CH-102 CH-113', label='Gussets: 5/16 groove to bar, 1/4 fillet to paddle, 1/2 fillet to hub', tol=0.6)], view='head')
+J('C19', 'CH-116', [simple('fixture', 'CH-116', label='Saw and slot 8 gap blocks at 27 deg')])
+J('C10', PLATES, [simple('laminate', 'CH-103', label='8 slices + 4 gap blocks per plate in F6'), fit('CH-103 CH-116', [0, 0, -10])], view='headfront')
+J('C11', PLATES, [weld('CH-103', 'CH-115', label='Gaps: 1.1 in away from the nut slot; plate ends: 4 in groove')], view='headfront')
+J('C21', PLATES + ' CUTTER NUT-CUT', [simple('inspect', PLATES, ref=['C11'], label='Plate flat, nuts and cutter bolts fit')], view='headfront')
 J('C14', HEAD, [simple('inspect', HEAD, ref=['C05', 'C07', 'C09'], label='Inspect'), simple('measure', 'CH-101', label='Straightedge inside the hub')])
 J('C16', 'CH-101', [hole_list(ring_bolts(WEDGE4, zmin, 1, 3.0), op='tap', dia=0.5 * IN, label='Chase 27/64, tap 1/2-13, about 1 in deep')], view='headfront')
-J('C22', 'CH-103 CH-101', [fit('CH-103', [0, 0, -12], label='Nuts in the pockets, plates on, 8 x 7/16 bolts')], note=NOT_DRAWN, view='headfront')
+J('C22', MOUNTS + ' CH-101', [fit('NUT-CUT', [0, 0, -12], label='Nuts in the pockets'), fit(PLATES, [0, 0, -12], label='Plates on'), bolts('BOLT-PLATE@bolt', label='8 x 7/16-14 x 2-1/2')], view='headfront')
 J('C17', 'CUTTER', [simple('spray', 'CUTTER', label='Anti-stick coating')])
 # J: spindle rod
 J('J11', ROD, [simple('deliver', ROD, label='140 mm chrome rod, 17 in, ~115 lb')])
@@ -362,7 +354,7 @@ J('M14', FRAME, [simple('inspect', FRAME, ref=['M09', 'M10', 'M11', 'M12', 'M13'
 J('M15', 'SEAT-BOX', [simple('bore', 'SEAT-BOX', label='Try the bearing in the seat again')], view='front')
 # A: spindle and head
 J('A18', 'SEAL-140 RETAINER-F SEAL-CAP', [simple('deliver', 'SEAL-140 RETAINER-F SEAL-CAP', label='Rear seal, Loctite 641 + 660, seat bolts')])
-J('A25', 'RETAINER-F', [simple('deliver', 'RETAINER-F', label='Seal cover, 2 V-rings, RTV')], note=SEAL_NOTE)
+J('A25', 'SEAL-COVER SEAL-VRING', [simple('deliver', 'SEAL-COVER SEAL-VRING', label='Seal cover, 2 V-rings, RTV')])
 J('A19', 'BRE-DUCK', [simple('deliver', 'BRE-DUCK', label='Duckbill valve')])
 J('A01', ROD + ' ' + SEATS, [simple('wipe', ROD + ' ' + SEATS, label='Solvent + lint-free rags (not the bearings)')], view='bench')
 J('A02', 'SEAT-FRONT RETAINER-F ' + br_front(), [simple('dial', ROD, label='Dry stack: end play 0.004 to 0.008 in'), simple('shimstack', 'RETAINER-F', label='Shims under the front retainer')], view='front')
@@ -372,20 +364,20 @@ J('A22', 'KOYO-29328 ' + br_front(), [simple('grease', 'KOYO-29328 ' + br_front(
 J('A09', ROD + ' SP-BR KOYO-29328 ' + br_front(), [fit(ROD + ' SP-BR KOYO-29328 ' + br_front(), [0, 0, -60], label='Lower into the box from the front')], view='front')
 J('A23', 'SEAT-FRONT RETAINER-F', [fit('SEAT-FRONT', [0, 0, -30]), fit('RETAINER-F', [0, 0, -30], label='Shims, then the retainer'), hole_list(ring_bolts(FRONT12, ZF - 4.4, 1), op='bolt', dia=0.375 * IN, label='12 x 3/8-16 x 2-1/4')], view='front')
 J('A12', ROD, [simple('dial', ROD, label='End play with a dial indicator')], view='front')
-J('A26', 'RETAINER-F ' + br_front(), [simple('grease', br_front(), label='Pack grease in front of the bearing'), hole_list(ring_bolts(COVER6, ZF - 4.4, 1), op='bolt', dia=0.25 * IN, label='6 x 1/4-20, cut to 3/8 in')], note=SEAL_NOTE, view='front')
+J('A26', 'SEAL-COVER ' + br_front(), [simple('grease', br_front(), label='Pack grease in front of the bearing'), fit('SEAL-COVER', [0, 0, -30], label='Seal cover on a bead of RTV'), hole_list(ring_bolts(COVER6, ZF - 4.4, 1), op='bolt', dia=0.25 * IN, label='6 x 1/4-20, cut to 3/8 in')], view='front')
 J('A24', 'SEAL-LIP SEAL-CAP SEAL-140 ' + br_rear(), [fit(br_rear(), [0, 0, 25], label='Rear bearing, free to float'), fit('SEAL-LIP SEAL-CAP SEAL-140', [0, 0, 25], label='Lip ring, cap and seal'), hole_list(ring_bolts(REAR8, ZR + 10.8, -1), op='bolt', dia=0.5 * IN, label='8 x 1/2-13 x 1-3/4')], view='rear')
 J('A14', 'BRE-DUCK', [fit('BRE-DUCK', [0, 0, 15])], view='rear')
-J('A15', HEAD + ' ' + MOUNTS + ' BOLT-HEAD', [fit(HEAD + ' ' + MOUNTS, [0, 0, -40]), bolts('BOLT-HEAD', label='12 x M10 x 60, blue threadlocker, star pattern')], note='The V-ring on the hub is not in this 3D model yet.', view='headfront')
-J('A16', 'CH-110 BOLT-WEDGE', [fit('CH-110', [0, 0, -15], label='Spacer CH-117, then the wedge'), bolts('BOLT-WEDGE', label='4 x 1/2-13 x 2 flat heads')], note='The 1/2 in spacer CH-117 is not drawn.', view='headfront')
-J('A17', 'CUTTER BOLT-CUT', [fit('CUTTER', [0, 0, -12]), bolts('BOLT-CUT', label='8 cutter screws into the trapped nuts, anti-seize')], note=NOT_DRAWN, view='headfront')
+J('A15', HEAD + ' ' + MOUNTS + ' SEAL-VRING BOLT-HEAD', [fit('SEAL-VRING', [0, 0, 15], label='V-ring onto the hub'), fit(HEAD + ' SEAL-VRING ' + MOUNTS, [0, 0, -40]), bolts('BOLT-HEAD', label='12 x M10 x 60, blue threadlocker, star pattern')], view='headfront')
+J('A16', WEDGE + ' BOLT-WEDGE', [fit('CH-117', [0, 0, -15], label='Spacer CH-117'), fit('CH-110', [0, 0, -15], label='Wedge'), bolts('BOLT-WEDGE', label='4 x 1/2-13 x 2 flat heads')], view='headfront')
+J('A17', 'CUTTER BOLT-CUT', [fit('CUTTER', [0, 0, -12]), bolts('BOLT-CUT', label='8 cutter screws into the trapped nuts, anti-seize')], view='headfront')
 # D: drive bay
 J('D01', 'MOTOR COUPLING', [simple('decide', 'MOTOR COUPLING', label='Coupling on hold, motor flange paused')])
 J('D02', 'MOUNT', [simple('decide', 'MOUNT', label='Design the mount plate + brackets')])
-J('D03', 'MOUNT', [simple('fixture', 'MOUNT', label='Cut and prep 4 angle brackets (not in CAD)')])
-J('D04', 'SH-101:l2,4,6,8', [wpath(brk, label='Brackets to the tubes (positions approximate)')], view='frame')
-J('D05', 'COUPLING MOUNT MOTOR', [fit('COUPLING', [0, 0, 20]), fit('MOUNT', [0, 0, 25]), fit('MOTOR', [0, 0, 35])], view='rear')
+J('D03', 'MOUNT@Bracket', [simple('fixture', 'MOUNT@Bracket', label='Cut and prep 4 angle brackets')])
+J('D04', 'MOUNT@Bracket SH-101:l1,3,5,7 SH-101:l2,4,6,8', [weld('MOUNT@Bracket', 'SH-101', label='4 brackets to the tubes')], view='frame')
+J('D05', 'COUPLING BOLT-HUB MOUNT MOTOR', [fit('COUPLING@spindle BOLT-HUB', [0, 0, 20], label='Hub on the rod face, 8 x 1/2-13'), fit('MOUNT@Plate', [0, 0, 25], label='Mount plate'), fit('COUPLING@motor MOTOR', [0, 0, 35], label='Motor with its hub')], view='rear')
 J('D06', 'MOTOR', [simple('deliver', 'MOTOR', label='Hoses, fittings, HPU power')])
-J('D07', 'MOTOR SH-113', [dict(t='hose', paths=paths_out(hoses), label='Motor hoses, water and pressure lines')], view='rear')
+J('D07', 'MUCK-HOSE MOTOR SH-113', [fit('MUCK-HOSE', [0, 0, 30], label='3 in muck hose through the ring notches'), dict(t='hose', paths=paths_out(hoses), label='Motor hoses, water and pressure lines (routes approximate)')], view='rear')
 # Z: close the shell
 J('Z02', 'SH-107', [edges('SH-107', label='Grind the inside step corners'), fit('SH-107@4,', [0, 0, -8], label='Smallest hole at the rear')] + [fit('SH-107@' + s, [0, 0, -20], label=t) for s, t in (('3,', 'Next 1/2 in ring'), ('2,', 'Next 1/2 in ring'), ('rear', 'First 1/4 in ring'), ('front', 'Second 1/4 in ring, line up the outsides, clamp'))])
 def ring_stitches(seams, per=8, L=1.0 * IN):
@@ -426,11 +418,11 @@ J('L09', 'CYL', [simple('fixture', 'CYL', label='Frame bolted up, cylinders pinn
 # X: dry tests
 J('X01', 'CYL', [simple('deliver', 'CYL', label='Thrust cylinders, plumbed')])
 J('X02', ALLBOLTS, [bolts(ALLBOLTS, tool='torque', label='Torque and paint-mark every bolt')])
-J('X03', HEAD + ' CUTTER CH-110', [simple('spin', HEAD + ' CH-103 CUTTER CH-110 BOLT-CUT BOLT-WEDGE BOLT-HEAD', label='Spin test')], view='headfront')
+J('X03', HEAD + ' CUTTER CH-110', [simple('spin', SPIN, label='Spin test')], view='headfront')
 J('X04', 'CYL PJ-101', [simple('thrust', 'CYL', label='Dead-head at the 1,700 psi relief')])
-J('X05', HEAD + ' CUTTER', [simple('spin', HEAD + ' CH-103 CUTTER CH-110 BOLT-CUT BOLT-WEDGE BOLT-HEAD', label='Torque reaction', stall=True)], view='headfront')
+J('X05', HEAD + ' CUTTER', [simple('spin', SPIN, label='Torque reaction', stall=True)], view='headfront')
 J('X06', 'SH-113 SH-109', [simple('flow', 'SH-113', label='Conditioning water out of the nozzles')], view='headfront')
-J('X07', HEAD + ' CUTTER', [simple('spin', HEAD + ' CH-103 CUTTER CH-110 BOLT-CUT BOLT-WEDGE BOLT-HEAD', label='E-stop: head stops', estop=True)], view='headfront')
+J('X07', HEAD + ' CUTTER', [simple('spin', SPIN, label='E-stop: head stops', estop=True)], view='headfront')
 J('X08', BOX + ' ' + TBOX + ' ' + FRAME, [simple('inspect', BOX + ' ' + TBOX + ' ' + FRAME, ref=['B13', 'B15', 'T08', 'M09', 'M13'], label='Re-inspect welds'), simple('dial', ROD, label='Re-check the end play')])
 # P: jacking pipes
 J('P01', 'PJ-101@Pin', [edges('PJ-101@Pin', label='Deburr, mark the pipe side, 56 blocks')])

@@ -478,7 +478,7 @@ job("J17","J","H","Clean the rod and dry-fit every ring and bearing", hrs=1.5, p
 # ---------------- M: shell frame ----------------
 job("M01","M","H","Notch intermediate ring plate 1 at 6 o'clock (approved deviation)", hrs=1, ppl=1, dep=["R03","S10"],
     steps=["On SH-105 ring 1 (the one at Z 18.23, nearest the bulkhead): plasma a Ø3.75 in hole centred at (0, -6.92) in (straight below the centre), merged into the centre hole, out to about r 8.8 in. It clears the tubes by about 0.2 in. This lets the 3 in muck hose through.","Grind the cut edge smooth (the hose rubs on it)."],
-    flag="Sam approved this notch Dec 17. Not in the CAD yet.")
+    flag="Sam approved this notch Dec 17.")
 job("M02","M","X","Ring 2 notch size decided (waits on the motor mount design)", dep=["D02"],
     flag="Ring 2 (Z 24.94) notch depends on where the motor and mount end up. No date.")
 job("M03","M","H","Notch intermediate ring plate 2 (size from M02)", hrs=1, ppl=1, dep=["M02","S10"],

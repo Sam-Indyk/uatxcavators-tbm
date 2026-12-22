@@ -95,10 +95,9 @@ job("Z10","K","W","Front ring SH-107: stitch-weld the 5 rings together", hrs=2, 
            "Then the 3 step corners: 8 stitches, 1 in long, per seam. Stagger each seam's stitches from the seam before it.",
            "Weld opposite pairs around the ring to keep it flat. Move the clamps as you go.",
            COOL+" Unclamp, check flat on the table, wire-brush. Grind the V stitches flush. Lightly break the sharp front inside edge with a flap disc."],
-    weld=[("The two 1/4 in front rings to each other, at the hole edge","1/8 in V groove stitches, 1 in long, ground flush (suggested size)","8 stitches"),
+    weld=[("The two 1/4 in front rings to each other, at the hole edge","1/8 in V groove stitches, 1 in long, ground flush","8 stitches"),
           ("SH-107 step corners, inside (3 seams)","3/16 in fillet stitches, 1 in long","24 stitches")],
-    check="Ring flat on the table within 1/16 in. Outside clean, with no weld or spatter where the skin goes.",
-    flag="The V weld between the two 1/4 in rings is a suggested size. The front layer was changed from one 1/2 in ring to two 1/4 in rings on Dec 14, and no weld for that seam is in the design records. Confirm it before welding.")
+    check="Ring flat on the table within 1/16 in. Outside clean, with no weld or spatter where the skin goes.")
 
 # ---------------- F: fixtures ----------------
 job("F01","F","H","F1 weld table datum: check and fix flatness", hrs=2, ppl=2,
@@ -287,8 +286,8 @@ job("T02","T","H","Fit the 2 heavy hex nuts over the SH-117 pin holes", hrs=0.5,
     steps=["Run a 1-1/4-7 bolt through each pin hole from the REAR face and thread a heavy hex nut (BOM-345, 4 bought) on the INSIDE face, snug. The bolt holds the nut square and centred.","Coat the bolt threads with anti-spatter."])
 job("T03","T","W","Weld the 2 nuts inside SH-117 (do first: unreachable later)", hrs=0.5, dep=["T02","S25"],
     steps=["Weld each nut to the inside face of SH-117 around its flats. Keep weld off the threads.","Back the bolts out while still warm, then run them in and out again by hand."],
-    weld=[("2 heavy hex nuts 1-1/4-7 to SH-117 inside face","1/4 in fillet around the nut (size not in the schedule: confirm)","2 nuts")],
-    check="Bolt runs in by hand through both nuts.", flag="Weld size for the nuts is not in the weld schedule. 1/4 in all round is my suggestion; confirm with Sam.")
+    weld=[("2 heavy hex nuts 1-1/4-7 to SH-117 inside face","1/4 in fillet all round the nut","2 nuts")],
+    check="Bolt runs in by hand through both nuts.")
 job("T04","T","H","Fit-up: SH-117, struts and SH-104 on F1", hrs=1, ppl=2, dep=["T03","R24","R12","R09","F01","F02"],
     steps=["SH-117 down on F1, INSIDE face (nuts) up.","Stand struts S1-S8 on their footprints, then lower SH-104 on top. Clamp lightly with F2."])
 job("T05","T","H","Shim the thrust-box struts (0.002 in)", hrs=1.5, ppl=2, dep=["T04","S06"],

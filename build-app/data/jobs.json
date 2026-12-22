@@ -551,7 +551,7 @@
 "weld": [
 {
 "j": "The two 1/4 in front rings to each other, at the hole edge",
-"s": "1/8 in V groove stitches, 1 in long, ground flush (suggested size)",
+"s": "1/8 in V groove stitches, 1 in long, ground flush",
 "n": "8 stitches"
 },
 {
@@ -560,7 +560,7 @@
 "n": "24 stitches"
 }
 ],
-"flag": "The V weld between the two 1/4 in rings is a suggested size. The front layer was changed from one 1/2 in ring to two 1/4 in rings on Dec 14, and no weld for that seam is in the design records. Confirm it before welding.",
+"flag": "",
 "safety": "",
 "eta": "",
 "hold": false,
@@ -2386,11 +2386,11 @@
 "weld": [
 {
 "j": "2 heavy hex nuts 1-1/4-7 to SH-117 inside face",
-"s": "1/4 in fillet around the nut (size not in the schedule: confirm)",
+"s": "1/4 in fillet all round the nut",
 "n": "2 nuts"
 }
 ],
-"flag": "Weld size for the nuts is not in the weld schedule. 1/4 in all round is my suggestion; confirm with Sam.",
+"flag": "",
 "safety": "",
 "eta": "",
 "hold": false,

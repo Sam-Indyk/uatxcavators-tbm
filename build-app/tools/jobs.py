@@ -150,7 +150,7 @@ job("R15","R","H","Tap the 12 front seat holes in SH-103 (3/8-16)", hrs=2, ppl=1
     steps=["These 12 holes on the Ø280 mm circle now hold the front bearing seat rings (FR and FS).","First measure one hole. If it is 5/16 in (0.3125, the tap drill) tap it. If it is bigger or missing, STOP and tell Sam.","Put SH-103 flat on the drill press table. Use the press as a tap guide: tap in the chuck, chuck loose, turn by hand with tapping oil so every thread is square to the face.","Blow out chips. Thread a bolt into each to check."],
     check="All 12 accept a 3/8-16 bolt by hand.")
 job("R29","R","H","Receive and prep the bearing seat rings (SH-121)", hrs=2.5, ppl=2, dep=["C01","S05"],
-    steps=["22 pieces: FR x1, FS x3, BX-A x6, BX-T1 x1, BX-T2 x1, RS x7, RC2 x1, RC x1, BR x1. Paint-marker the code on each.","Deburr every edge, including the bores. Do not enlarge the 250.15 mm bores: they are the bearing seats. Wipe with acetone.","Stack each set and caliper the height at 4 places: FS x3 (nominal 1.500 in), BX-A x6 (1.500), RS x7 (3.500). Write the real heights down: they set the sleeve length and the end-play shim.","Try a 23228 bearing outer ring in FS, BX-A and RS."],
+    steps=["22 pieces: FR x1, FS x3, BX-A x6, BX-T1 x1, BX-T2 x1, RS x7, RC2 x1, RC x1, BR x1. Paint-marker the code on each.","BX-T1: grind a 3/16 in x 45 deg corner off ONE outer edge, all the way round, and mark that face REAR. It has to clear the weld inside the sleeve.","Deburr every edge, including the bores. Do not enlarge the 250.15 mm bores: they are the bearing seats. Wipe with acetone.","Stack each set and caliper the height at 4 places: FS x3 (nominal 1.500 in), BX-A x6 (1.500), RS x7 (3.500). Write the real heights down: they set the sleeve length and the end-play shim.","Try a 23228 bearing outer ring in FS, BX-A and RS."],
     check="The bearing outer ring slides into every seat ring by hand. A ring that is tight gets its laser burr filed, nothing more.")
 job("R27","R","H","Drill and tap the 8 new rear seat holes in SH-112 (3/8-16)", hrs=2.5, ppl=2, dep=["R14","R29","S09"],
     steps=["Use one RS seat ring as the drill template: it already has the 8 holes on the 11.0 in circle, with one moved to 285 degrees. Do not lay the holes out from the drawing.","Centre the ring on the SH-112 bore, on the REAR face, with its notch at the outtake hole (6 o'clock). Clamp.","Spot through the ring with a 3/8 in bit, take the ring off, drill 5/16 in through the plate, tap 3/8-16 with the drill press as the guide.","The 8 old 1/4-20 cover holes stay unused."],
@@ -162,13 +162,14 @@ job("R28","R","X","1/4 in pipe nipple for the pressure port (BOM-359)", eta="202
 job("R18","R","H","Cut and prep the stubs", hrs=2, ppl=1, dep=["R05","S05"],
     steps=["Saw 4 nozzle stubs SH-113 from 1/2 NPS at 7.10 in and the breather SH-122 from 2 NPS at 10.10 in (skip if already cut).","The pressure-port stub SH-124 (1/4 NPS, 7.10 in) is cut the same way when its pipe arrives (R28). It is only needed at B16.","Outtake SH-109: use the 3 NPS piece cut to 10-1/8 in. Leave it long; it is trimmed at fit-up.","Deburr ID and OD. "+GRIND+" On each stub grind a band where it passes through each plate."])
 job("R20","R","H","Grind weld zones on the bulkhead box plates and ribs", hrs=2, ppl=2, dep=["R14","S05"],
-    steps=[GRIND,"SH-103 and SH-112: 8 strut footprints, 16 rib lines, a 1 in band around the sleeve and seat-ring position, the SH-112 bore edge (for BX-T2), and around each stub hole.","SH-116 ribs x16: the 3 edges that get welded (laser oxide on the edges must come off)."])
+    steps=[GRIND,"SH-103 and SH-112: 8 strut footprints, 16 rib lines, a 1 in band around the sleeve and seat-ring position, the SH-112 bore edge (for BX-T2), and around each stub hole.","SH-116 ribs x16: the 3 edges that get welded (laser oxide on the edges must come off).","Ribs: cut a 3/8 in x 45 deg corner off the inner REAR corner of each one, so it clears the sleeve weld (B25). Mark that end REAR."])
 job("R26","R","H","Cut the box sleeve to length", hrs=2, ppl=2, dep=["R06","R09","R29"],
     steps=["Length = longest bulkhead strut (R09) minus the measured height of the 6 BX-A rings (R29). Nominal 4.65 - 1.50 = 3.150 in.","Mark the cut with a pipe wrap or a band clamp as a guide. Band saw it just long, then flap-disc down to the line. The pipe is 5 in long, so there is one spare try if the first cut is near one end.","Check it on the flat table, with the BX-A rings stacked on it, against the longest strut."],
     check="Sleeve plus the 6 BX-A rings within 0.010 in of the longest strut at 4 places. The rest is shimmed (B03).",
     flag="The 0.010 in target is a suggestion. The drawings only give the 3.150 in length.")
-job("R21","R","H","Grind weld zones on the box sleeve and the BX-A rings", hrs=0.5, ppl=1, dep=["R26","S05"],
-    steps=["Grind the sleeve OD bright 1 in back from each end. Grind the OD edge of the 6 BX-A rings bright.","Keep grit and spatter off the BX-A bores."])
+job("R21","R","H","Bevel the sleeve and grind the weld edges on the BX-A rings", hrs=1.5, ppl=1, dep=["R26","S05"],
+    steps=["Sleeve, REAR end: grind a 45 deg bevel from the OUTSIDE through the wall, leaving about 1/16 in of flat at the inside edge. Mark it REAR. The length must not change.","Grind the sleeve bright 1 in back from each end, and 1 in up the inside at the rear end.","The 6 BX-A rings and the sleeve's front end: grind a small bevel on the outside edges so each seam makes a V 1/8 in deep.","Keep grit and spatter off the BX-A bores."],
+    check="Sleeve length still right at 4 places; it stands square on the flat table.", flag="The 1/16 in flat is a shop suggestion, not from the stress check.")
 job("R22","R","H","Lay out the strut and rib positions on both bulkhead plates", hrs=1.5, ppl=2, dep=["R20"],
     steps=[CLOCK,"Use the breather hole (12 o'clock) and outtake hole (6 o'clock) as the clock reference on each plate.","Scribe each 2 x 2 in strut footprint centred on R 8.864 in on its tube line, and the paired rib lines either side of each tube line from R 5.43 to R 7.75 in. Centre-punch the corners.","Do the SAME layout on both plates and check the two match by laying one on the other (front faces out)."])
 job("R23","R","H","Grind weld zones on the thrust box parts", hrs=2, ppl=2, dep=["R14","S05"],
@@ -191,20 +192,35 @@ job("U06","U","W","Seal-weld the intake-jet lateral to the outtake stub", hrs=0.
 job("U07","U","H","Inspect the sub-welds", hrs=0.3, ppl=1, dep=["U02","U06"], hold=True,
     steps=["Wire-brush, fillet-gauge each weld, look for pinholes or cracks. Grind out and re-weld any pinhole (these are water barriers)."])
 
+job("R30","R","X","Shim ring for the thrust disc received (SendCutSend)", eta="2026-12-31",
+    steps=["Steel ring, 8.75 in inside x 9.25 in outside, 0.074 in cold rolled sheet. It sits between BX-T1 and the rear plate so the thrust goes straight into the plate.","Measure the real struts (R09) BEFORE ordering: ring thickness must be less than the longest strut minus 4.567 in (nominal 0.083 in). If the struts are short, order a thinner sheet.","Caliper the ring when it arrives. Steel shim stock (BOM-240) makes up the rest."],
+    flag="Not bought yet. Dec 31 is an assumed date.")
+
 # ---------------- B: bulkhead box ----------------
-job("B21","B","X","Box weld sizes and the thrust plug check confirmed by Sam", eta="2026-12-28",
-    steps=["Three joints are not in the weld schedule: BX-T2 plug to SH-112 (the drawing only says full penetration), the seams between the 6 BX-A rings and the sleeve, and BX-A to the front plate.","BX-T2 carries the full thrust into the rear plate. It was sized by a rough hand calculation only, so check it before it is welded."],
-    flag="Needs Sam. Dec 28 is an assumed date. The box cannot start without it.")
-job("B22","B","H","Fit the thrust plug BX-T2 in the rear plate bore", hrs=1, ppl=1, dep=["R29","R20","R17","F01"],
-    steps=["SH-112 on F1, REAR face down. BX-T2 (219.6 mm outside) drops into the 220 mm bore.","It must stand 0.083 in proud on the INSIDE (front) face, because the thrust disc BX-T1 bears on it. Set it on 0.083 in shims.","Centre it with even gaps (about 0.008 in all round)."],
-    check="0.083 in proud at 4 places within 0.005 in, and flat to the plate.", flag="The 0.005 in tolerance is a suggestion.")
+job("B21","B","X","Box weld sizes and the thrust plug check confirmed by Sam", eta="2026-12-21",
+    steps=["Approved by Sam Dec 21, 2026. Numbers: Google Doc 'Bulkhead box welds and thrust plug check (B21)' in the Drive.","Plug to rear plate: 3/16 in deep groove, both faces, plug flush (B22, B23).","Sleeve to rear plate: full penetration + 1/4 in fillet outside + 3/16 in inside, on the bench (B24, B25).","BX-A seams: 1/8 in groove, ground flush (B26). BX-A to the front plate: 1/4 in fillet on the outside (B15).","A shim ring under BX-T1 carries the thrust into the rear plate (R30, A20)."])
+job("B22","B","H","Fit the thrust plug BX-T2 flush in the rear plate bore", hrs=1.5, ppl=1, dep=["R29","R20","R17","F01"],
+    steps=["Grind a 45 deg bevel 3/16 in deep on both edges of the plug and both edges of the SH-112 bore, so each face makes a V 3/16 in deep.","SH-112 flat on F1, REAR face down. BX-T2 (219.6 mm outside) drops into the 220 mm bore and sits FLUSH with the plate on both faces. It no longer stands 0.083 in proud.","Centre it with even gaps (about 0.008 in all round)."],
+    check="Flush on both faces at 4 places. It must never stand proud on the front face.")
 job("B23","B","W","Weld the thrust plug BX-T2 into the rear plate", hrs=1.5, dep=["B22","B21","S25"],
-    steps=["Tack at 4 places. Check the 0.083 in again.","Weld both faces in short, opposite runs so the plate stays flat. Grind the front-face weld below the face of the plug so BX-T1 sits on the plug, not on weld.",COOL],
-    weld=[("BX-T2 plug to SH-112 bore","Full penetration per the drawing; prep and size per B21","1 ring joint, both faces")],
-    check="Plug still 0.083 in proud. Straightedge across the plate: no gap over 1/32 in.")
-job("B01","B","H","Fit-up: rear plate, sleeve, seat rings and struts on F1", hrs=1.5, ppl=2, dep=["B23","F03","R21","R22","R12","R17","R09"],
-    steps=["SH-112 flat on F1, REAR face down, clocked to the table lines.","Stand the sleeve on it, centred on the bore, then stack the 6 BX-A rings on the sleeve. Disc A (F3) keeps the BX-A bores in line with the plate bore.","Stand the 8 struts B1-B8 on their footprints, numbered end up as marked."],
-    check="Sleeve and BX-A concentric with the plate within 1/32 in; BX-A bores in line with each other (disc A slides through).")
+    steps=["Tack at 4 places. Check it is still flush.","Weld both faces in short, opposite runs so the plate stays flat. Grind both faces flush.",COOL],
+    weld=[("BX-T2 plug to SH-112 bore","Groove weld 3/16 in deep, both faces, all round, ground flush","1 ring joint, both faces")],
+    check="No weld or plug stands above the front face. Straightedge across the plate: no gap over 1/32 in.")
+job("B24","B","H","Fit the sleeve on the rear plate (on the bench)", hrs=0.7, ppl=2, dep=["B23","F03","R21","R22"],
+    steps=["SH-112 flat on F1, REAR face down, clocked to the table lines and clamped so it stays flat.","Stand the sleeve on it, bevelled REAR end down, centred on the bore. No struts and no ribs yet: the weld has to be reached from outside and inside."],
+    check="Sleeve concentric with the plate bore within 1/32 in and square to the plate.")
+job("B25","B","W","Weld the sleeve to the rear plate, outside and inside", hrs=2.5, dep=["B24","S25"],
+    steps=["Preheat the joint to 200 F (temp stick) before every pass: this pipe has no mill cert.","4 tacks at 12, 6, 3, 9 o'clock.","Fill the outside bevel in several passes, in opposite quarters (12-3, 6-9, 3-6, 9-12), then add a 1/4 in fillet on top.","From inside, grind the root until only clean, solid weld shows, then weld a 3/16 in fillet all round inside. Do not make it bigger: the disc BX-T1 has to clear it.",COOL],
+    weld=[("Sleeve to rear plate SH-112","Full penetration from the outside bevel + 1/4 in fillet outside + 3/16 in fillet inside, 200 F preheat","1 ring weld in 4 quarters, both sides")],
+    check="BX-T1 on a 0.074 in shim drops in without touching the inside weld. Inside weld toe stays outside a 9.35 in circle (the shim ring is 9.25 in). Plate still flat within 1/32 in.",
+    flag="This is the joint that carries the machine's push. No crack, no gap at the root. If the root won't clean up, STOP and tell Sam.")
+job("B26","B","W","Stack the 6 BX-A rings on the sleeve and weld the seams", hrs=2, dep=["B25"],
+    steps=["Stack the 6 BX-A rings on the sleeve. Disc A (F3) keeps the bores in line with the plate bore. Clamp the stack down.","4 tacks per seam, then weld each seam all round in short, opposite runs. Preheat the sleeve seam to 200 F.","Grind every seam flush so the ribs sit flat.",COOL+" Try disc A after each seam."],
+    weld=[("BX-A ring seams and BX-A to sleeve (OD side)","Groove weld 1/8 in deep, all round, ground flush","6 seams")],
+    check="Disc A and a clean 23228 outer ring still slide into the bore by hand.")
+job("B01","B","H","Fit-up: struts onto the rear plate", hrs=1, ppl=2, dep=["B26","R12","R17","R09"],
+    steps=["SH-112 with the sleeve and rings welded on, flat on F1, REAR face down, clocked to the table lines.","Stand the 8 struts B1-B8 on their footprints, numbered end up as marked."],
+    check="Seat stack height against the longest strut at 4 places, written down.")
 job("B02","B","H","Fit-up: front plate on top, clock and clamp", hrs=1, ppl=3, dep=["B01"],
     steps=["Lower SH-103 (FRONT face up) onto the struts and the BX-A stack.","Clock it to SH-112: slide the breather stub and the outtake stub through both plates as alignment pins.","Push disc A through the front plate bore into BX-A so the front seat lines up.","Clamp with F2 at 4 places, light pressure."],
     check="Plate gap measured at 8 places is within 0.005 in of each other.")
@@ -213,15 +229,15 @@ job("B03","B","H","Shim every strut and the seat stack to bear", hrs=1.5, ppl=2,
     check="0.002 in blade does not enter at any strut.",
     flag="0.002 in for the bulkhead struts is a recommendation (same reason as the thrust-box struts). The build plan only says plate gap within 0.005 in.")
 job("B04","B","H","Gun-reach trial before any tack", hrs=0.3, ppl=1, dep=["B03"],
-    steps=["With the welder's gun (no arc), try to reach every joint inside the 4.65 in slot between the plates: rib to sleeve and BX-A, rib to plate, sleeve to rear plate, BX-A to front plate and the inner face of each strut.","The seams between the BX-A rings are only reachable before the ribs go in.","Note which joints can't be reached with the box rear-down. Those are done after the box is flipped (B14). If a joint can't be reached in either position, STOP and tell Sam."])
-job("B05","B","W","Tack the struts and sleeve, weld the seat-ring seams", hrs=2, dep=["B04","S25"],
-    steps=[TACK,"Struts: 2 tacks per end on opposite flats, top and bottom, in opposite pairs 1-5, 3-7, 2-6, 4-8.","Sleeve: preheat the joint area to 200 F (temp stick) first: this pipe has no mill cert and Sam asked for preheat. Then 4 tacks at the rear plate at 12, 6, 3, 9 o'clock. BX-A: 4 tacks at the front plate.","Then weld the OD seams between the 6 BX-A rings and the sleeve, short opposite runs, between the rib lines so the ribs still sit flat."],
-    weld=[("Struts B1-B8 to SH-103 and SH-112","Tacks only","32 tacks"),("Sleeve to SH-112, BX-A to SH-103","Tacks only, 200 F preheat on the sleeve","8 tacks"),("BX-A ring seams and BX-A to sleeve (OD side)","Size per B21, between the rib lines","6 seams")])
+    steps=["With the welder's gun (no arc), try to reach every joint inside the 4.65 in slot between the plates: rib to sleeve and BX-A, rib to plate, BX-A to front plate and the inner face of each strut.","Note which joints can't be reached with the box rear-down. Those are done after the box is flipped (B14). If a joint can't be reached in either position, STOP and tell Sam."])
+job("B05","B","W","Tack the struts and the front seat ring", hrs=1, dep=["B04","S25"],
+    steps=[TACK,"Struts: 2 tacks per end on opposite flats, top and bottom, in opposite pairs 1-5, 3-7, 2-6, 4-8.","BX-A: 4 tacks at the front plate, between the rib lines."],
+    weld=[("Struts B1-B8 to SH-103 and SH-112","Tacks only","32 tacks"),("BX-A to SH-103","Tacks only","4 tacks")])
 job("B06","B","H","Re-feeler after tacking, try the bearing", hrs=0.5, ppl=1, dep=["B05"], hold=True,
     steps=["Feeler all 8 struts again. If any gap opened past 0.002 in: break that tack, re-shim, re-tack.","Slide disc A or a clean 23228 outer ring into the BX-A bore. Take the bearing out again before any welding."],
     check="0.002 in blade does not enter anywhere. The seat bore still takes the bearing by hand.")
 job("B07","B","H","Fit the 16 ribs", hrs=1, ppl=2, dep=["B06"],
-    steps=["Slide the ribs in as pairs on each tube line, on the scribed lines, from the sleeve and BX-A OD to the strut.","Check each rib touches the sleeve and both plates; a gap over 1/16 in gets the gap added to the fillet leg."])
+    steps=["Slide the ribs in as pairs on each tube line, on the scribed lines, from the sleeve and BX-A OD to the strut. The trimmed corner goes to the REAR plate, over the sleeve weld.","Push each rib tight against the REAR plate; any gap goes at the front.","Check each rib touches the sleeve and both plates; a gap over 1/16 in gets the gap added to the fillet leg."])
 job("B08","B","W","Tack the 16 ribs", hrs=1, dep=["B07"],
     steps=[TACK,"2 tacks per rib: one at the sleeve, one at a plate. Work in opposite pairs of lines."],
     weld=[("Ribs SH-116 to sleeve and plates","Tacks only","32 tacks")])
@@ -233,16 +249,15 @@ for a,b in pairs:
         weld=[(f"Ribs on lines {a} and {b} (4 ribs) to sleeve and BX-A","1/4 in fillet, both sides, full depth","8 welds x 4.57 in")])
     n+=1
 job("B13","B","W","Rear plate joints with the box rear-down (all reachable)", hrs=3, dep=["B12"],
-    steps=["Box still rear plate down. Weld every joint at the REAR plate that the gun reached in B04, in opposite pairs of lines (1-5, 3-7, 2-6, 4-8):","1) Ribs to SH-112, 1/4 in both sides, full 2.33 in.","2) Sleeve to SH-112, 1/4 in on the OD only, in 4 quarters (12-3, 6-9, 3-6, 9-12), 200 F preheat.","3) Struts to SH-112, 3/16 in all round.",COOL+" Check the plate gap at 8 places after each pair of lines."],
+    steps=["Box still rear plate down. Weld every joint at the REAR plate that the gun reached in B04, in opposite pairs of lines (1-5, 3-7, 2-6, 4-8):","1) Ribs to SH-112, 1/4 in both sides, full 2.33 in.","2) Struts to SH-112, 3/16 in all round.",COOL+" Check the plate gap at 8 places after each pair of lines."],
     weld=[("16 ribs to rear plate SH-112","1/4 in fillet, both sides, full length (2.33 in)","32 welds"),
-          ("Sleeve to rear plate SH-112","1/4 in fillet, OD side only","1 ring weld in 4 quarters"),
           ("8 struts to rear plate SH-112","3/16 in fillet, all round","8 x 8 in")])
 job("B14","B","H","Flip the box front-plate down", hrs=0.5, ppl=4, dep=["B13"],
     steps=["Let it cool. Lift with 4 people or the hoist (about 150 lb). Set it on F1 front plate down on clean scrap strips so the front face is not marked.","Keep the clamps on."], safety="Lift with legs, gloves on, hot metal marked HOT.")
 job("B15","B","W","Front plate joints with the box front-down", hrs=3, dep=["B14"],
-    steps=["Same order at the FRONT plate, in opposite pairs of lines:","1) Ribs to SH-103, 1/4 in both sides, full 2.33 in.","2) Front BX-A ring to SH-103 on the OD only, 4 quarters.","3) Struts to SH-103, 3/16 in all round.","Also finish any rear-plate joints that could not be reached in B13 (flip back if needed).",COOL+" Check the gap at 8 places after each pair."],
+    steps=["Same order at the FRONT plate, in opposite pairs of lines:","1) Ribs to SH-103, 1/4 in both sides, full 2.33 in.","2) Front BX-A ring to SH-103, 1/4 in on the outside, between the ribs, 4 quarters.","3) Struts to SH-103, 3/16 in all round.","Also finish any rear-plate joints that could not be reached in B13 (flip back if needed).",COOL+" Check the gap at 8 places after each pair."],
     weld=[("16 ribs to front plate SH-103","1/4 in fillet, both sides, full length (2.33 in)","32 welds"),
-          ("BX-A front ring to front plate SH-103","Size per B21 (1/4 in on the OD was the old hub ring size)","1 ring weld in 4 quarters"),
+          ("BX-A front ring to front plate SH-103","1/4 in fillet, outside, between the ribs","1 ring weld in 4 quarters"),
           ("8 struts to front plate SH-103","3/16 in fillet, all round","8 x 8 in")])
 job("B16","B","H","Fit the stubs through both plates", hrs=1, ppl=2, dep=["B15","U07","R18","R28"],
     steps=["Breather SH-122 at 12 o'clock (coupling on the drive-bay end), outtake SH-109 at 6 o'clock (no grate bars; lateral where the CAD shows it), 4 nozzle stubs SH-113 at 270, 315, 45 and 90 deg, pressure-port stub SH-124 at 135 deg.","Every stub ends FLUSH with the front face of SH-103 (Z 6.0). Set it with a straightedge across the face.","Hold one FS ring on the front face and one RS ring on the rear face: their notches must clear the outtake pipe, and the flat on RS must clear the lateral.","Mark and trim the drive-bay ends to the CAD length (outtake and breather to Z 16.07)."])
@@ -255,9 +270,9 @@ job("B17","B","W","Seal-weld the stubs at both plates", hrs=2, dep=["B16"],
 job("B18","B","H","Clean and inspect every bulkhead box weld", hrs=1.5, ppl=2, dep=["B17"], hold=True,
     steps=["Wire-brush off the glass (silicate) islands and spatter. Chase the 12 front and 8 rear tapped holes.","Fillet-gauge every weld. Look for cracks, undercut, porosity, unfilled craters. Mark repairs in yellow and have the welder fix them.","Seal welds: no pinholes anywhere."],
     check="Every weld at or over its size; no cracks or pinholes.")
-job("B19","B","H","W1 hold point: try the bearing seats, measure, photograph", hrs=1.5, ppl=2, dep=["B18"], hold=True,
-    steps=["No boring any more: the box has to work as welded. Slide a clean 23228 outer ring through the front plate and into BX-A. File any high spot.","Drop BX-T1 through the sleeve onto the plug: it must sit flat.","Try FS x3 on the front and RS x7 on the rear with 2 bolts each.","Plate parallelism: gap at 8 places. Front face flatness with the straightedge in 4 directions. Record it, photograph the box and every weld group.","Wipe the seats with light oil and cover them."],
-    check="Bearing goes in by hand, BX-T1 does not rock, all bolt holes line up. This is gate W1.")
+job("B19","B","H","W1 hold point: try the bearing seats, measure, photograph", hrs=1.5, ppl=2, dep=["B18","R30"], hold=True,
+    steps=["No boring any more: the box has to work as welded. Slide a clean 23228 outer ring through the front plate and into BX-A. File any high spot.","Drop the shim ring and BX-T1 (REAR face down) through the sleeve: BX-T1 must sit flat on the ring and touch neither the plug nor the inside weld.","Shim ring pack = measured plate gap minus 4.567 in. Write it down for A02.","Try FS x3 on the front and RS x7 on the rear with 2 bolts each.","Plate parallelism: gap at 8 places. Front face flatness with the straightedge in 4 directions. Record it, photograph the box and every weld group.","Wipe the seats with light oil and cover them."],
+    check="Bearing goes in by hand, BX-T1 does not rock on the shim ring, all bolt holes line up. This is gate W1.")
 
 # ---------------- G: wedge ----------------
 job("G01","G","X","CH-110 wedge blade: how it gets cut, and the plate for it (BOM-320)",
@@ -436,7 +451,7 @@ job("M13","M","W","Weld the 2 intermediate ring plates to the tubes", hrs=2.5, d
 job("M14","M","H","Clean and inspect the frame welds", hrs=1.5, ppl=2, dep=["M13"], hold=True,
     steps=["Wire-brush, fillet-gauge every weld, mark repairs."])
 job("M15","M","H","Hold point: re-check the bearing seats after frame welding", hrs=0.5, ppl=1, dep=["M14"], hold=True,
-    steps=["Slide a clean 23228 outer ring into the front seat again, and check BX-T1 still sits flat on the plug."],
+    steps=["Slide a clean 23228 outer ring into the front seat again, and check BX-T1 still sits flat on its shim ring."],
     check="Same result as B19. If it is tight, file the high spot. If it rocks or won't go in, tell Sam.")
 
 
@@ -447,12 +462,12 @@ job("A18","A","X","Rear seal, Loctite and seat bolts (BOM-351, 352, 353)", eta="
 job("A19","A","X","Breather duckbill valve (BOM-151)", eta="2027-01-04", flag="Not bought. Jan 4 is an assumed date.")
 job("A01","A","H","Clean everything for the bearing assembly", hrs=1, ppl=1, dep=["J17","M15","S07"],
     steps=["All welding on the frame and box must be finished first. Never weld with the bearings in: the current goes through the rollers.","Do NOT wash the new Koyo bearings: their preservative is compatible with grease. Wipe only the bore and the outside, where the Loctite goes.","Clean the rod, the seat rings and the box with solvent and lint-free rags. Loctite only holds on bare, dry metal.","Work on a clean bench covered with paper. No grinding nearby while bearings are open."])
-job("A02","A","H","Dry-stack the bearings and work out the end-play shim", hrs=2, ppl=2, dep=["A01","B19","R29"], hold=True,
-    steps=["End play is how far the shaft can slide back and forth. The target is 0.004 to 0.008 in.","Dry, no Loctite: BX-T1 on the plug, thrust bearing, BR ring, front 23228, then FS x3 and FR on the front plate with 4 bolts.","Measure the gap between FR and the front bearing's outer ring with feelers. Shim under FR (between FS and FR) until the end play is 0.004 to 0.008 in.","Take it apart again, keeping the shims."],
-    check="Shim thickness written down; end play 0.004 to 0.008 in with a dial indicator.")
+job("A02","A","H","Dry-stack the bearings and work out the end-play shim", hrs=2, ppl=2, dep=["A01","B19","R29","R30"], hold=True,
+    steps=["End play is how far the shaft can slide back and forth. The target is 0.004 to 0.008 in.","Dry, no Loctite: shim ring + shim stock (thickness from B19) flat on the rear plate, BX-T1 on it, thrust bearing, BR ring, front 23228, then FS x3 and FR on the front plate with 4 bolts.","Measure the gap between FR and the front bearing's outer ring with feelers. Shim under FR (between FS and FR) until the end play is 0.004 to 0.008 in.","Take it apart again, keeping the shims."],
+    check="Both shim thicknesses written down; end play 0.004 to 0.008 in with a dial indicator.")
 job("A20","A","H","Thrust disc and thrust bearing outer ring into the box", hrs=0.7, ppl=2, dep=["A02","A18"],
-    steps=["Box and frame standing with the front up. Everything goes in from the FRONT.","BX-T1 through the sleeve, flat on the BX-T2 plug.","The 29328 outer ring (240 mm) on BX-T1, raceway facing the FRONT."],
-    check="0.0015 in feeler does not enter under BX-T1 or under the ring.")
+    steps=["Box and frame standing with the front up. Everything goes in from the FRONT.","Shim ring and its shim stock through the sleeve, flat on the REAR PLATE around the plug, centred. Then BX-T1 on it, ground corner to the rear.","The 29328 outer ring (240 mm) on BX-T1, raceway facing the FRONT."],
+    check="0.0015 in feeler does not enter under BX-T1 (at the shim ring) or under the bearing ring. BX-T1 does not touch the plug.")
 job("A21","A","H","Bench: front bearing, backing ring and thrust bearing onto the rod", hrs=1.5, ppl=2, dep=["A20","A18"],
     steps=["Slide on from the REAR end of the rod. No heat and no press: these are slip fits held with Loctite 641.","Loctite 641 on the rod and in the front 23228 bore. Its front face sits one hub length from the rod's front end: nominal 4.99 in, but use the length you measured on the real hub. Set it with a cut spacer tube.","Then the BR ring tight against it, then the 29328 inner ring with rollers, rollers facing the REAR, with 641 in the bore.","Clamp the three together lightly. Leave it overnight to cure before it carries load."],
     check="Front bearing at the measured hub length, the same at 4 places; no gap between the three parts.",
@@ -523,18 +538,30 @@ job("L01","L","X","Launch frame steel and bolts bought (LF-200)",
     steps=["4 W8x31 beams 94 in, 2 W6x15 82 in, C6x8.2 channel, HSS 3x3x1/4, 1.5 in round, 1/2 in and 1 in plate, 5/8 and 3/4 in bolts, 2 leveling jacks. About 1,930 lb in all.","The 3/4 in bolts and nuts bought before the redesign (BOM-346) may fit: check them first."],
     flag="No BOM lines and nothing bought: Sam asked for the model only (Dec 21). No date.")
 job("L02","L","X","Launch frame weld sizes and shop drawings",
-    flag="Weld sizes are not set for any LF-200 piece. No date.")
+    steps=["Weld sizes set Dec 22 (Sam accepted the recommendations) and listed on L04 to L07. Checked at the 594 kN relief load (148.5 kN per cylinder): kicker ends 3/16 in all round FoS 4.3 top / 4.7 bottom, cylinder ears 5/16 in 65 MPa even if an ear is not seated (allowable 145 MPa, E70), end caps 9 MPa, skirt 60 N/mm.",
+           "Sizes are at least the AWS D1.1 minimum fillet for the thinner part joined (3/16 in up to 1/2 in plate, 1/4 in up to 3/4 in).",
+           "Nut welds only hold the nut in place: the bolt pulls the nut against the flange, so the weld carries no bolt load."],
+    flag="Sizes are set. Shop drawings are still not done. No date.")
 job("L03","L","H","Cut, drill and prep the launch frame steel", hrs=16, ppl=2, dep=["L01","L02","S05","S09"],
     steps=["Saw the beams and channels to length, mag-drill the bolt holes (match-drill straps and brackets to their beams), grind the weld zones.",LF], flag="Estimate, no drawings yet.")
 job("L04","L","W","Weld the end caps and strap nuts on the 4 wall beams", hrs=4, dep=["L03","S25"],
     steps=["End caps on LF-201-1 to -4. 5/8 in nuts welded inside the front flanges, bolted up while welding so they stay square.",LF],
-    weld=[("End caps to 4 W8x31 beams","Size per L02","8 caps"),("5/8 in nuts inside the front flanges","Size per L02","strap bolt pattern")], flag="Estimate, no drawings yet.")
+    weld=[("1/2 in end caps to the 4 W8x31 beams (both flanges outside, web both sides)","3/16 in fillet, all round","8 caps"),
+          ("5/8 in strap nuts inside the front flanges (bolt threaded in while welding)","1/8 in fillet on 2 opposite flats, none on the threads","32 nuts (8 per beam)"),
+          ("5/8 in end-strap nuts behind the end caps","1/8 in fillet on 2 opposite flats","8 nuts (2 per beam)"),
+          ("3/4 in bracket nuts inside the front flanges of beams 2 and 3","1/8 in fillet on 2 opposite flats","16 nuts (8 per beam)")], flag="Estimate, no drawings yet.")
 job("L05","L","W","Weld the wall foot (LF-203F)", hrs=2.5, dep=["L04"],
-    steps=["Foot plate, bearing skirt and 4 ribs. 168 lb finished.",LF], weld=[("Foot plate, skirt, 4 ribs","Size per L02","1 weldment")], flag="Estimate, no drawings yet.")
+    steps=["Foot plate, bearing skirt and 4 ribs. 168 lb finished.",LF], weld=[("1/2 in bearing skirt to 1/2 in foot plate","3/16 in fillet, both sides, full length (95.5 in)","2 welds"),
+          ("4 ribs (1/2 in) to foot plate and skirt","3/16 in fillet, both sides, full length","16 welds")], flag="Estimate, no drawings yet.")
 job("L06","L","W","Weld the 2 cylinder brackets (LF-207)", hrs=3, dep=["L05"],
-    steps=["1 in plates with 3/4 in ears, 58 lb each. Fit the cylinder pins while tacking.",LF], weld=[("3/4 in ears to 1 in bracket plates","Size per L02","2 brackets")], flag="Estimate, no drawings yet.")
+    steps=["1 in plates with 3/4 in ears, 58 lb each. Fit the cylinder pins while tacking.",LF], weld=[("3/4 in ears to the 1 in bracket plates (ears fitted tight to the plate so they bear)","5/16 in fillet, all round (both 4 in sides and both ends)","8 ears")], flag="Estimate, no drawings yet.")
 job("L07","L","W","Weld the base (LF-203, rails and roll channels) and the kickers", hrs=8, dep=["L06"],
-    steps=["2 W6x15 beams, cross plates at 5 degrees, channel posts, two 1.5 in round rails, C6 roll channels: one 439 lb piece. Check the rail slope and spacing before welding out.","Clips on the 2 kickers LF-208.",LF], weld=[("Base weldment","Size per L02","1 weldment"),("Kicker clips","Size per L02","2 kickers")], flag="Estimate, no drawings yet.")
+    steps=["2 W6x15 beams, cross plates at 5 degrees, channel posts, two 1.5 in round rails, C6 roll channels: one 439 lb piece. Check the rail slope and spacing before welding out.","Kickers LF-208: the HSS ends are cut at an angle (about 40 deg) so each sits flat on its clip, top clip 1/2x5x6.4 in, bottom clip 1/2x5x12 in. A square-cut end only touches on an edge and fails (FoS 0.93).",LF], weld=[("Cross plates to the 2 W6x15 beams","3/16 in fillet, all round","4 cross plates"),
+          ("Channel posts to the W6x15 top flanges","3/16 in fillet, all round","4 posts"),
+          ("C6x8.2 roll channels to the posts","3/16 in fillet, all round","4 joints"),
+          ("1.5 in round rails to each cross plate","3/16 in fillet, both sides, 2 in long","8 joints"),
+          ("Leveling-jack nut blocks to the base front","3/16 in fillet, all round","2 blocks"),
+          ("Kicker HSS 3x3x1/4 ends to their clips (ends mitred to sit flat, gap 1/16 in max)","3/16 in fillet, all round","4 ends (2 kickers)")], flag="Estimate, no drawings yet.")
 job("L08","L","H","Inspect and paint the launch frame pieces", hrs=4, ppl=2, dep=["L07"], hold=True, steps=["Fillet-gauge every weld. Mark each piece. Paint, but not the bolted faces."])
 job("L09","L","H","Trial assembly in the lab: wall, base, brackets, cylinders", hrs=6, ppl=4, dep=["L08","X01","S13"],
     steps=["Heaviest pieces: base 439 lb, beams 256 lb each. Use the gantry crane or forklift.","Bolt the 4 beams together with the straps, then the foot, brackets and kickers. Pin the 4 cylinders to the brackets.","Set the machine on the rails and check it slides."],
@@ -575,7 +602,7 @@ job("X06","X","H","Dry test 4: conditioning flow", hrs=2, ppl=2, dep=["X03"],
     steps=["Run water through the 4 nozzles, the intake-jet lateral and the breather flush port. Check flow and leaks. Add the detergent additive with ACP-214 per Scott Wells."])
 job("X07","X","H","Dry test 5: E-stop", hrs=1, ppl=2, dep=["X03"])
 job("X08","X","H","After the tests: inspect welds and re-check end play", hrs=2, ppl=2, dep=["X04","X05","X06","X07"], hold=True,
-    steps=["Look over all 16 tube-end welds, all strut welds, the thrust ring and the pin-block welds for cracks (dye penetrant if available).","Re-check the shaft end play (0.004 to 0.008 in). If it grew, the thrust plug or a seat moved: tell Sam.","Gate W3: log the tests, write the punch list."])
+    steps=["Look over all 16 tube-end welds, all strut welds, the thrust ring and the pin-block welds for cracks (dye penetrant if available).","Re-check the shaft end play (0.004 to 0.008 in). If it grew, the rear plate or a seat moved: tell Sam.","Gate W3: log the tests, write the punch list."])
 
 # ---------------- P: pipes ----------------
 job("P01","P","H","Deburr and mark 56 pipe pin blocks (full 2.5 in, no grinding down)", hrs=3, ppl=1, dep=["R04","S05"],

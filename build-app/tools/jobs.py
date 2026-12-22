@@ -538,18 +538,30 @@ job("L01","L","X","Launch frame steel and bolts bought (LF-200)",
     steps=["4 W8x31 beams 94 in, 2 W6x15 82 in, C6x8.2 channel, HSS 3x3x1/4, 1.5 in round, 1/2 in and 1 in plate, 5/8 and 3/4 in bolts, 2 leveling jacks. About 1,930 lb in all.","The 3/4 in bolts and nuts bought before the redesign (BOM-346) may fit: check them first."],
     flag="No BOM lines and nothing bought: Sam asked for the model only (Dec 21). No date.")
 job("L02","L","X","Launch frame weld sizes and shop drawings",
-    flag="Weld sizes are not set for any LF-200 piece. No date.")
+    steps=["Weld sizes set Dec 22 (Sam accepted the recommendations) and listed on L04 to L07. Checked at the 594 kN relief load (148.5 kN per cylinder): kicker ends 3/16 in all round FoS 4.3 top / 4.7 bottom, cylinder ears 5/16 in 65 MPa even if an ear is not seated (allowable 145 MPa, E70), end caps 9 MPa, skirt 60 N/mm.",
+           "Sizes are at least the AWS D1.1 minimum fillet for the thinner part joined (3/16 in up to 1/2 in plate, 1/4 in up to 3/4 in).",
+           "Nut welds only hold the nut in place: the bolt pulls the nut against the flange, so the weld carries no bolt load."],
+    flag="Sizes are set. Shop drawings are still not done. No date.")
 job("L03","L","H","Cut, drill and prep the launch frame steel", hrs=16, ppl=2, dep=["L01","L02","S05","S09"],
     steps=["Saw the beams and channels to length, mag-drill the bolt holes (match-drill straps and brackets to their beams), grind the weld zones.",LF], flag="Estimate, no drawings yet.")
 job("L04","L","W","Weld the end caps and strap nuts on the 4 wall beams", hrs=4, dep=["L03","S25"],
     steps=["End caps on LF-201-1 to -4. 5/8 in nuts welded inside the front flanges, bolted up while welding so they stay square.",LF],
-    weld=[("End caps to 4 W8x31 beams","Size per L02","8 caps"),("5/8 in nuts inside the front flanges","Size per L02","strap bolt pattern")], flag="Estimate, no drawings yet.")
+    weld=[("1/2 in end caps to the 4 W8x31 beams (both flanges outside, web both sides)","3/16 in fillet, all round","8 caps"),
+          ("5/8 in strap nuts inside the front flanges (bolt threaded in while welding)","1/8 in fillet on 2 opposite flats, none on the threads","32 nuts (8 per beam)"),
+          ("5/8 in end-strap nuts behind the end caps","1/8 in fillet on 2 opposite flats","8 nuts (2 per beam)"),
+          ("3/4 in bracket nuts inside the front flanges of beams 2 and 3","1/8 in fillet on 2 opposite flats","16 nuts (8 per beam)")], flag="Estimate, no drawings yet.")
 job("L05","L","W","Weld the wall foot (LF-203F)", hrs=2.5, dep=["L04"],
-    steps=["Foot plate, bearing skirt and 4 ribs. 168 lb finished.",LF], weld=[("Foot plate, skirt, 4 ribs","Size per L02","1 weldment")], flag="Estimate, no drawings yet.")
+    steps=["Foot plate, bearing skirt and 4 ribs. 168 lb finished.",LF], weld=[("1/2 in bearing skirt to 1/2 in foot plate","3/16 in fillet, both sides, full length (95.5 in)","2 welds"),
+          ("4 ribs (1/2 in) to foot plate and skirt","3/16 in fillet, both sides, full length","16 welds")], flag="Estimate, no drawings yet.")
 job("L06","L","W","Weld the 2 cylinder brackets (LF-207)", hrs=3, dep=["L05"],
-    steps=["1 in plates with 3/4 in ears, 58 lb each. Fit the cylinder pins while tacking.",LF], weld=[("3/4 in ears to 1 in bracket plates","Size per L02","2 brackets")], flag="Estimate, no drawings yet.")
+    steps=["1 in plates with 3/4 in ears, 58 lb each. Fit the cylinder pins while tacking.",LF], weld=[("3/4 in ears to the 1 in bracket plates (ears fitted tight to the plate so they bear)","5/16 in fillet, all round (both 4 in sides and both ends)","8 ears")], flag="Estimate, no drawings yet.")
 job("L07","L","W","Weld the base (LF-203, rails and roll channels) and the kickers", hrs=8, dep=["L06"],
-    steps=["2 W6x15 beams, cross plates at 5 degrees, channel posts, two 1.5 in round rails, C6 roll channels: one 439 lb piece. Check the rail slope and spacing before welding out.","Clips on the 2 kickers LF-208.",LF], weld=[("Base weldment","Size per L02","1 weldment"),("Kicker clips","Size per L02","2 kickers")], flag="Estimate, no drawings yet.")
+    steps=["2 W6x15 beams, cross plates at 5 degrees, channel posts, two 1.5 in round rails, C6 roll channels: one 439 lb piece. Check the rail slope and spacing before welding out.","Kickers LF-208: the HSS ends are cut at an angle (about 40 deg) so each sits flat on its clip, top clip 1/2x5x6.4 in, bottom clip 1/2x5x12 in. A square-cut end only touches on an edge and fails (FoS 0.93).",LF], weld=[("Cross plates to the 2 W6x15 beams","3/16 in fillet, all round","4 cross plates"),
+          ("Channel posts to the W6x15 top flanges","3/16 in fillet, all round","4 posts"),
+          ("C6x8.2 roll channels to the posts","3/16 in fillet, all round","4 joints"),
+          ("1.5 in round rails to each cross plate","3/16 in fillet, both sides, 2 in long","8 joints"),
+          ("Leveling-jack nut blocks to the base front","3/16 in fillet, all round","2 blocks"),
+          ("Kicker HSS 3x3x1/4 ends to their clips (ends mitred to sit flat, gap 1/16 in max)","3/16 in fillet, all round","4 ends (2 kickers)")], flag="Estimate, no drawings yet.")
 job("L08","L","H","Inspect and paint the launch frame pieces", hrs=4, ppl=2, dep=["L07"], hold=True, steps=["Fillet-gauge every weld. Mark each piece. Paint, but not the bolted faces."])
 job("L09","L","H","Trial assembly in the lab: wall, base, brackets, cylinders", hrs=6, ppl=4, dep=["L08","X01","S13"],
     steps=["Heaviest pieces: base 439 lb, beams 256 lb each. Use the gantry crane or forklift.","Bolt the 4 beams together with the straps, then the foot, brackets and kickers. Pin the 4 cylinders to the brackets.","Set the machine on the rails and check it slides."],

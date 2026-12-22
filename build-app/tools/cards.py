@@ -132,9 +132,11 @@ CARDS = {
     'BOLT-WEDGE': dict(name="Wedge screws 1/2-13 x 2 FHCS", bom="BOM-358", status="Not bought (the 1-1/2 in ones on hand are too short)", pending=True),
     # drive
     'COUPLING': dict(name="Chain coupling 8020", what="Two sprocket hubs and a double chain that join the motor shaft to the rear end of the rod.", stock="Martin 8020, 2 hubs with 1-1/2 in bore + 8020 chain; spindle hub drilled 8 x 17/32 on a 4.0 in circle",
-        joins="Spindle hub bolted to the rod face and dial-indicated; motor hub keyed on the motor shaft with Loctite 660 in the bore.", status="Released Dec 21; Sam buying (BOM-053, $680.64)", notes="The chain is not drawn."),
+        joins="Spindle hub bolted to the rod face and dial-indicated; motor hub keyed on the motor shaft with Loctite 660 in the bore.", status="Released Dec 21; Sam buying (BOM-053, $680.64)"),
     'BOLT-HUB': dict(name="Hub bolts 1/2-13 x 2-3/4 Gr 8", grp="Fasteners & purchased", qty=8, what="Clamp the spindle-side coupling hub to the rear face of the rod.", stock="Socket head cap screw, Grade 8", bom="BOM-361", supplier="McMaster-Carr", make="Purchased.",
         work="The rod holes are tapped 1.25 in deep; with the head in the 0.55 in counterbore the screw goes about 0.68 in into the rod.", joins="Through the hub into the 8 x 1/2-13 taps in the rod.", status="Not bought", pending=True),
+    'BOLT-MOUNT': dict(name="Motor and mount plate bolts 1/2-13 Gr 8", grp="Fasteners & purchased", qty=8, what="4 bolts hold the motor to the mount plate; 4 hold the plate to the brackets.", stock="Hex bolts 1/2-13 x 1-3/4 (motor) and x 1-1/4 (brackets), Grade 8, with nuts", bom="BOM-361", supplier="McMaster-Carr", make="Purchased.",
+        work="The bracket holes are 11/16 in, so the plate can be lined up with a dial indicator before tightening.", joins="Motor to plate, plate to brackets.", status="Not bought", pending=True),
     'MOUNT': dict(name="Motor mount plate and brackets", what="Round plate on 4 angle brackets welded to the frame tubes. The motor bolts to it.", stock="1/2 in A36 plate, 13.25 in diameter, with a hose notch at 6 o'clock; 3 x 2 x 1/4 angle, 4 pieces 2 in long",
         bom="BOM-361", supplier="Lab / local", make="Lab plasma from an offcut.", work="Pilot hole 5.03 in. 11/16 in bracket holes, so the plate can be lined up with a dial indicator.", joins="Brackets welded to the tubes at 22.5°, 112.5°, 202.5° and 292.5°; plate and motor bolted.", status="Drawn Dec 22, not made"),
     'MOTOR': dict(notes="Drawn from the data-sheet sizes, ports at 12 o'clock."),

@@ -1055,6 +1055,7 @@
 ],
 "steps": [
 "22 pieces: FR x1, FS x3, BX-A x6, BX-T1 x1, BX-T2 x1, RS x7, RC2 x1, RC x1, BR x1. Paint-marker the code on each.",
+"BX-T1: grind a 3/16 in x 45 deg corner off ONE outer edge, all the way round, and mark that face REAR. It has to clear the weld inside the sleeve.",
 "Deburr every edge, including the bores. Do not enlarge the 250.15 mm bores: they are the bearing seats. Wipe with acetone.",
 "Stack each set and caliper the height at 4 places: FS x3 (nominal 1.500 in), BX-A x6 (1.500), RS x7 (3.500). Write the real heights down: they set the sleeve length and the end-play shim.",
 "Try a 23228 bearing outer ring in FS, BX-A and RS."
@@ -1183,7 +1184,8 @@
 "steps": [
 "Flap disc (60-80 grit) to bright metal 1 in back from every weld line, both sides. Mill scale, laser oxide, paint and oil all cause porosity.",
 "SH-103 and SH-112: 8 strut footprints, 16 rib lines, a 1 in band around the sleeve and seat-ring position, the SH-112 bore edge (for BX-T2), and around each stub hole.",
-"SH-116 ribs x16: the 3 edges that get welded (laser oxide on the edges must come off)."
+"SH-116 ribs x16: the 3 edges that get welded (laser oxide on the edges must come off).",
+"Ribs: cut a 3/8 in x 45 deg corner off the inner REAR corner of each one, so it clears the sleeve weld (B25). Mark that end REAR."
 ],
 "check": "",
 "parts": "",
@@ -1226,22 +1228,24 @@
 "id": "R21",
 "ph": "R",
 "lane": "H",
-"t": "Grind weld zones on the box sleeve and the BX-A rings",
-"hrs": 0.5,
+"t": "Bevel the sleeve and grind the weld edges on the BX-A rings",
+"hrs": 1.5,
 "ppl": 1,
 "dep": [
 "R26",
 "S05"
 ],
 "steps": [
-"Grind the sleeve OD bright 1 in back from each end. Grind the OD edge of the 6 BX-A rings bright.",
+"Sleeve, REAR end: grind a 45 deg bevel from the OUTSIDE through the wall, leaving about 1/16 in of flat at the inside edge. Mark it REAR. The length must not change.",
+"Grind the sleeve bright 1 in back from each end, and 1 in up the inside at the rear end.",
+"The 6 BX-A rings and the sleeve's front end: grind a small bevel on the outside edges so each seam makes a V 1/8 in deep.",
 "Keep grit and spatter off the BX-A bores."
 ],
-"check": "",
+"check": "Sleeve length still right at 4 places; it stands square on the flat table.",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "",
+"flag": "The 1/16 in flat is a shop suggestion, not from the stress check.",
 "safety": "",
 "eta": "",
 "hold": false,
@@ -1463,6 +1467,29 @@
 "opt": false
 },
 {
+"id": "R30",
+"ph": "R",
+"lane": "X",
+"t": "Shim ring for the thrust disc received (SendCutSend)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Steel ring, 8.75 in inside x 9.25 in outside, 0.074 in cold rolled sheet. It sits between BX-T1 and the rear plate so the thrust goes straight into the plate.",
+"Measure the real struts (R09) BEFORE ordering: ring thickness must be less than the longest strut minus 4.567 in (nominal 0.083 in). If the struts are short, order a thinner sheet.",
+"Caliper the ring when it arrives. Steel shim stock (BOM-240) makes up the rest."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Not bought yet. Dec 31 is an assumed date.",
+"safety": "",
+"eta": "2026-12-31",
+"hold": false,
+"opt": false
+},
+{
 "id": "B21",
 "ph": "B",
 "lane": "X",
@@ -1471,16 +1498,19 @@
 "ppl": 1,
 "dep": [],
 "steps": [
-"Three joints are not in the weld schedule: BX-T2 plug to SH-112 (the drawing only says full penetration), the seams between the 6 BX-A rings and the sleeve, and BX-A to the front plate.",
-"BX-T2 carries the full thrust into the rear plate. It was sized by a rough hand calculation only, so check it before it is welded."
+"Approved by Sam Dec 21, 2026. Numbers: Google Doc 'Bulkhead box welds and thrust plug check (B21)' in the Drive.",
+"Plug to rear plate: 3/16 in deep groove, both faces, plug flush (B22, B23).",
+"Sleeve to rear plate: full penetration + 1/4 in fillet outside + 3/16 in inside, on the bench (B24, B25).",
+"BX-A seams: 1/8 in groove, ground flush (B26). BX-A to the front plate: 1/4 in fillet on the outside (B15).",
+"A shim ring under BX-T1 carries the thrust into the rear plate (R30, A20)."
 ],
 "check": "",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Needs Sam. Dec 28 is an assumed date. The box cannot start without it.",
+"flag": "",
 "safety": "",
-"eta": "2026-12-28",
+"eta": "2026-12-21",
 "hold": false,
 "opt": false
 },
@@ -1488,8 +1518,8 @@
 "id": "B22",
 "ph": "B",
 "lane": "H",
-"t": "Fit the thrust plug BX-T2 in the rear plate bore",
-"hrs": 1,
+"t": "Fit the thrust plug BX-T2 flush in the rear plate bore",
+"hrs": 1.5,
 "ppl": 1,
 "dep": [
 "R29",
@@ -1498,15 +1528,15 @@
 "F01"
 ],
 "steps": [
-"SH-112 on F1, REAR face down. BX-T2 (219.6 mm outside) drops into the 220 mm bore.",
-"It must stand 0.083 in proud on the INSIDE (front) face, because the thrust disc BX-T1 bears on it. Set it on 0.083 in shims.",
+"Grind a 45 deg bevel 3/16 in deep on both edges of the plug and both edges of the SH-112 bore, so each face makes a V 3/16 in deep.",
+"SH-112 flat on F1, REAR face down. BX-T2 (219.6 mm outside) drops into the 220 mm bore and sits FLUSH with the plate on both faces. It no longer stands 0.083 in proud.",
 "Centre it with even gaps (about 0.008 in all round)."
 ],
-"check": "0.083 in proud at 4 places within 0.005 in, and flat to the plate.",
+"check": "Flush on both faces at 4 places. It must never stand proud on the front face.",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "The 0.005 in tolerance is a suggestion.",
+"flag": "",
 "safety": "",
 "eta": "",
 "hold": false,
@@ -1525,18 +1555,111 @@
 "S25"
 ],
 "steps": [
-"Tack at 4 places. Check the 0.083 in again.",
-"Weld both faces in short, opposite runs so the plate stays flat. Grind the front-face weld below the face of the plug so BX-T1 sits on the plug, not on weld.",
+"Tack at 4 places. Check it is still flush.",
+"Weld both faces in short, opposite runs so the plate stays flat. Grind both faces flush.",
 "Let the joint cool to hand-warm before the next weld in the sequence."
 ],
-"check": "Plug still 0.083 in proud. Straightedge across the plate: no gap over 1/32 in.",
+"check": "No weld or plug stands above the front face. Straightedge across the plate: no gap over 1/32 in.",
 "parts": "",
 "tools": "",
 "weld": [
 {
 "j": "BX-T2 plug to SH-112 bore",
-"s": "Full penetration per the drawing; prep and size per B21",
+"s": "Groove weld 3/16 in deep, both faces, all round, ground flush",
 "n": "1 ring joint, both faces"
+}
+],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B24",
+"ph": "B",
+"lane": "H",
+"t": "Fit the sleeve on the rear plate (on the bench)",
+"hrs": 0.7,
+"ppl": 2,
+"dep": [
+"B23",
+"F03",
+"R21",
+"R22"
+],
+"steps": [
+"SH-112 flat on F1, REAR face down, clocked to the table lines and clamped so it stays flat.",
+"Stand the sleeve on it, bevelled REAR end down, centred on the bore. No struts and no ribs yet: the weld has to be reached from outside and inside."
+],
+"check": "Sleeve concentric with the plate bore within 1/32 in and square to the plate.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B25",
+"ph": "B",
+"lane": "W",
+"t": "Weld the sleeve to the rear plate, outside and inside",
+"hrs": 2.5,
+"ppl": 1,
+"dep": [
+"B24",
+"S25"
+],
+"steps": [
+"Preheat the joint to 200 F (temp stick) before every pass: this pipe has no mill cert.",
+"4 tacks at 12, 6, 3, 9 o'clock.",
+"Fill the outside bevel in several passes, in opposite quarters (12-3, 6-9, 3-6, 9-12), then add a 1/4 in fillet on top.",
+"From inside, grind the root until only clean, solid weld shows, then weld a 3/16 in fillet all round inside. Do not make it bigger: the disc BX-T1 has to clear it.",
+"Let the joint cool to hand-warm before the next weld in the sequence."
+],
+"check": "BX-T1 on a 0.074 in shim drops in without touching the inside weld. Inside weld toe stays outside a 9.35 in circle (the shim ring is 9.25 in). Plate still flat within 1/32 in.",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "Sleeve to rear plate SH-112",
+"s": "Full penetration from the outside bevel + 1/4 in fillet outside + 3/16 in fillet inside, 200 F preheat",
+"n": "1 ring weld in 4 quarters, both sides"
+}
+],
+"flag": "This is the joint that carries the machine's push. No crack, no gap at the root. If the root won't clean up, STOP and tell Sam.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "B26",
+"ph": "B",
+"lane": "W",
+"t": "Stack the 6 BX-A rings on the sleeve and weld the seams",
+"hrs": 2,
+"ppl": 1,
+"dep": [
+"B25"
+],
+"steps": [
+"Stack the 6 BX-A rings on the sleeve. Disc A (F3) keeps the bores in line with the plate bore. Clamp the stack down.",
+"4 tacks per seam, then weld each seam all round in short, opposite runs. Preheat the sleeve seam to 200 F.",
+"Grind every seam flush so the ribs sit flat.",
+"Let the joint cool to hand-warm before the next weld in the sequence. Try disc A after each seam."
+],
+"check": "Disc A and a clean 23228 outer ring still slide into the bore by hand.",
+"parts": "",
+"tools": "",
+"weld": [
+{
+"j": "BX-A ring seams and BX-A to sleeve (OD side)",
+"s": "Groove weld 1/8 in deep, all round, ground flush",
+"n": "6 seams"
 }
 ],
 "flag": "",
@@ -1549,24 +1672,20 @@
 "id": "B01",
 "ph": "B",
 "lane": "H",
-"t": "Fit-up: rear plate, sleeve, seat rings and struts on F1",
-"hrs": 1.5,
+"t": "Fit-up: struts onto the rear plate",
+"hrs": 1,
 "ppl": 2,
 "dep": [
-"B23",
-"F03",
-"R21",
-"R22",
+"B26",
 "R12",
 "R17",
 "R09"
 ],
 "steps": [
-"SH-112 flat on F1, REAR face down, clocked to the table lines.",
-"Stand the sleeve on it, centred on the bore, then stack the 6 BX-A rings on the sleeve. Disc A (F3) keeps the BX-A bores in line with the plate bore.",
+"SH-112 with the sleeve and rings welded on, flat on F1, REAR face down, clocked to the table lines.",
 "Stand the 8 struts B1-B8 on their footprints, numbered end up as marked."
 ],
-"check": "Sleeve and BX-A concentric with the plate within 1/32 in; BX-A bores in line with each other (disc A slides through).",
+"check": "Seat stack height against the longest strut at 4 places, written down.",
 "parts": "",
 "tools": "",
 "weld": [],
@@ -1639,8 +1758,7 @@
 "B03"
 ],
 "steps": [
-"With the welder's gun (no arc), try to reach every joint inside the 4.65 in slot between the plates: rib to sleeve and BX-A, rib to plate, sleeve to rear plate, BX-A to front plate and the inner face of each strut.",
-"The seams between the BX-A rings are only reachable before the ribs go in.",
+"With the welder's gun (no arc), try to reach every joint inside the 4.65 in slot between the plates: rib to sleeve and BX-A, rib to plate, BX-A to front plate and the inner face of each strut.",
 "Note which joints can't be reached with the box rear-down. Those are done after the box is flipped (B14). If a joint can't be reached in either position, STOP and tell Sam."
 ],
 "check": "",
@@ -1657,8 +1775,8 @@
 "id": "B05",
 "ph": "B",
 "lane": "W",
-"t": "Tack the struts and sleeve, weld the seat-ring seams",
-"hrs": 2,
+"t": "Tack the struts and the front seat ring",
+"hrs": 1,
 "ppl": 1,
 "dep": [
 "B04",
@@ -1667,8 +1785,7 @@
 "steps": [
 "Tacks: 3/4 to 1 in long, same wire and settings as the final weld, ground at the ends (feather) so the final pass blends over them.",
 "Struts: 2 tacks per end on opposite flats, top and bottom, in opposite pairs 1-5, 3-7, 2-6, 4-8.",
-"Sleeve: preheat the joint area to 200 F (temp stick) first: this pipe has no mill cert and Sam asked for preheat. Then 4 tacks at the rear plate at 12, 6, 3, 9 o'clock. BX-A: 4 tacks at the front plate.",
-"Then weld the OD seams between the 6 BX-A rings and the sleeve, short opposite runs, between the rib lines so the ribs still sit flat."
+"BX-A: 4 tacks at the front plate, between the rib lines."
 ],
 "check": "",
 "parts": "",
@@ -1680,14 +1797,9 @@
 "n": "32 tacks"
 },
 {
-"j": "Sleeve to SH-112, BX-A to SH-103",
-"s": "Tacks only, 200 F preheat on the sleeve",
-"n": "8 tacks"
-},
-{
-"j": "BX-A ring seams and BX-A to sleeve (OD side)",
-"s": "Size per B21, between the rib lines",
-"n": "6 seams"
+"j": "BX-A to SH-103",
+"s": "Tacks only",
+"n": "4 tacks"
 }
 ],
 "flag": "",
@@ -1731,7 +1843,8 @@
 "B06"
 ],
 "steps": [
-"Slide the ribs in as pairs on each tube line, on the scribed lines, from the sleeve and BX-A OD to the strut.",
+"Slide the ribs in as pairs on each tube line, on the scribed lines, from the sleeve and BX-A OD to the strut. The trimmed corner goes to the REAR plate, over the sleeve weld.",
+"Push each rib tight against the REAR plate; any gap goes at the front.",
 "Check each rib touches the sleeve and both plates; a gap over 1/16 in gets the gap added to the fillet leg."
 ],
 "check": "",
@@ -1915,8 +2028,7 @@
 "steps": [
 "Box still rear plate down. Weld every joint at the REAR plate that the gun reached in B04, in opposite pairs of lines (1-5, 3-7, 2-6, 4-8):",
 "1) Ribs to SH-112, 1/4 in both sides, full 2.33 in.",
-"2) Sleeve to SH-112, 1/4 in on the OD only, in 4 quarters (12-3, 6-9, 3-6, 9-12), 200 F preheat.",
-"3) Struts to SH-112, 3/16 in all round.",
+"2) Struts to SH-112, 3/16 in all round.",
 "Let the joint cool to hand-warm before the next weld in the sequence. Check the plate gap at 8 places after each pair of lines."
 ],
 "check": "",
@@ -1927,11 +2039,6 @@
 "j": "16 ribs to rear plate SH-112",
 "s": "1/4 in fillet, both sides, full length (2.33 in)",
 "n": "32 welds"
-},
-{
-"j": "Sleeve to rear plate SH-112",
-"s": "1/4 in fillet, OD side only",
-"n": "1 ring weld in 4 quarters"
 },
 {
 "j": "8 struts to rear plate SH-112",
@@ -1982,7 +2089,7 @@
 "steps": [
 "Same order at the FRONT plate, in opposite pairs of lines:",
 "1) Ribs to SH-103, 1/4 in both sides, full 2.33 in.",
-"2) Front BX-A ring to SH-103 on the OD only, 4 quarters.",
+"2) Front BX-A ring to SH-103, 1/4 in on the outside, between the ribs, 4 quarters.",
 "3) Struts to SH-103, 3/16 in all round.",
 "Also finish any rear-plate joints that could not be reached in B13 (flip back if needed).",
 "Let the joint cool to hand-warm before the next weld in the sequence. Check the gap at 8 places after each pair."
@@ -1998,7 +2105,7 @@
 },
 {
 "j": "BX-A front ring to front plate SH-103",
-"s": "Size per B21 (1/4 in on the OD was the old hub ring size)",
+"s": "1/4 in fillet, outside, between the ribs",
 "n": "1 ring weld in 4 quarters"
 },
 {
@@ -2120,16 +2227,18 @@
 "hrs": 1.5,
 "ppl": 2,
 "dep": [
-"B18"
+"B18",
+"R30"
 ],
 "steps": [
 "No boring any more: the box has to work as welded. Slide a clean 23228 outer ring through the front plate and into BX-A. File any high spot.",
-"Drop BX-T1 through the sleeve onto the plug: it must sit flat.",
+"Drop the shim ring and BX-T1 (REAR face down) through the sleeve: BX-T1 must sit flat on the ring and touch neither the plug nor the inside weld.",
+"Shim ring pack = measured plate gap minus 4.567 in. Write it down for A02.",
 "Try FS x3 on the front and RS x7 on the rear with 2 bolts each.",
 "Plate parallelism: gap at 8 places. Front face flatness with the straightedge in 4 directions. Record it, photograph the box and every weld group.",
 "Wipe the seats with light oil and cover them."
 ],
-"check": "Bearing goes in by hand, BX-T1 does not rock, all bolt holes line up. This is gate W1.",
+"check": "Bearing goes in by hand, BX-T1 does not rock on the shim ring, all bolt holes line up. This is gate W1.",
 "parts": "",
 "tools": "",
 "weld": [],
@@ -3829,7 +3938,7 @@
 "M14"
 ],
 "steps": [
-"Slide a clean 23228 outer ring into the front seat again, and check BX-T1 still sits flat on the plug."
+"Slide a clean 23228 outer ring into the front seat again, and check BX-T1 still sits flat on its shim ring."
 ],
 "check": "Same result as B19. If it is tight, file the high spot. If it rocks or won't go in, tell Sam.",
 "parts": "",
@@ -3921,15 +4030,16 @@
 "dep": [
 "A01",
 "B19",
-"R29"
+"R29",
+"R30"
 ],
 "steps": [
 "End play is how far the shaft can slide back and forth. The target is 0.004 to 0.008 in.",
-"Dry, no Loctite: BX-T1 on the plug, thrust bearing, BR ring, front 23228, then FS x3 and FR on the front plate with 4 bolts.",
+"Dry, no Loctite: shim ring + shim stock (thickness from B19) flat on the rear plate, BX-T1 on it, thrust bearing, BR ring, front 23228, then FS x3 and FR on the front plate with 4 bolts.",
 "Measure the gap between FR and the front bearing's outer ring with feelers. Shim under FR (between FS and FR) until the end play is 0.004 to 0.008 in.",
 "Take it apart again, keeping the shims."
 ],
-"check": "Shim thickness written down; end play 0.004 to 0.008 in with a dial indicator.",
+"check": "Both shim thicknesses written down; end play 0.004 to 0.008 in with a dial indicator.",
 "parts": "",
 "tools": "",
 "weld": [],
@@ -3952,10 +4062,10 @@
 ],
 "steps": [
 "Box and frame standing with the front up. Everything goes in from the FRONT.",
-"BX-T1 through the sleeve, flat on the BX-T2 plug.",
+"Shim ring and its shim stock through the sleeve, flat on the REAR PLATE around the plug, centred. Then BX-T1 on it, ground corner to the rear.",
 "The 29328 outer ring (240 mm) on BX-T1, raceway facing the FRONT."
 ],
-"check": "0.0015 in feeler does not enter under BX-T1 or under the ring.",
+"check": "0.0015 in feeler does not enter under BX-T1 (at the shim ring) or under the bearing ring. BX-T1 does not touch the plug.",
 "parts": "",
 "tools": "",
 "weld": [],
@@ -5142,7 +5252,7 @@
 ],
 "steps": [
 "Look over all 16 tube-end welds, all strut welds, the thrust ring and the pin-block welds for cracks (dye penetrant if available).",
-"Re-check the shaft end play (0.004 to 0.008 in). If it grew, the thrust plug or a seat moved: tell Sam.",
+"Re-check the shaft end play (0.004 to 0.008 in). If it grew, the rear plate or a seat moved: tell Sam.",
 "Gate W3: log the tests, write the punch list."
 ],
 "check": "",

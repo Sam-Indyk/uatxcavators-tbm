@@ -616,15 +616,16 @@ job("X01","L","X","Thrust cylinders on site and plumbed (BOM-056, Bailey)", eta=
     flag="Jan 8 is the date from the older plan; not re-confirmed.")
 LF = "Hours are an estimate from the LF-200 model; there are no shop drawings yet."
 job("L01","L","X","Launch frame steel and bolts bought (LF-200)",
-    steps=["4 W8x31 beams 94 in, 2 W6x15 82 in, C6x8.2 channel, HSS 3x3x1/4, 1.5 in round, 1/2 in and 1 in plate, 5/8 and 3/4 in bolts, 2 leveling jacks. About 1,930 lb in all.","The 3/4 in bolts and nuts bought before the redesign (BOM-346) may fit: check them first."],
-    flag="No BOM lines and nothing bought: Sam asked for the model only (Dec 21). No date.")
+    steps=["Bought steel: 4 W8x31 beams 94 in, 2 W6x15 82 in, HSS 3x3x1/4, 1.5 in round, 1 in and 3/4 in flat bar (bracket plates and ears, drilled in the lab), 1/2 in flat bar for the 96 in foot plate and skirt, 5/8 and 3/4 in bolts, 2 leveling jacks.",
+           "Laser-cut by SendCutSend, 1/2 in A36 (LF-200 v9): 5 cross plates with the 5 deg rail seats cut in, 2 ring-slot side plates, 4 slot strips with tabs, 4 end gussets. Holes and slots hold +/-0.005 in, so the rail angle and the slot spacing come from the cut, not from the welder. The C6 roll channels and channel posts are gone.","The 3/4 in bolts and nuts bought before the redesign (BOM-346) may fit: check them first."],
+    flag="No BOM lines, no SendCutSend quote, nothing bought: Sam asked for the model only (Dec 21). No date.")
 job("L02","L","X","Launch frame weld sizes and shop drawings",
     steps=["Weld sizes set Dec 22 (Sam accepted the recommendations) and listed on L04 to L07. Checked at the 594 kN relief load (148.5 kN per cylinder): kicker ends 3/16 in all round FoS 4.3 top / 4.7 bottom, cylinder ears 5/16 in 65 MPa even if an ear is not seated (allowable 145 MPa, E70), end caps 9 MPa, skirt 60 N/mm.",
            "Sizes are at least the AWS D1.1 minimum fillet for the thinner part joined (3/16 in up to 1/2 in plate, 1/4 in up to 3/4 in).",
            "Nut welds only hold the nut in place: the bolt pulls the nut against the flange, so the weld carries no bolt load."],
-    flag="Sizes are set. Shop drawings are still not done. No date.")
+    flag="Sizes are set. The L07 welds for the laser-cut base (LF-200 v9, Dec 22) are new and wait for Sam's review. Shop drawings are still not done. No date.")
 job("L03","L","H","Cut, drill and prep the launch frame steel", hrs=16, ppl=2, dep=["L01","L02","S05","S09"],
-    steps=["Saw the beams and channels to length, mag-drill the bolt holes (match-drill straps and brackets to their beams), grind the weld zones.",LF], flag="Estimate, no drawings yet.")
+    steps=["Saw the beams, HSS and flat bar to length, mag-drill the bolt holes (match-drill straps and brackets to their beams), drill the ear pin holes on the drill press, grind the weld zones. The laser parts need only deburring.",LF], flag="Estimate, no drawings yet.")
 job("L04","L","W","Weld the end caps and strap nuts on the 4 wall beams", hrs=4, dep=["L03","S25"],
     steps=["End caps on LF-201-1 to -4. 5/8 in nuts welded inside the front flanges, bolted up while welding so they stay square.",LF],
     weld=[("1/2 in end caps to the 4 W8x31 beams (both flanges outside, web both sides)","3/16 in fillet, all round","8 caps"),
@@ -635,18 +636,25 @@ job("L05","L","W","Weld the wall foot (LF-203F)", hrs=2.5, dep=["L04"],
     steps=["Foot plate, bearing skirt and 4 ribs. 168 lb finished.",LF], weld=[("1/2 in bearing skirt to 1/2 in foot plate","3/16 in fillet, both sides, full length (95.5 in)","2 welds"),
           ("4 ribs (1/2 in) to foot plate and skirt","3/16 in fillet, both sides, full length","16 welds")], flag="Estimate, no drawings yet.")
 job("L06","L","W","Weld the 2 cylinder brackets (LF-207)", hrs=3, dep=["L05"],
-    steps=["1 in plates with 3/4 in ears, 58 lb each. Fit the cylinder pins while tacking.",LF], weld=[("3/4 in ears to the 1 in bracket plates (ears fitted tight to the plate so they bear)","5/16 in fillet, all round (both 4 in sides and both ends)","8 ears")], flag="Estimate, no drawings yet.")
-job("L07","L","W","Weld the base (LF-203, rails and roll channels) and the kickers", hrs=8, dep=["L06"],
-    steps=["2 W6x15 beams, cross plates at 5 degrees, channel posts, two 1.5 in round rails, C6 roll channels: one 439 lb piece. Check the rail slope and spacing before welding out.","Kickers LF-208: the HSS ends are cut at an angle (about 40 deg) so each sits flat on its clip, top clip 1/2x5x6.4 in, bottom clip 1/2x5x12 in. A square-cut end only touches on an edge and fails (FoS 0.93).",LF], weld=[("Cross plates to the 2 W6x15 beams","3/16 in fillet, all round","4 cross plates"),
-          ("Channel posts to the W6x15 top flanges","3/16 in fillet, all round","4 posts"),
-          ("C6x8.2 roll channels to the posts","3/16 in fillet, all round","4 joints"),
-          ("1.5 in round rails to each cross plate","3/16 in fillet, both sides, 2 in long","8 joints"),
+    steps=["1 in plates with 3/4 in ears, 58 lb each, both cut from flat bar and drilled (SendCutSend stops at 1/2 in; two laminated layers would weaken the approved 5/16 in ear weld). Fit the cylinder pins while tacking.",LF], weld=[("3/4 in ears to the 1 in bracket plates (ears fitted tight to the plate so they bear)","5/16 in fillet, all round (both 4 in sides and both ends)","8 ears")], flag="Estimate, no drawings yet.")
+job("L07","L","W","Weld the base (LF-203 W6 beams + laser cross plates, LF-205 ring slots, rails) and the kickers", hrs=7, dep=["L06"],
+    steps=["Stand the 5 laser cross plates between the W6x15 beams. Their top edges and rail seats are cut at 5 deg, so the rails sit at the launch angle when the W6 beams are level. Drop the two 1.5 in rails into the seats: no measuring for slope or spacing.",
+           "Ring slots LF-205: each 1/2 in side plate drops into the slotted ears on cross plates 1 to 3 and stands on the W6 flange. The upper and lower 1/2 x 1.92 in strips push their 3 tabs through the side plate slots, which sets the 5.31 in slot height exactly. Then the 4 end gussets. The ring lugs clear the strips by 0.66 in above and below and the side plate by 0.70 in.",
+           "Kickers LF-208: the HSS ends are cut at an angle (about 40 deg) so each sits flat on its clip, top clip 1/2x5x6.4 in, bottom clip 1/2x5x12 in. A square-cut end only touches on an edge and fails (FoS 0.93).",LF],
+    weld=[("Laser cross plates to the 2 W6x15 beams","3/16 in fillet, all round","5 cross plates"),
+          ("1.5 in round rails to each cross plate seat","3/16 in fillet, both sides, 2 in long","10 joints"),
+          ("Ring-slot side plates to the W6x15 top flange and the cross-plate ears","3/16 in fillet, both sides, full length","2 side plates"),
+          ("Slot strips to the side plates (tabs through the slots)","3/16 in fillet, both sides, full length (34 in)","4 strips"),
+          ("End gussets 1/2 in to the side plates and the W6x15 flange","1/4 in fillet, both sides","4 gussets"),
           ("Leveling-jack nut blocks to the base front","3/16 in fillet, all round","2 blocks"),
           ("Kicker HSS 3x3x1/4 ends to their clips (ends mitred to sit flat, gap 1/16 in max)","3/16 in fillet, all round","4 ends (2 kickers)")], flag="Estimate, no drawings yet.")
 job("L08","L","H","Inspect and paint the launch frame pieces", hrs=4, ppl=2, dep=["L07"], hold=True, steps=["Fillet-gauge every weld. Mark each piece. Paint, but not the bolted faces."])
 job("L09","L","H","Trial assembly in the lab: wall, base, brackets, cylinders", hrs=6, ppl=4, dep=["L08","X01","S13"],
-    steps=["Heaviest pieces: base 439 lb, beams 256 lb each. Use the gantry crane or forklift.","Bolt the 4 beams together with the straps, then the foot, brackets and kickers. Pin the 4 cylinders to the brackets.","Set the machine on the rails and check it slides."],
-    check="All bolts go in by hand; the 4 cylinder rod ends line up in one plane.")
+    steps=["Heaviest pieces: base about 500 lb, beams 256 lb each. Use the gantry crane or forklift.","Bolt the 4 beams together with the straps, then the foot, brackets and kickers. Pin the 4 cylinders to the brackets.",
+           "Set the 5 deg: level the two W6 beams side to side and end to end with the leveling jacks (a level on the top flanges). Then put a digital angle gauge on top of a rail: it must read 5.0 deg. The rail angle is cut into the cross plates, so only the W6 level is adjusted, never the rails.",
+           "Before setting the machine down, extend the cylinders about 3.1 in. With them fully retracted the ring face is about 42.9 in from the portal face and the machine is about 45.9 in long, so its nose would stick about 3 in into the soil face.",
+           "Set the machine on the rails and check it slides."],
+    check="All bolts go in by hand; the 4 cylinder rod ends line up in one plane; rail top reads 5.0 deg with the W6 beams level.")
 
 # ---------------- N: thrust ring ----------------
 job("N01","N","X","Thrust plate PJ-111 cut by an outside shop (BOM-241)",

@@ -1071,6 +1071,33 @@
 "opt": false
 },
 {
+"id": "R31",
+"ph": "R",
+"lane": "H",
+"t": "Drill and tap 6 cover screw holes in the front retainer FR",
+"hrs": 0.7,
+"ppl": 1,
+"dep": [
+"R29",
+"S09",
+"A25"
+],
+"steps": [
+"Lay the new seal cover on the FRONT face of FR, centred on the bore, with no cover hole at 6 o'clock (the outtake notch). Transfer-punch the 6 holes: they sit on a 9.70 in circle, 60 deg apart, first one at 3 o'clock.",
+"Drill #7 (0.201 in) right through, tap 1/4-20 right through.",
+"Cut six 1/4-20 button head screws (BOM-037, on hand) down to 3/8 in under the head and dress the thread."
+],
+"check": "With cover and washer on, no screw end sticks out of the back of FR: the front bearing's outer ring sits right against it.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
 "id": "R27",
 "ph": "R",
 "lane": "H",
@@ -3201,7 +3228,8 @@
 "Set the stack on the bar, centred on the 12 bolt holes. The hub is wider than the bar's middle, so it only sits on the bar along two arcs, about 4.3 in each.",
 "Outside: fill the 1/4 in groove along both arcs and grind it flush. The paddles and gussets sit right against it.",
 "Front side: 1/4 in fillet in the corner between the bar's round middle and the front face of the first ring, and along the short straight bar edges. Reach it from the front, top and bottom.",
-"After cooling, check the bore with calipers at 4 depths. Welding can shrink it. File or flap-wheel high spots until a 140.2 mm gauge disc passes."
+"After cooling, check the bore with calipers at 4 depths. Welding can shrink it. File or flap-wheel high spots until a 140.2 mm gauge disc passes.",
+"File the outside of the last 1 in at the rear end smooth, with no step or pinhole at the seam: the front seal V-ring sits there."
 ],
 "check": "Bore over 140.1 mm at every depth, so the rod slides in. Rear end of the hub flat (it pushes on the front bearing).",
 "parts": "",
@@ -3268,6 +3296,7 @@
 "Paddle pair: fill the V along the top, the step and the tip. Leave it flush.",
 "Paddles to bar and to hub: fill the 1/4 in grooves on both sides. Grind flush, because the gussets sit flat over them.",
 "Clamp the 4 gussets on (helper). The outer edge at the hub is up to 1/8 in open: that is normal, fill it.",
+"Nothing may stick out behind the paddles' rear edge (Z 3.75) near the hub, weld included: the front retainer's bolt heads pass 0.115 in behind it. Grind any crown flush.",
 "Gussets to bar: fill the 5/16 in groove on the outer edge. Keep it flush, 1/16 in crown at most. The 7/16 plate-bolt nuts sit 0.15 in away, so a fillet does not fit.",
 "Gussets to paddle: 1/4 in fillet along the slope and the short top edge.",
 "Gussets to hub: 1/2 in fillet, 3 passes, plus the gap. Close the paddle root up to Z 3.75.",
@@ -4153,6 +4182,29 @@
 "opt": false
 },
 {
+"id": "A25",
+"ph": "A",
+"lane": "X",
+"t": "Front seal parts: cover ring and V-ring (BOM-365, 366, 367)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Seal cover: 0.074 in (14 ga) steel, 10.20 in OD, 6.75 in bore, 6 holes. Check it is flat, and deburr the bore.",
+"2 rubber V-rings, type 170 VL (one is a spare).",
+"1 tube of RTV silicone sealant."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Not bought. Jan 4 is an assumed date.",
+"safety": "",
+"eta": "2027-01-04",
+"hold": false,
+"opt": false
+},
+{
 "id": "A19",
 "ph": "A",
 "lane": "X",
@@ -4346,13 +4398,14 @@
 "steps": [
 "Slide FS x3 over the front bearing (660 in the bores), notches at 6 o'clock around the outtake.",
 "Add the shims from A02, then FR.",
-"12 x 3/8-16 x 2-1/4 screws, criss-cross in 3 stages."
+"12 x 3/8-16 x 2-1/4 screws, criss-cross in 3 stages.",
+"No washers under these heads: they are only 0.115 in from the turning paddles."
 ],
 "check": "",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Torque is not in the records: about 30 ft-lb is typical for 3/8-16 in 1/2 in of steel thread; confirm. No front lip seal is drawn in Rev I: ask Sam if grease alone keeps the muck out of the front bearing.",
+"flag": "Torque is not in the records: about 30 ft-lb is typical for 3/8-16 in 1/2 in of steel thread; confirm.",
 "safety": "",
 "eta": "",
 "hold": false,
@@ -4380,6 +4433,36 @@
 "safety": "",
 "eta": "",
 "hold": true,
+"opt": false
+},
+{
+"id": "A26",
+"ph": "A",
+"lane": "H",
+"t": "Front seal cover on, packed with grease",
+"hrs": 0.7,
+"ppl": 1,
+"dep": [
+"A12",
+"A25",
+"R31",
+"S07"
+],
+"steps": [
+"Only after the end play is accepted (A12): the shims can't be changed with the cover on.",
+"Pack the space in front of the bearing full of grease (BOM-027), level with the front of FR.",
+"Thin bead of RTV round the back of the cover, outside the screw circle and round each hole. Keep it out of the bearing.",
+"6 x 1/4-20 screws cut to 3/8 in, one washer each, blue threadlocker, snug. Wipe the cover's front face clean: the V-ring lip runs on it.",
+"Measure from the cover's front face back to the front face of the bearing's inner ring (about 0.32 in) and write it down for A15."
+],
+"check": "Cover flat and centred: an even gap to the hub position all round (0.075 in nominal). Shaft still turns freely.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "The V-ring keeps dirt out but is not a pressure seal (10 psi at most; the chamber is designed for 14.5 psi). The packed grease is the backup.",
+"safety": "",
+"eta": "",
+"hold": false,
 "opt": false
 },
 {
@@ -4444,17 +4527,19 @@
 "dep": [
 "A23",
 "A12",
+"A26",
 "J17",
 "C16",
 "C22",
 "S08"
 ],
 "steps": [
-"FR and its bolts must already be on: the arms cover them.",
+"FR and its bolts must already be on: the arms cover them. So must the seal cover (A26).",
+"Stretch the V-ring (170 VL) onto the hub, lip facing the REAR. Set its front edge from the hub's rear end at the depth measured in A26 + 0.315 in (about 0.64 in), the same all round. Wipe a film of grease on the lip.",
 "Hub over the rod until the bar seats on the rod's front end. The design has Loctite 641 in the hub bore too.",
 "12 x M10 x 60 screws, class 12.9, blue threadlocker, star pattern in 3 stages."
 ],
-"check": "The bar is tight on the rod end (0.0015 in feeler). The hub's rear end touches the front bearing's inner ring, not the outer ring or FR. Turn the head once by hand: at least 1/16 in clear of the front ring and the outtake.",
+"check": "The bar is tight on the rod end (0.0015 in feeler). The hub's rear end touches the front bearing's inner ring, not the outer ring or FR. Measure the gap from the paddles to the FR bolt heads before tightening (0.115 in nominal; stop and tell Sam if it is under 1/16 in). Turn the head once by hand: the V-ring lip touches the cover all round, and at least 1/16 in clear of the front ring and the outtake.",
 "parts": "",
 "tools": "",
 "weld": [],

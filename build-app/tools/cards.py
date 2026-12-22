@@ -11,8 +11,8 @@ from pathlib import Path
 S, H, B, W = "Spindle cartridge", "Cutterhead", "Bulkhead box", "Seals and covers"
 B1, B2 = "Received Dec 18 (batch 1)", "Ordered Dec 21 (SK637269), due about Dec 28"
 SCS1, SCS2 = "BOM-233 (SendCutSend batch 1)", "BOM-349 (SendCutSend batch 2)"
-SPEEDY = "Shipped, due Dec 22"
-CIERRA = "Bought; delivery not confirmed (about Jan 4)"
+SPEEDY = "Shipped, due Dec 23"
+CIERRA = "Bought, being cut; due Dec 23"
 
 def seat(name, qty, what, stock, work, joins, grp=S):
     return dict(name=name, grp=grp, qty=qty, what=what, stock=stock, bom=SCS2, supplier="SendCutSend", make="Laser cut.",
@@ -47,7 +47,7 @@ CARDS = {
     'SH-118': dict(what="Short ring of jacking pipe on the rear plate that the first jacking pipe seats in; its 2 blocks take the pin bolts.",
         stock="NPS 20 Std pipe, 3.00 in as cut; 2 of the 2.5 in A36 cubes, full size",
         make="Cut by Cierra from the 22 ft jacking pipe, used as cut. Blocks arrive already sawn.",
-        work="Drill a clearance hole (about Ø1-5/16) in each block, 1.23 in from the face that sits on the bore. The bolts thread into nuts welded inside SH-117. Centre the ring with the F3 disc.", status="Pipe: "+CIERRA[0].lower()+CIERRA[1:]+"; blocks due Dec 22"),
+        work="Drill a clearance hole (about Ø1-5/16) in each block, 1.23 in from the face that sits on the bore. The bolts thread into nuts welded inside SH-117. Centre the ring with the F3 disc.", status="Pipe: "+CIERRA[0].lower()+CIERRA[1:]+"; blocks due Dec 23"),
     'SH-107': dict(stock="5 laser-cut A36 rings from SendCutSend batch 1: two 1/4 in and three 1/2 in (2.00 in thick in all, OD 19.88 in, holes 19.01, 19.01, 18.26, 17.51 and 16.76 in).", bom="BOM-233", supplier="SendCutSend (received)",
         make="Stack the 5 rings, biggest holes at the front, clamp and stitch-weld on the inside (Z02, Z10).",
         work="Inside steps form the cutting bevel; break the sharp front edge. 12 radial 1/4-20 taps at Z 1.75 (10 skin + 2 runner screws), drilled through the skin at fit-up.",

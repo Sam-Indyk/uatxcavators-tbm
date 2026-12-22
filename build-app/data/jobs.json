@@ -806,7 +806,7 @@
 "ppl": 1,
 "dep": [],
 "steps": [
-"Shipped Dec 17, expected Tuesday Dec 22.",
+"Shipped Dec 17. Tracking shows Wednesday Dec 23 (was Dec 22).",
 "BOM-001 square tubes, BOM-230 blocks (58 pieces, already sawn to 2.5 in cubes), BOM-225 flat bar 1/4 x 1/2 (bought for the dropped grate bars: spare)."
 ],
 "check": "",
@@ -815,7 +815,7 @@
 "weld": [],
 "flag": "",
 "safety": "",
-"eta": "2026-12-22",
+"eta": "2026-12-23",
 "hold": false,
 "opt": false
 },
@@ -2849,15 +2849,15 @@
 "dep": [],
 "steps": [
 "14 pipes at 18.00 in and 1 socket ring at 3.00 in, about 1,730 lb: forklift needed.",
-"Cierra is paid by ACH through the university; the school pays on Dec 30, so delivery is after that."
+"Sam, Dec 22: Cierra is cutting the pipes now, and they are expected Wednesday Dec 23."
 ],
 "check": "",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Jan 4 is an assumed date: no delivery date has been confirmed.",
+"flag": "",
 "safety": "",
-"eta": "2027-01-04",
+"eta": "2026-12-23",
 "hold": false,
 "opt": false
 },

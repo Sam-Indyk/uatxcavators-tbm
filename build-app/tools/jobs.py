@@ -126,8 +126,8 @@ job("R02","R","H","Receive laser batch 1: count and check every part", hrs=2, pp
     check="Every line counted; anything missing or wrong reported to Sam the same day.")
 job("R03","R","H","Mark every laser part with its part number and orientation", hrs=1, ppl=2, dep=["R02"],
     steps=["Paint-marker the part number on every part. SH-103, SH-112, SH-104 and both SH-105 are all Ø19.88 in and look alike; SH-117 is Ø20.00. Mark them before anything else.","On every plate mark FRONT FACE and 12 o'clock (breather side on the bulkhead plates).","Bag and label the CH-103 slices (16) and CH-110 layers so they don't get lost. Mark CH-112 'NOT USED'."])
-job("R25","R","X","Speedy Metals delivery: tubes, flat bar, square blocks (order S1157802)", eta="2026-12-22",
-    steps=["Shipped Dec 17, expected Tuesday Dec 22.","BOM-001 square tubes, BOM-230 blocks (58 pieces, already sawn to 2.5 in cubes), BOM-225 flat bar 1/4 x 1/2 (bought for the dropped grate bars: spare)."])
+job("R25","R","X","Speedy Metals delivery: tubes, flat bar, square blocks (order S1157802)", eta="2026-12-23",
+    steps=["Shipped Dec 17. Tracking shows Wednesday Dec 23 (was Dec 22).","BOM-001 square tubes, BOM-230 blocks (58 pieces, already sawn to 2.5 in cubes), BOM-225 flat bar 1/4 x 1/2 (bought for the dropped grate bars: spare)."])
 job("R04","R","H","Receive and count the Speedy Metals steel", hrs=1, ppl=1, dep=["R25"],
     steps=["BOM-001: 8 tubes at 20.50 in, 8 struts at 4.65 in, 8 struts at 3.10 in (HSS 2x2x1/4, a square steel tube).","BOM-230: 58 cubes, 2.5 in: 2 for the socket ring, 56 for the 14 pipes.","Find the mill cert: the tubes should be A500 Gr C (most stock is dual B/C). Tell Sam if it says Gr B only."])
 job("R05","R","H","Receive and tag the pipe", hrs=0.5, ppl=1,
@@ -341,9 +341,8 @@ job("T10","T","W","Weld the bands and gussets", hrs=3, dep=["T09"],
     steps=["Tack all, then weld in opposite pairs around the box. Bands to both plates along both edges. Gussets to both plates and to the band face.",COOL],
     weld=[("8 bands SH-114 to SH-104 and SH-117","3/16 in fillet (AISC minimum governs)","32 welds x 5.25 in"),
           ("4 gussets SH-106 to plates and band face","3/16 in fillet","12 welds")])
-job("T11","T","X","Cierra pipe pieces delivered (BOM-031)", eta="2027-01-04",
-    steps=["14 pipes at 18.00 in and 1 socket ring at 3.00 in, about 1,730 lb: forklift needed.","Cierra is paid by ACH through the university; the school pays on Dec 30, so delivery is after that."],
-    flag="Jan 4 is an assumed date: no delivery date has been confirmed.")
+job("T11","T","X","Cierra pipe pieces delivered (BOM-031)", eta="2026-12-23",
+    steps=["14 pipes at 18.00 in and 1 socket ring at 3.00 in, about 1,730 lb: forklift needed.","Sam, Dec 22: Cierra is cutting the pipes now, and they are expected Wednesday Dec 23."])
 job("T12","T","H","Prep the socket ring", hrs=1, ppl=1, dep=["T11","S05"],
     steps=["Check the 3.00 in ring: ends square within 1/32 in (it is used as cut). Deburr.",GRIND+" OD at the plate end; inside at the 2 pin-block spots (3 and 9 o'clock)."])
 job("T13","T","H","Fit the socket ring and pin blocks on SH-117", hrs=1, ppl=2, dep=["T12","T10","T01","F03"],

@@ -5417,7 +5417,7 @@
 "Heaviest pieces: base about 500 lb, beams 256 lb each. Use the gantry crane or forklift.",
 "Bolt the 4 beams together with the straps, then the foot, brackets and kickers. Pin the 4 cylinders to the brackets.",
 "Set the 5 deg: level the two W6 beams side to side and end to end with the leveling jacks (a level on the top flanges). Then put a digital angle gauge on top of a rail: it must read 5.0 deg. The rail angle is cut into the cross plates, so only the W6 level is adjusted, never the rails.",
-"Before setting the machine down, extend the cylinders about 3.1 in. With them fully retracted the ring face is about 42.9 in from the portal face and the machine is about 45.9 in long, so its nose would stick about 3 in into the soil face.",
+"Cut a recess about 4 in deep in the soil face for the cutterhead before setting the machine down. With the cylinders fully retracted (the most room there is) the ring face is about 42.9 in from the portal face and the machine is about 45.9 in long, so the cutterhead needs about 3 in, plus 1 in of working room. Do not extend the cylinders first: that moves the ring toward the face and makes the gap smaller.",
 "Set the machine on the rails and check it slides."
 ],
 "check": "All bolts go in by hand; the 4 cylinder rod ends line up in one plane; rail top reads 5.0 deg with the W6 beams level.",

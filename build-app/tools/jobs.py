@@ -6,22 +6,23 @@ import json, sys
 
 PHASES = [
  ("S", "0. Lab setup and safety", "Everything that has to be true before the first arc."),
- ("F", "1. Fixtures", "Build these while waiting for parts. They hold each weldment square: there is no lathe and no job shop, so parts are used as welded."),
- ("R", "2. Receiving and metal prep", "Count, mark, measure, deburr, degrease and grind every part before it goes near the weld table."),
- ("U", "3. Sub-welds (stubs)", "Small welds that must be done before the stubs go through the bulkhead box."),
- ("B", "4. Bulkhead box", "The box that holds the bearings. The bearing seats are laser-cut rings, so nothing is bored."),
- ("G", "5. Centre wedge CH-110", "Hard steel blade on a laminated base. The blade is not cut or ordered yet."),
- ("T", "6. Thrust box", "Rear box of the shell with the socket ring the first jacking pipe seats in."),
- ("C", "7. Cutterhead (Daniel's arms and cutter mount)", "Laminated bar, hub ring stack, paddles, gussets, and two bolt-on cutter plates with trapped nuts."),
- ("J", "8. Spindle rod", "140 mm chrome rod: drill and tap both ends on the drill press. No lathe, no welding on it."),
- ("M", "9. Shell frame", "Thrust box and bulkhead box joined by 8 tubes and 2 ring plates on fixture F4."),
- ("A", "10. Spindle and cutterhead assembly", "Bearings slipped on with Loctite, bolt-on seat rings, seal, cutterhead, wedge and cutters."),
- ("D", "11. Drive bay (motor side paused)", "Motor mount, coupling, motor, hoses. Must be done before the skin closes the shell."),
- ("Z", "12. Close the shell", "Front ring, skin, runners. Skin goes on LAST."),
- ("L", "13. Launch frame LF-200", "Bolt-together frame for the 5 degree pit launch. Steel not bought, no shop drawings yet."),
- ("N", "14. Thrust ring", "Open-top ring the cylinders push on. It pushes the last pipe."),
- ("X", "15. Dry tests", "Spin, thrust, torque reaction, conditioning flow, E-stop, proof load."),
- ("P", "16. Jacking pipes", "Pin blocks into the 14 pipes. Not needed for the dry tests."),
+ ("K", "1. Front ring SH-107 (sharp face)", "5 laser-cut rings stacked and welded into the cutting edge. All 5 are on site, so this can start now. It goes on the machine when the shell is closed."),
+ ("F", "2. Fixtures", "Build these while waiting for parts. They hold each weldment square: there is no lathe and no job shop, so parts are used as welded."),
+ ("R", "3. Receiving and metal prep", "Count, mark, measure, deburr, degrease and grind every part before it goes near the weld table."),
+ ("U", "4. Sub-welds (stubs)", "Small welds that must be done before the stubs go through the bulkhead box."),
+ ("B", "5. Bulkhead box", "The box that holds the bearings. The bearing seats are laser-cut rings, so nothing is bored."),
+ ("G", "6. Centre wedge CH-110", "Hard steel blade on a laminated base. The blade is not cut or ordered yet."),
+ ("T", "7. Thrust box", "Rear box of the shell with the socket ring the first jacking pipe seats in."),
+ ("C", "8. Cutterhead (Daniel's arms and cutter mount)", "Laminated bar, hub ring stack, paddles, gussets, and two bolt-on cutter plates with trapped nuts."),
+ ("J", "9. Spindle rod", "140 mm chrome rod: drill and tap both ends on the drill press. No lathe, no welding on it."),
+ ("M", "10. Shell frame", "Thrust box and bulkhead box joined by 8 tubes and 2 ring plates on fixture F4."),
+ ("A", "11. Spindle and cutterhead assembly", "Bearings slipped on with Loctite, bolt-on seat rings, seal, cutterhead, wedge and cutters."),
+ ("D", "12. Drive bay (motor side paused)", "Motor mount, coupling, motor, hoses. Must be done before the skin closes the shell."),
+ ("Z", "13. Close the shell", "Fit the finished front ring, then the skin and runners. Skin goes on LAST."),
+ ("L", "14. Launch frame LF-200", "Bolt-together frame for the 5 degree pit launch. Steel not bought, no shop drawings yet."),
+ ("N", "15. Thrust ring", "Open-top ring the cylinders push on. It pushes the last pipe."),
+ ("X", "16. Dry tests", "Spin, thrust, torque reaction, conditioning flow, E-stop, proof load."),
+ ("P", "17. Jacking pipes", "Pin blocks into the 14 pipes. Not needed for the dry tests."),
 ]
 
 J = []
@@ -79,6 +80,26 @@ job("S25","S","W","Test welds and settings on scrap", hrs=2.0, ppl=1, dep=["S23"
     steps=["On 1/2 in scrap tee joints, run horizontal fillets at 3/16, 1/4 and 5/16 in (5/16 is the largest single pass).","Run a 1/8 in seal weld of 1/2 NPS pipe scrap through a hole in 1/2 in plate (that is what the stubs will be).","Break test one 1/4 in fillet: hammer the upright plate over and look at the root. It must be fused into the corner, no unfused root.","Write the volts and wire speed that worked for each size on a card taped to the welder."],
     check="Fillet gauge confirms each size; break test shows root fusion.")
 
+# ---------------- K: front ring (all parts on site, first real weld) ----------------
+job("Z02","K","H","Front ring SH-107: prep and stack the 5 laser-cut rings", hrs=2, ppl=2, dep=["R02","S05"],
+    steps=["Find the 5 rings from laser batch 1. All are 19.88 in outside. Front to rear: two 1/4 in rings with a 19.01 in hole, then 1/2 in rings with 18.26, 17.51 and 16.76 in holes. Stacked they are 2.00 in thick.",
+           "Deburr just these 5 pieces (no need to wait for the rest of batch 1). Leave the outside edges square: the skin sits on them.",
+           "On the two 1/4 in rings, grind a 1/8 in bevel at 45 deg on the hole edge where they touch each other. The two bevels make a V for the weld, because these two holes are the same size and leave no step.",
+           "Flap-disc the hole edges and the 3/8 in steps to bright metal where the stitches go, then wipe with acetone. The plate comes oiled.",
+           "Stack on the flat table with the 16.76 in ring at the BOTTOM and the two 1/4 in rings on top. The steps then face up, so the welds are easy to reach. The 1/4 in end is the cutting face and points forward on the machine.",
+           "Line up the outsides with a square all round. Clamp with at least 6 C-clamps evenly spaced."],
+    check="5 pieces, 2.00 in thick. Outsides line up within 1/32 in all round (feel each seam with a fingernail). Stack sits flat on the table.")
+job("Z10","K","W","Front ring SH-107: stitch-weld the 5 rings together", hrs=2, dep=["Z02","S25"],
+    steps=["Weld only on the INSIDE. Do NOT weld the outside: the skin sits on it.",
+           "First the V between the two 1/4 in rings: 8 stitches, 1 in long, evenly spaced. Keep the heat low, because these rings are only 0.435 in wide.",
+           "Then the 3 step corners: 8 stitches, 1 in long, per seam. Stagger each seam's stitches from the seam before it.",
+           "Weld opposite pairs around the ring to keep it flat. Move the clamps as you go.",
+           COOL+" Unclamp, check flat on the table, wire-brush. Grind the V stitches flush. Lightly break the sharp front inside edge with a flap disc."],
+    weld=[("The two 1/4 in front rings to each other, at the hole edge","1/8 in V groove stitches, 1 in long, ground flush (suggested size)","8 stitches"),
+          ("SH-107 step corners, inside (3 seams)","3/16 in fillet stitches, 1 in long","24 stitches")],
+    check="Ring flat on the table within 1/16 in. Outside clean, with no weld or spatter where the skin goes.",
+    flag="The V weld between the two 1/4 in rings is a suggested size. The front layer was changed from one 1/2 in ring to two 1/4 in rings on Dec 14, and no weld for that seam is in the design records. Confirm it before welding.")
+
 # ---------------- F: fixtures ----------------
 job("F01","F","H","F1 weld table datum: check and fix flatness", hrs=2, ppl=2,
     steps=["Lay the 4 ft straightedge across the table in 6 directions over the work area (about 24 x 24 in).","Feeler under it. Grind high spots or shim low spots until a 1/32 in (0.031) blade does not pass anywhere.","Mark the centre of the work area and scribe two lines at 90 deg through it. Mark 8 lines at 22.5 + k x 45 deg (the tube lines) so plates can be clocked."],
@@ -102,7 +123,7 @@ job("F07","F","H","F7 skin roll template R 10.0 in", hrs=1, ppl=1,
 job("R01","R","X","Laser batch 1 delivered (SendCutSend SG477173, FedEx Freight PRO 300477002540)", eta="2026-12-18",
     steps=["1 pallet, 370 lb, NO liftgate booked: have the forklift ready or 3 people to hand-unload. Someone must sign."])
 job("R02","R","H","Receive laser batch 1: count and check every part", hrs=2, ppl=3, dep=["R01"],
-    steps=["Count against the BOM-233 DXF list (19 lines): SH-103, SH-112, SH-104, SH-117, SH-105 x2, SH-116 x16, SH-114 x8, SH-106 x4, SH-120 x2, SH-108 skin blanks x2, CH-103 slices x16, CH-110 base layers, CH-112 pilot ring (no longer used), and the 4 SH-107 front-ring layers.","Caliper the thickness of each part type. Check plate flatness with the straightedge (1/32 in).","Check hole positions on the big plates with the 1/8 in drill templates.","Photograph the parts, log the date received in the Master BOM."],
+    steps=["Count against the BOM-233 DXF list (19 lines): SH-103, SH-112, SH-104, SH-117, SH-105 x2, SH-116 x16, SH-114 x8, SH-106 x4, SH-120 x2, SH-108 skin blanks x2, CH-103 slices x16, CH-110 base layers, CH-112 pilot ring (no longer used), and the 5 SH-107 front-ring pieces (two at 1/4 in and three at 1/2 in).","Caliper the thickness of each part type. Check plate flatness with the straightedge (1/32 in).","Check hole positions on the big plates with the 1/8 in drill templates.","Photograph the parts, log the date received in the Master BOM."],
     check="Every line counted; anything missing or wrong reported to Sam the same day.")
 job("R03","R","H","Mark every laser part with its part number and orientation", hrs=1, ppl=2, dep=["R02"],
     steps=["Paint-marker the part number on every part. SH-103, SH-112, SH-104 and both SH-105 are all Ø19.88 in and look alike; SH-117 is Ø20.00. Mark them before anything else.","On every plate mark FRONT FACE and 12 o'clock (breather side on the bulkhead plates).","Bag and label the CH-103 slices (16) and CH-110 layers so they don't get lost. Mark CH-112 'NOT USED'."])
@@ -123,7 +144,7 @@ job("R09","R","H","Measure every HSS piece and record", hrs=1.5, ppl=1, dep=["R0
 job("R12","R","H","Grind weld zones on all 24 HSS pieces", hrs=3, ppl=2, dep=["R08","S05"],
     steps=[GRIND+" On HSS: 1 in back from both ends, all 4 faces.","Do not grind the end faces themselves (they are the bearing faces)."])
 job("R13","R","H","Deburr all batch 1 laser parts", hrs=3, ppl=2, dep=["R02","S05"],
-    steps=["File or flap-disc the dross off the bottom edge of every cut and every hole.","Break sharp edges lightly (do not round the plate ODs that the skin sits on)."])
+    steps=["File or flap-disc the dross off the bottom edge of every cut and every hole.","Break sharp edges lightly (do not round the plate ODs that the skin sits on).","The 5 front ring pieces are deburred and degreased in Z02."])
 job("R14","R","H","Degrease the batch 1 laser parts (pickled and oiled steel)", hrs=1, ppl=2, dep=["R13"],
     steps=["SendCutSend HRPO plate comes oiled. Wipe both faces of every part with acetone.","Keep the cleaned parts off the floor, covered."])
 job("R15","R","H","Tap the 12 front seat holes in SH-103 (3/8-16)", hrs=2, ppl=1, dep=["R14","S09"],
@@ -481,19 +502,6 @@ job("D07","D","H","Run the motor hoses and the water, breather and pressure line
     steps=["PTFE paste on NPT threads (not on JIC/ORB seal faces).","3 in muck hose through the ring notches to the outtake stub. Nozzle and pressure-port lines. Breather line.","Leak-check every fitting at pressure before the skin goes on."])
 
 # ---------------- Z: close the shell ----------------
-job("Z02","Z","H","Stack and clamp the 4 laser layers of the front ring SH-107", hrs=1.5, ppl=2, dep=["R13","S05"],
-    steps=["The 4 laser layers from SendCutSend batch 1 (2.00 in thick in all, OD 19.88 in so the skin fits over it).",
-           "Lay out the 4 layers by their part marks. The inside diameters step: the layer with the BIGGEST hole goes at the FRONT (Z 0), so the steps make the inside cutting bevel. The rear layer (Z 1.5 to 2.0) carries the screw taps.",
-           "Grind the mill scale off a 1/2 in band at the inside step corners where the stitches go. "+GRIND,
-           "Stack front layer DOWN on the flat table. Line up the ODs with a straightedge all round and the 12 o'clock marks on all layers. Clamp with at least 6 C-clamps evenly spaced."],
-    check="OD lined up within 1/32 in all round (feel each seam with a fingernail; no layer stands proud). Stack sits flat on the table.")
-job("Z10","Z","W","Stitch-weld the front ring layers", hrs=1.5, dep=["Z02"],
-    steps=["Weld only at the INSIDE step corners (where each layer steps out from the one behind it). Do NOT weld the outside: the skin sits on the OD.",
-           "1 in stitches, 8 per seam, evenly spaced. Stagger each seam's stitches from the seam before it. Weld opposite pairs around the ring to keep it flat.",
-           "Keep every stitch at least 1/2 in away (around the ring) from the 12 screw spots marked on the rear layer (10 skin screws + 2 runner screws at Z 1.75).",
-           COOL+" Unclamp, check flat on the table, wire-brush. Lightly break the sharp front inside edge with a flap disc."],
-    weld=[("SH-107 front ring layers, inside step corners (3 seams)","3/16 in fillet stitches, 1 in long","24 stitches")],
-    check="Ring flat on the table within 1/16 in. OD clean with no weld or spatter where the skin goes.")
 job("Z04","Z","X","Skin panels rolled to R 10 in (no roller found yet)",
     steps=["2 blanks, 16 gauge, 35.5 in long, on site since Dec 18.","Accept the short flat at the seam (Sam, Dec 16). Check each panel against the F7 template on return."],
     flag="No shop found, so no date. Every dry test waits on the skin.")

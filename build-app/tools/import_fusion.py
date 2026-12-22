@@ -15,6 +15,7 @@ import json, sys, re
 from pathlib import Path
 import numpy as np
 from cards import update_cards
+from front_ring import split_front_ring
 
 HERE = Path(__file__).resolve().parent.parent
 src, label = Path(sys.argv[1]), sys.argv[2]
@@ -81,9 +82,10 @@ if miss:
     print('UNMAPPED', len(miss)); [print('  ', x) for x in sorted(set(miss))]; sys.exit(1)
 
 pos = np.concatenate(pos_all); idx = np.concatenate(idx_all)
-(HERE / 'data/mesh.bin').write_bytes(pos.tobytes() + idx.tobytes())
 pj = HERE / 'data/parts.json'; P = json.loads(pj.read_text())
 P.update(bodies=bodies, posBytes=int(pos.nbytes), nVert=int(vo), nIdx=int(io), source=label)
+pos, idx = split_front_ring(P, pos, idx)
+(HERE / 'data/mesh.bin').write_bytes(pos.tobytes() + idx.tobytes())
 update_cards(P['parts'])
 pj.write_text(json.dumps(P, separators=(',', ':')))
-print(len(bodies), 'bodies', vo, 'verts', io, 'idx', (HERE / 'data/mesh.bin').stat().st_size, 'bytes')
+print(len(P['bodies']), 'bodies', P['nVert'], 'verts', P['nIdx'], 'idx', (HERE / 'data/mesh.bin').stat().st_size, 'bytes')

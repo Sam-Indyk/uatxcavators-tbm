@@ -289,7 +289,7 @@ J('T07', 'SH-111', [feeler('SH-111', 'SH-104', label='Re-feeler after tacking')]
 J('T08', 'SH-111 SH-104 SH-117', [weld('SH-111', 'SH-104', label='Struts to SH-104, all round'), weld('SH-111', 'SH-117', label='Struts to SH-117')], view='tbox')
 J('T09', 'SH-114 SH-106', [fit('SH-114', None), fit('SH-106', None)], view='tbox')
 J('T10', 'SH-114 SH-106', [weld('SH-114', 'SH-104 SH-117', label='Bands to both plates'), weld('SH-106', 'SH-104 SH-117 SH-114', label='Gussets to plates and band')], view='tbox')
-J('T11', 'SH-118@Socket PJ-101@Pipe SH-107', [simple('deliver', 'SH-118@Socket PJ-101@Pipe SH-107', label='Cierra: 14 pipes, socket ring')])
+J('T11', 'SH-118@Socket PJ-101@Pipe', [simple('deliver', 'SH-118@Socket PJ-101@Pipe', label='Cierra: 14 pipes, socket ring')])
 J('T12', 'SH-118@Socket', [simple('square', 'SH-118@Socket', label='Ends square within 1/32 in'), grind('SH-118@Socket', 'SH-117 SH-118@Pin', label='Grind OD and pin-block spots')])
 J('T13', TBOX + ' ' + SOCK, [simple('flip', TBOX, label='Flip: SH-117 rear face up'), fit('SH-118', [0, 0, 25]), holes('BOLT-PIN#0,6', 'SH-104', op='plug', dia=1.25 * IN, length=6, axis=[0, 0, -1], back=-6)], view='rear')
 J('T14', SOCK + ' SH-117', [weld('SH-118@Socket', 'SH-117', label='Ring OD to SH-117 all round'), weld('SH-118@Pin', 'SH-118@Socket SH-117', label='Pin blocks to the bore and plate')], view='rear')
@@ -362,7 +362,7 @@ J('D05', 'COUPLING MOUNT MOTOR', [fit('COUPLING', [0, 0, 20]), fit('MOUNT', [0, 
 J('D06', 'MOTOR', [simple('deliver', 'MOTOR', label='Hoses, fittings, HPU power')])
 J('D07', 'MOTOR SH-122 SH-113', [dict(t='hose', paths=paths_out(hoses), label='Motor hoses, water, breather, pressure lines')], view='rear')
 # Z: close the shell
-J('Z02', 'SH-107', [edges('SH-107', label='Grind the inside step corners'), simple('fit', 'SH-107', label='Stack 4 layers, line up ODs, clamp', frm=[0, 0, -20])])
+J('Z02', 'SH-107', [edges('SH-107', label='Grind the inside step corners'), fit('SH-107@4,', [0, 0, -8], label='Smallest hole at the rear')] + [fit('SH-107@' + s, [0, 0, -20], label=t) for s, t in (('3,', 'Next 1/2 in ring'), ('2,', 'Next 1/2 in ring'), ('rear', 'First 1/4 in ring'), ('front', 'Second 1/4 in ring, line up the outsides, clamp'))])
 def ring_stitches(seams, per=8, L=1.0 * IN):
     """1 in stitch arcs at the inside of the front-ring layer seams, staggered seam to seam."""
     out = []
@@ -372,8 +372,9 @@ def ring_stitches(seams, per=8, L=1.0 * IN):
             a = a0 + np.linspace(0, L / r, 6)
             out.append(np.c_[r * np.cos(a), r * np.sin(a), np.full(6, z)])
     return out
-_ZS = [(z, float(np.interp(z, [0, 4.19, 5.08], [25.09, 23.72, 21.28])) + 0.05) for z in (1.27, 2.54, 3.81)]
-J('Z10', 'SH-107', [wpath([p[:2] for p in ring_stitches(_ZS)], tack=True, label='Tack each stitch spot'), wpath(ring_stitches(_ZS), label='1 in stitches at the 3 inside seams, staggered')])
+# (z, radius) of the seam between the two 1/4 in rings, then the 3 step corners
+_ZS = [(0.25 * IN, 9.505 * IN - 0.05)] + [(z * IN - 0.12, r * IN - 0.12) for z, r in ((0.5, 9.505), (1.0, 9.130), (1.5, 8.755))]
+J('Z10', 'SH-107', [wpath([p[:2] for p in ring_stitches(_ZS)], tack=True, label='Tack each stitch spot'), wpath(ring_stitches(_ZS), label='1 in stitches at the 4 inside seams, staggered')])
 J('Z04', 'SH-108', [simple('decide', 'SH-108', label='Find a shop to roll to R 10 in')])
 J('Z05', 'SH-120', [holes('SCREW-RUN', [0, 0, 45], op='csk', dia=0.5 * IN, length=2.0, back=2.0, label='82 deg countersinks'), edges('SH-120', label='Deburr')], view='below')
 J('Z07', 'MOTOR COUPLING MOUNT', [simple('inspect', 'MOTOR COUPLING MOUNT', label='Final drive-bay check')], view='rear')

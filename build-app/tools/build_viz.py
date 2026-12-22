@@ -193,6 +193,10 @@ plug_seam = [circle([0, 0, z], [0, 0, 1], 11.0, 48) for z in (M.bbox(M.select('S
 _b = M.bbox(M.select('SEAT-BOX')[0])
 _z0 = min(M.bbox(i)[0][2] for i in M.select('SEAT-BOX')); _z1 = max(M.bbox(i)[1][2] for i in M.select('SEAT-BOX'))
 seat_seams = [circle([0, 0, z], [0, 0, 1], 13.7, 48) for z in np.linspace(_z0, _z1, 7)[1:]]
+# RS stack: 6 seams on the 12 in OD and the weld to the rear plate, open at the pipe notch (6 o'clock)
+rear_seams = [circle([0, 0, ZR + 1.27 * k], [0, 0, 1], 15.3, 60, 104, 332) for k in range(1, 7)]
+rear_stitch = [circle([0, 0, ZR + 1.27 * k], [0, 0, 1], 15.3, 8, a0, 19) for k in (4, 5, 6) for a0 in np.linspace(104, 417, 8)]
+rear_base = [circle([0, 0, ZR + 0.3], [0, 0, 1], 15.6, 60, 104, 332)]
 # motor-mount bracket welds (approximate: 4 tubes at the mount plate station)
 brk = []
 for i in M.select('SH-101:l2,4,6,8'):
@@ -232,9 +236,9 @@ J('R13', LASER1, [edges(LASER1, label='File/flap disc the dross off every edge a
 J('R14', LASER1, [simple('wipe', LASER1, label='Acetone on both faces')])
 J('R15', 'SH-103', [hole_list(ring_bolts(FRONT12, ZF, 1), op='tap', dia=0.375 * IN, label='Tap 3/8-16, 12 holes')], view='front')
 J('R29', SEATS, [simple('count', SEATS, label='22 seat rings: count and mark'), edges(SEATS, n=6, label='Deburr'), simple('measure', SEATS, label='Stack heights, try the bearing')], view='bench', note='BX-A is drawn as 3 rings of 1/2 in; the real parts are 6 rings of 1/4 in.')
-J('R27', 'SH-112 SEAT-REAR#0', [hole_list(ring_bolts(REAR8, ZR, -1), op='drill', dia=0.3125 * IN, label='RS ring as template: drill 5/16, 8 holes'), hole_list(ring_bolts(REAR8, ZR, -1), op='tap', dia=0.375 * IN, label='Tap 3/8-16')], view='rear')
+J('R27', 'SEAT-REAR SEAL-LIP SEAL-CAP', [edges('SEAT-REAR', label='Bevel the outside edges', t='deburr'), hole_list(ring_bolts(REAR8, ZR + 10.8, -1), op='drill', dia=0.53 * IN, label='Seal parts: open the 8 holes to 17/32')], view='rear')
 J('R28', 'SH-124', [simple('deliver', 'SH-124', label='1/4 in pipe nipple')])
-J('R17', 'SH-103 SH-112', [hole_list(ring_bolts(FRONT12, ZF, 1, 1.2), op='plug', dia=0.375 * IN, label='Front seat holes'), hole_list(ring_bolts(REAR8, ZR, -1, 1.2), op='plug', dia=0.375 * IN, label='Rear seat holes')])
+J('R17', 'SH-103 SH-112', [hole_list(ring_bolts(FRONT12, ZF, 1, 1.2), op='plug', dia=0.375 * IN, label='Front seat holes')])
 J('R18', STUBS, [saw(STUBS, label='Saw stubs to length'), grind(STUBS, 'SH-103 SH-112', label='Grind weld zones bright')])
 J('R20', 'SH-103 SH-112 SH-116', [grind('SH-103 SH-112', 'SH-119 SH-116 ' + CORE + ' ' + STUBS, label='Strut footprints, rib lines, sleeve band, stub holes'), grind('SH-116', 'SH-103 SH-112 ' + CORE, label='Rib edges')])
 J('R26', 'BOX-SLEEVE', [saw('BOX-SLEEVE', label='Cut to longest strut minus the BX-A stack (~3.150 in)'), simple('measure', 'BOX-SLEEVE', label='Check against the longest strut')])
@@ -270,9 +274,13 @@ J('B13', 'SH-116 SH-119 SH-112 ' + CORE, [weld('SH-116', 'SH-112', label='1) Rib
                                           weld('SH-119', 'SH-112', label='2) Struts to SH-112, 3/16 all round')], view='rear')
 J('B14', BOX, [simple('flip', BOX, label='Flip the box front-plate down (2 people)')])
 J('B15', 'SH-116 SH-119 SH-103 ' + CORE, [weld('SH-116', 'SH-103', label='Ribs to SH-103'), weld('SEAT-BOX', 'SH-103', label='Front seat ring to SH-103'), weld('SH-119', 'SH-103', label='Struts to SH-103')], view='front')
+J('B27', 'SEAT-REAR', [fit('SEAT-REAR', [0, 0, 25], label='Stack the 7 rings, line up the bores, clamp')], props=['table'], view='rear')
+J('B28', 'SEAT-REAR', [wpath(rear_seams[:3], label='Seams 1 to 3, all round except the notch'), wpath(rear_stitch, label='Seams 4 to 6, 8 stitches x 2 in')], view='rear')
+J('B29', 'SEAT-REAR', [simple('bore', 'SEAT-REAR', label='Try the bearing, dress the bore'), hole_list(ring_bolts(REAR8, ZR + 8.9, -1), op='drill', dia=0.4219 * IN, label='Drill 27/64, 1-1/8 in deep'), hole_list(ring_bolts(REAR8, ZR + 8.9, -1), op='tap', dia=0.5 * IN, label='Tap 1/2-13')], view='rear')
+J('B30', 'SEAT-REAR SH-112', [fit('SEAT-REAR', [0, 0, 25], label='Stack on the rear plate, notch at 6 o\'clock'), wpath(rear_base, label='3/8 in fillet, 1/2 in beside the notch')], view='rear')
 J('B16', STUBS, [fit(STUBS, [0, 0, 40])], view='box')
 J('B17', STUBS + ' SH-103 SH-112', [weld(STUBS, 'SH-103', label='Stubs at the front plate'), weld(STUBS, 'SH-112', label='Stubs at the rear plate')], view='box')
-J('B18', BOX, [simple('inspect', BOX, ref=['B23', 'B25', 'B26', 'B09', 'B10', 'B11', 'B12', 'B13', 'B15', 'B17'], label='Wire-brush and gauge every weld')])
+J('B18', BOX, [simple('inspect', BOX, ref=['B23', 'B25', 'B26', 'B09', 'B10', 'B11', 'B12', 'B13', 'B15', 'B28', 'B30', 'B17'], label='Wire-brush and gauge every weld')])
 J('B19', BOX, [simple('bore', 'SEAT-BOX', label='Try the real bearing in the seat'), simple('measure', BOX, label='Plate gap at 8 places, flatness, photos')], view='front')
 # G: wedge
 J('G01', 'CH-110@Blade', [simple('decide', 'CH-110@Blade', label='Blade not cut: pick how')])
@@ -352,7 +360,7 @@ J('A22', 'KOYO-29328 ' + br_front(), [simple('grease', 'KOYO-29328 ' + br_front(
 J('A09', ROD + ' SP-BR KOYO-29328 ' + br_front(), [fit(ROD + ' SP-BR KOYO-29328 ' + br_front(), [0, 0, -60], label='Lower into the box from the front')], view='front')
 J('A23', 'SEAT-FRONT RETAINER-F', [fit('SEAT-FRONT', [0, 0, -30]), fit('RETAINER-F', [0, 0, -30], label='Shims, then the retainer'), hole_list(ring_bolts(FRONT12, ZF - 4.4, 1), op='bolt', dia=0.375 * IN, label='12 x 3/8-16 x 2-1/4')], view='front')
 J('A12', ROD, [simple('dial', ROD, label='End play with a dial indicator')], view='front')
-J('A24', 'SEAT-REAR SEAL-LIP SEAL-CAP SEAL-140 ' + br_rear(), [fit('SEAT-REAR', [0, 0, 25], label='7 rear seat rings'), fit(br_rear(), [0, 0, 25], label='Rear bearing, free to float'), fit('SEAL-LIP SEAL-CAP SEAL-140', [0, 0, 25], label='Lip ring, cap and seal'), hole_list(ring_bolts(REAR8, ZR + 10.8, -1), op='bolt', dia=0.375 * IN, label='8 x 3/8-16 x 4-3/4')], view='rear')
+J('A24', 'SEAL-LIP SEAL-CAP SEAL-140 ' + br_rear(), [fit(br_rear(), [0, 0, 25], label='Rear bearing, free to float'), fit('SEAL-LIP SEAL-CAP SEAL-140', [0, 0, 25], label='Lip ring, cap and seal'), hole_list(ring_bolts(REAR8, ZR + 10.8, -1), op='bolt', dia=0.5 * IN, label='8 x 1/2-13 x 1-3/4')], view='rear')
 J('A14', 'BRE-DUCK', [fit('BRE-DUCK', [0, 0, 15])], view='rear')
 J('A15', HEAD + ' ' + MOUNTS + ' BOLT-HEAD', [fit(HEAD + ' ' + MOUNTS, [0, 0, -40]), bolts('BOLT-HEAD', label='12 x M10 x 60, blue threadlocker, star pattern')], view='headfront')
 J('A16', 'CH-110 BOLT-WEDGE', [fit('CH-110', [0, 0, -15], label='Spacer CH-117, then the wedge'), bolts('BOLT-WEDGE', label='4 x 1/2-13 x 2 flat heads')], note='The 1/2 in spacer CH-117 is not drawn.', view='headfront')

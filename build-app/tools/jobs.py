@@ -152,11 +152,10 @@ job("R15","R","H","Tap the 12 front seat holes in SH-103 (3/8-16)", hrs=2, ppl=1
 job("R29","R","H","Receive and prep the bearing seat rings (SH-121)", hrs=2.5, ppl=2, dep=["C01","S05"],
     steps=["22 pieces: FR x1, FS x3, BX-A x6, BX-T1 x1, BX-T2 x1, RS x7, RC2 x1, RC x1, BR x1. Paint-marker the code on each.","BX-T1: grind a 3/16 in x 45 deg corner off ONE outer edge, all the way round, and mark that face REAR. It has to clear the weld inside the sleeve.","Deburr every edge, including the bores. Do not enlarge the 250.15 mm bores: they are the bearing seats. Wipe with acetone.","Stack each set and caliper the height at 4 places: FS x3 (nominal 1.500 in), BX-A x6 (1.500), RS x7 (3.500). Write the real heights down: they set the sleeve length and the end-play shim.","Try a 23228 bearing outer ring in FS, BX-A and RS."],
     check="The bearing outer ring slides into every seat ring by hand. A ring that is tight gets its laser burr filed, nothing more.")
-job("R27","R","H","Drill and tap the 8 new rear seat holes in SH-112 (3/8-16)", hrs=2.5, ppl=2, dep=["R14","R29","S09"],
-    steps=["Use one RS seat ring as the drill template: it already has the 8 holes on the 11.0 in circle, with one moved to 285 degrees. Do not lay the holes out from the drawing.","Centre the ring on the SH-112 bore, on the REAR face, with its notch at the outtake hole (6 o'clock). Clamp.","Spot through the ring with a 3/8 in bit, take the ring off, drill 5/16 in through the plate, tap 3/8-16 with the drill press as the guide.","The 8 old 1/4-20 cover holes stay unused."],
-    check="A 3/8-16 bolt goes through the RS ring into all 8 holes by hand.",
-    flag="HOLD, do not drill. The Dec 21 check shows these 8 bolts are too weak (safety factor 0.53), and the holes break through under the sleeve weld (B25). Welding the rings on instead is waiting for Sam's OK.")
-job("R17","R","H","Protect the tapped holes from spatter", hrs=0.3, ppl=1, dep=["R15","R27"],
+job("R27","R","H","Bevel the 7 rear seat rings (RS) and open the seal cap holes", hrs=3, ppl=2, dep=["R29","S05","S09"],
+    steps=["Stack the 7 RS rings with the notches lined up and number them 1 to 7. Ring 1 goes against the rear plate.","Seam 1 (between rings 1 and 2): grind a 30 deg bevel 1/4 in deep on both outside edges. Seams 2 to 6: the same, 3/16 in deep. Two bevels together make a V. No bevel in the pipe notch, and none on the bottom edge of ring 1 or the top edge of ring 7.","Do not touch the 250.15 mm bores.","Seal parts RC2 and RC: drill the 8 bolt holes out from 0.406 to 17/32 in.","Do NOT drill any holes in the rear plate SH-112: the rings are welded on, not bolted (Sam, Dec 21)."],
+    check="With the rings stacked, every seam shows an even V all round.")
+job("R17","R","H","Protect the tapped holes from spatter", hrs=0.3, ppl=1, dep=["R15"],
     steps=["Thread a scrap bolt into each tapped hole (or plug with high-temp tape) before the plates go on the weld table. Chase the threads after welding."])
 job("R28","R","X","1/4 in pipe nipple for the pressure port (BOM-359)", eta="2026-12-29",
     steps=["1/4 NPS Sch 40 black steel, 12 in long, not galvanized. Any hardware store."], flag="Not bought. Dec 29 is an assumed date.")
@@ -260,19 +259,38 @@ job("B15","B","W","Front plate joints with the box front-down", hrs=3, dep=["B14
     weld=[("16 ribs to front plate SH-103","1/4 in fillet, both sides, full length (2.33 in)","32 welds"),
           ("BX-A front ring to front plate SH-103","1/4 in fillet, outside, between the ribs, stopping 3/16 in each side of the 12 bolt holes","1 ring weld in 4 quarters"),
           ("8 struts to front plate SH-103","3/16 in fillet, all round","8 x 8 in")])
-job("B16","B","H","Fit the stubs through both plates", hrs=1, ppl=2, dep=["B15","U07","R18","R28"],
-    steps=["Breather SH-122 at 12 o'clock (coupling on the drive-bay end), outtake SH-109 at 6 o'clock (no grate bars; lateral where the CAD shows it), 4 nozzle stubs SH-113 at 270, 315, 45 and 90 deg, pressure-port stub SH-124 at 135 deg.","Every stub ends FLUSH with the front face of SH-103 (Z 6.0). Set it with a straightedge across the face.","Hold one FS ring on the front face and one RS ring on the rear face: their notches must clear the outtake pipe, and the flat on RS must clear the lateral.","Mark and trim the drive-bay ends to the CAD length (outtake and breather to Z 16.07)."])
+job("B27","B","H","Clamp the 7 rear seat rings into one stack", hrs=0.7, ppl=2, dep=["R27"],
+    steps=["Work on the flat table, not on the box. Ring 1 at the bottom, notches and holes lined up.","Line up the bores: slide a clean 23228 outer ring or disc A (F3) through all 7, then take it out before welding.","Clamp hard with 4 or more C-clamps, or 3/8 threaded rod and nuts through the bolt holes."],
+    check="A 0.002 in feeler does not go between any two rings. The bearing outer ring slides through by hand.")
+job("B28","B","W","Weld the 6 seams of the rear seat stack", hrs=3, dep=["B27","S25"],
+    steps=["Tack every seam at 4 places, then weld in short runs on opposite sides. Weld from notch edge to notch edge, not inside the pipe notch.","Seam 1: fill the 1/4 in V. Seams 2 and 3: fill the 3/16 in V. All of the way round.","Seams 4, 5 and 6: fill the 3/16 in V in 8 stitches, each 2 in long, evenly spaced. Two of them end at the notch edges.",COOL+" Welding shrinks the bore, so keep the heat low.","Leave no crown over 1/16 in."],
+    weld=[("RS seam 1 (rings 1 to 2)","Groove weld 1/4 in deep, outside, all round except the notch","1 seam"),
+          ("RS seams 2 and 3","Groove weld 3/16 in deep, outside, all round except the notch","2 seams"),
+          ("RS seams 4, 5 and 6","Groove weld 3/16 in deep, outside, 8 stitches x 2 in","24 stitches")],
+    check="No cracks, every V filled flush.")
+job("B29","B","H","Dress the rear seat bore and tap the seal cap holes", hrs=2.5, ppl=2, dep=["B28","S09"],
+    steps=["When the stack is cold, try a clean 23228 outer ring. The bore probably closed a few thousandths of an inch.","If it is tight, dress the high spots with a flap wheel, a little at a time, and try the bearing often. Never force the bearing.","Rear end (rings 7 and 6): drill the 8 holes to 27/64 in, 1-1/8 in deep, and tap 1/2-13 about 1 in deep.","Deburr and blow out every chip."],
+    check="The bearing outer ring slides all the way through by hand, without rocking. 1/2-13 screws run in 1 in by hand.",
+    flag="If the bearing is tight by more than about 0.010 in, STOP and tell Sam before grinding.")
+job("B30","B","W","Weld the rear seat stack to the rear plate", hrs=1.5, dep=["B29","B15"],
+    steps=["Box still front plate down. Set the stack on the rear plate, ring 1 down, with its notch over the outtake hole (6 o'clock).","Centre it: the distance from the stack's bore to the plug's bore (BX-T2) must be the same at 4 places, about 1.97 in. Clamp. Tack at 4 places and measure again.","Weld the outside of ring 1 to the plate: 1/2 in fillet for the first 3 in on each side of the notch, 3/8 in everywhere else. Several passes, opposite quarters.","Start and stop 1/4 in away from the outtake hole, so the pipe still drops in. Grind off anything that hangs over the hole.",COOL],
+    weld=[("RS stack to rear plate SH-112","3/8 in fillet outside, all round except the notch; 1/2 in for 3 in on each side of the notch","1 ring weld in 4 quarters")],
+    check="Bore centred within 1/32 in. The bearing outer ring still slides in by hand.",
+    flag="This weld and seam 1 carry the rear bearing's sideways load (299 kN at full push). No undercut, no cracks.")
+job("B16","B","H","Fit the stubs through both plates", hrs=1, ppl=2, dep=["B30","U07","R18","R28"],
+    steps=["Breather SH-122 at 12 o'clock (coupling on the drive-bay end), outtake SH-109 at 6 o'clock (no grate bars; lateral where the CAD shows it), 4 nozzle stubs SH-113 at 270, 315, 45 and 90 deg, pressure-port stub SH-124 at 135 deg.","Every stub ends FLUSH with the front face of SH-103 (Z 6.0). Set it with a straightedge across the face.","Hold one FS ring on the front face: its notch must clear the outtake pipe. At the rear, the pipe passes through the notch in the welded RS stack and the lateral passes the flat.","Mark and trim the drive-bay ends to the CAD length (outtake and breather to Z 16.07)."])
 job("B17","B","W","Seal-weld the stubs at both plates", hrs=2, dep=["B16"],
-    steps=["Tack each stub, then weld all round at the front plate and at the rear plate.","Grind the front-face welds flush (muck side), so the FS seat rings sit flat."],
-    weld=[("Outtake stub SH-109 to SH-103 and SH-112","3/16 in fillet, all round, seal","2 joints"),
+    steps=["Tack each stub, then weld all round at the front plate and at the rear plate.","Outtake at the rear plate: the RS rings cover the side of the pipe nearest the centre. Weld the part you can reach, about 3/4 of the way round. The all-round weld at the front plate is the water seal.","Grind the front-face welds flush (muck side), so the FS seat rings sit flat."],
+    weld=[("Outtake stub SH-109 to SH-103 (front)","3/16 in fillet, all round, seal","1 joint"),
+          ("Outtake stub SH-109 to SH-112 (rear)","3/16 in fillet, about 3/4 round, outside the RS rings","1 joint"),
           ("Breather stub SH-122 to both plates","1/8 in fillet, all round, seal","2 joints"),
           ("4 nozzle stubs SH-113 to both plates","1/8 in fillet, all round, seal","8 joints"),
           ("Pressure-port stub SH-124 to both plates","1/8 in fillet, all round, seal","2 joints")])
 job("B18","B","H","Clean and inspect every bulkhead box weld", hrs=1.5, ppl=2, dep=["B17"], hold=True,
-    steps=["Wire-brush off the glass (silicate) islands and spatter. Chase the 12 front and 8 rear tapped holes.","Fillet-gauge every weld. Look for cracks, undercut, porosity, unfilled craters. Mark repairs in yellow and have the welder fix them.","Seal welds: no pinholes anywhere."],
+    steps=["Wire-brush off the glass (silicate) islands and spatter. Chase the 12 front tapped holes and the 8 in the rear seat stack.","Fillet-gauge every weld. Look for cracks, undercut, porosity, unfilled craters. Mark repairs in yellow and have the welder fix them.","Seal welds: no pinholes anywhere."],
     check="Every weld at or over its size; no cracks or pinholes.")
 job("B19","B","H","W1 hold point: try the bearing seats, measure, photograph", hrs=1.5, ppl=2, dep=["B18","R30"], hold=True,
-    steps=["No boring any more: the box has to work as welded. Slide a clean 23228 outer ring through the front plate and into BX-A. File any high spot.","Drop the shim ring and BX-T1 (REAR face down) through the sleeve: BX-T1 must sit flat on the ring and touch neither the plug nor the inside weld.","Shim ring pack = measured plate gap minus 4.567 in. Write it down for A02.","Try FS x3 on the front and RS x7 on the rear with 2 bolts each.","Plate parallelism: gap at 8 places. Front face flatness with the straightedge in 4 directions. Record it, photograph the box and every weld group.","Wipe the seats with light oil and cover them."],
+    steps=["No boring any more: the box has to work as welded. Slide a clean 23228 outer ring through the front plate and into BX-A. File any high spot.","Drop the shim ring and BX-T1 (REAR face down) through the sleeve: BX-T1 must sit flat on the ring and touch neither the plug nor the inside weld.","Shim ring pack = measured plate gap minus 4.567 in. Write it down for A02.","Try FS x3 on the front with 2 bolts. Slide the bearing outer ring into the welded rear seat, and try RC2 and RC on it with 2 screws.","Plate parallelism: gap at 8 places. Front face flatness with the straightedge in 4 directions. Record it, photograph the box and every weld group.","Wipe the seats with light oil and cover them."],
     check="Bearing goes in by hand, BX-T1 does not rock on the shim ring, all bolt holes line up. This is gate W1.")
 
 # ---------------- G: wedge ----------------
@@ -475,13 +493,13 @@ job("M13","M","W","Weld the 2 intermediate ring plates to the tubes", hrs=2.5, d
 job("M14","M","H","Clean and inspect the frame welds", hrs=1.5, ppl=2, dep=["M13"], hold=True,
     steps=["Wire-brush, fillet-gauge every weld, mark repairs."])
 job("M15","M","H","Hold point: re-check the bearing seats after frame welding", hrs=0.5, ppl=1, dep=["M14"], hold=True,
-    steps=["Slide a clean 23228 outer ring into the front seat again, and check BX-T1 still sits flat on its shim ring."],
+    steps=["Slide a clean 23228 outer ring into the front seat and the rear seat again, and check BX-T1 still sits flat on its shim ring."],
     check="Same result as B19. If it is tight, file the high spot. If it rocks or won't go in, tell Sam.")
 
 
 # ---------------- A: spindle assembly ----------------
 job("A18","A","X","Rear seal, Loctite and seat bolts (BOM-351, 352, 353)", eta="2027-01-04",
-    steps=["Lip seal 140 x 170 x 15 mm.","Loctite 641 (holds the inner rings on the rod) and Loctite 660 (fills the gap around the outer rings).","3/8-16 socket screws: 12 x 2-1/4 in (front seat) and 8 x 4-3/4 in (rear seat)."],
+    steps=["Lip seal 140 x 170 x 15 mm.","Loctite 641 (holds the inner rings on the rod) and Loctite 660 (fills the gap around the outer rings).","Front seat: 12 socket screws 3/8-16 x 2-1/4 in. Seal cap: 8 socket screws 1/2-13 x 1-3/4 in with hardened washers. The 6 cutter screws already bought (BOM-239) are this size and are no longer used on the cutters."],
     flag="Not bought. Jan 4 is an assumed date; the seal may take longer.")
 job("A19","A","X","Breather duckbill valve (BOM-151)", eta="2027-01-04", flag="Not bought. Jan 4 is an assumed date.")
 job("A01","A","H","Clean everything for the bearing assembly", hrs=1, ppl=1, dep=["J17","M15","S07"],
@@ -506,10 +524,10 @@ job("A23","A","H","Front seat rings and retainer: bolt down", hrs=1, ppl=2, dep=
 job("A12","A","H","Check end play and turning", hrs=1, ppl=2, dep=["A23"], hold=True,
     steps=["Dial indicator on the end of the rod. Push and pull hard. Turn by hand: it must turn smoothly with no tight spots.","Too tight or too loose: FR off, change the shims, repeat. Do this before the 660 cures."],
     check="End play 0.004 to 0.008 in, smooth rotation.")
-job("A24","A","H","Rear bearing, seat rings and seal (from the drive bay)", hrs=2.5, ppl=2, dep=["A12","A18","R27"],
-    steps=["Work through the open sides of the frame and the 13.5 in ring-plate holes. Turn the frame so the rear of the box can be reached.","RS x7 on the rear plate, notch and flat lined up with the outtake pipe and its lateral.","Grease the second 23228. Slide it over the rod (641 on the inner ring) into the RS rings. It is free to float about 0.035 in, so NO Loctite on its outer ring.","Press the 140 x 170 x 15 seal into RC with a flat plate (Loctite on its OD), lip facing the bearing. RC2 goes on first, then RC with the seal; tape the rod's edge and holes so they can't cut the lip.","8 x 3/8-16 x 4-3/4 screws through RC, RC2 and RS into the rear plate, criss-cross."],
+job("A24","A","H","Rear bearing and seal (from the drive bay)", hrs=2, ppl=2, dep=["A12","A18","B30"],
+    steps=["Work through the open sides of the frame and the 13.5 in ring-plate holes. Turn the frame so the rear of the box can be reached.","Grease the second 23228. Slide it over the rod (641 on the inner ring) into the welded RS stack. It is free to float about 0.035 in, so NO Loctite on its outer ring.","Press the 140 x 170 x 15 seal into RC with a flat plate (Loctite on its OD), lip facing the bearing. RC2 goes on first, then RC with the seal; tape the rod's edge and holes so they can't cut the lip.","8 x 1/2-13 x 1-3/4 screws with hardened washers through RC and RC2 into the RS stack, criss-cross in 3 stages to about 120 ft-lb, dry threads. Tight screws help stiffen the rings next to the pipe notch."],
     check="Shaft still turns freely. The rod sticks out behind the seal (about 0.1 in in the model, about 0.5 in with the 17 in rod). Must be done BEFORE the motor mount and skin.",
-    flag="The model leaves only 0.1 in of rod behind the seal, so the coupling hub sits very close to it. Check that when the motor side is designed. Torque and lip direction not in the records.")
+    flag="The model leaves only 0.1 in of rod behind the seal, so the coupling hub sits very close to it. Check that when the motor side is designed. Lip direction is not in the records. 120 ft-lb is a calculated recommendation.")
 job("A14","A","H","Duckbill valve into the breather stub", hrs=0.2, ppl=1, dep=["B19","A19"],
     steps=["From the drive bay. Air leaves the chamber through it, so the BILL points DOWNSTREAM, toward the drive bay. Follow the valve's flow arrow."])
 job("A15","A","H","Cutterhead onto the rod", hrs=1.5, ppl=3, dep=["A23","A12","J17","C16","C22","S08"],

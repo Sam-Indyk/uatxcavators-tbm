@@ -301,7 +301,7 @@ J('T15', TBOX + ' ' + SOCK, [simple('inspect', TBOX + ' ' + SOCK, ref=['T03', 'T
 # C: cutterhead
 B2 = HEAD + ' ' + SEATS + ' PJ-112'
 J('C01', B2, [simple('deliver', B2, label='SK637269: cutterhead, seat rings, spigot')])
-J('C02', HEAD, [simple('decide', HEAD, label='Sam decides the calculated sizes')])
+J('C02', HEAD, [simple('decide', HEAD, label='Weld sizes approved Dec 21')])
 J('C18', 'BOLT-CUT BOLT-WEDGE', [simple('deliver', 'BOLT-CUT BOLT-WEDGE', label='Nuts, cutter screws, 7/16 bolts, wedge screws')])
 J('C20', 'CH-103', [simple('deliver', 'CH-103', label='1/2 x 3/4 flat bar for the gap blocks')], note=NOT_DRAWN)
 J('C03', HEAD, [simple('mark', HEAD, label='Mark lam1 / lam2 / lam3 and the rest'), edges(HEAD, label='Deburr')])

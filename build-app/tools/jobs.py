@@ -343,12 +343,12 @@ job("T15","T","H","Clean and inspect the thrust box", hrs=1, ppl=2, dep=["T14"],
 # ---------------- C: cutterhead ----------------
 job("C01","C","X","Laser batch 2 delivered (SendCutSend SK637269)", eta="2026-12-28",
     steps=["Ordered Dec 21, in production. Ships about Dec 24, in hand about Dec 28.","Cutterhead: CH-101 lam1, lam2, lam3 (one each), CH-102 paddle x4, CH-114 gusset x4, CH-113 hub ring x10, CH-115 cutter mount plate x2, CH-117 wedge spacer x1.","Bearing seat rings (SH-121, 22 pieces) and the thrust ring spigot segments PJ-112 (12 pieces) are in the same order."])
-job("C02","C","X","Cutterhead weld sizes: Sam's OK", eta="2026-12-28",
-    steps=["All sizes are calculated and written into C03 to C11. Sam decides them (Dec 21). Numbers: Google Doc 'Cutterhead and thrust ring welds (C02, N05, N06)' in the Drive.",
+job("C02","C","X","Cutterhead weld sizes confirmed by Sam", eta="2026-12-21",
+    steps=["Approved by Sam Dec 21, 2026. The sizes are in C03 to C11. Numbers: Google Doc 'Cutterhead and thrust ring welds (C02, N05, N06)' in the Drive.",
            "Bar layer seams: V groove 5/16 in deep, all round. Hub ring seams: V groove 3/16 in deep, flush. Hub to bar: 1/4 in groove at the hub outside, flush, plus 1/4 in fillet at the front.",
            "Paddle pairs: V groove 3/16 in deep. Paddles to bar and hub: 1/4 in grooves, flush, BEFORE the gussets go on. Gussets: 5/16 in flush groove at the bar, because a fillet there would hit the 7/16 nuts.",
-           "Mount slices and gap blocks: 3/16 in, but in new places: the nut slots, bolt heads and plate ends block the old ones."],
-    flag="Waiting on Sam's OK of the calculated sizes. Dec 28 is an assumed date.")
+           "Mount slices and gap blocks: 3/16 in, but in new places: the nut slots, bolt heads and plate ends block the old ones.",
+           "The bar layer seams under the hub count on the 12 M10 bolts being at full torque."])
 job("C18","C","X","Cutter mount hardware (BOM-358) and F436 washers (BOM-040)", eta="2027-01-04",
     steps=["8 heavy hex nuts 1/2-13; 8 socket screws 1/2-13 x 2; 8 hex bolts 7/16-14 x 2-1/2 Grade 8 with nuts; 4 flat head screws 1/2-13 x 2; F436 washers for the cutters.","The screws already bought (1/2-13 x 1-3/4 cutter, x 1-1/2 wedge) are too short for the new mount."],
     flag="Not bought. Jan 4 is an assumed date.")

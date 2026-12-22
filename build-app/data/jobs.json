@@ -853,7 +853,7 @@
 "ppl": 1,
 "dep": [],
 "steps": [
-"BOM-005 3 NPS Sch 40 (on site Dec 17, one piece already cut to 10-1/8 in), BOM-007 10 NPS XH x 5 in (on site Dec 17), BOM-006 1/2 NPS, BOM-008 2 NPS, BOM-227 1/2 NPT half coupling (spare: the breather flush port was dropped Dec 22).",
+"BOM-005 3 NPS Sch 40 (one long length, not cut; the outtake stub is cut from it in R32), BOM-007 10 NPS XH x 5 in (on site Dec 17), BOM-006 1/2 NPS, BOM-008 2 NPS, BOM-227 1/2 NPT half coupling (spare: the breather flush port was dropped Dec 22).",
 "Tag each piece with its BOM number and part use. The 8 NPS pipe (BOM-236) was for the old rear cover: mark it spare."
 ],
 "check": "",
@@ -1171,10 +1171,39 @@
 "opt": false
 },
 {
+"id": "R32",
+"ph": "R",
+"lane": "H",
+"t": "Cut the 3 in outtake pipe from the long length",
+"hrs": 1,
+"ppl": 2,
+"dep": [
+"R05",
+"S05"
+],
+"steps": [
+"Measure the pipe before cutting. It must be 3 NPS Sch 40: 3.50 in outside, wall about 0.216 in. If it is not, stop and tell Sam.",
+"Hold it down and support it on both sides of the cut, so the cut doesn't pinch the blade and the piece can't drop. A full 21 ft length weighs about 160 lb: two people.",
+"Use one end of the pipe as the FRONT end of the stub. If it isn't square, cut a thin slice off first.",
+"Wrap a band clamp or a strip of paper round the pipe as a guide and mark 10-1/4 in from the front end. Cut with the handheld band saw, or a cut-off wheel if the saw doesn't open far enough. Turn the pipe as you go so the cut stays square.",
+"Mark the piece SH-109 and its FRONT end. Leave it long: B16 trims it to the final 10.07 in. Tag the rest of the pipe BOM-005 and keep it.",
+"Deburr inside and out. Flap disc (60-80 grit) to bright metal 1 in back from every weld line, both sides. Mill scale, laser oxide, paint and oil all cause porosity. On the stub, grind a band where it passes through each plate."
+],
+"check": "3.50 in outside, at least 10-1/8 in long, front end square within 1/32 in.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "The delivery paperwork lists a 10-1/8 in piece already cut, but Sam doesn't think it is here (Dec 22). If it turns up and measures right, use it and skip the cut.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
 "id": "R18",
 "ph": "R",
 "lane": "H",
-"t": "Cut and prep the stubs",
+"t": "Cut and prep the small stubs",
 "hrs": 2,
 "ppl": 1,
 "dep": [
@@ -1182,9 +1211,9 @@
 "S05"
 ],
 "steps": [
-"Saw 4 nozzle stubs SH-113 from 1/2 NPS at 7.10 in and the breather SH-122 from 2 NPS at 10.10 in (skip if already cut).",
+"Saw 4 nozzle stubs SH-113 from 1/2 NPS at 7.10 in the intake-jet lateral from 1/2 NPS at 3.5 in, and the breather SH-122 from 2 NPS at 10.10 in (skip any that came cut).",
 "The pressure-port stub SH-124 (1/4 NPS, 7.10 in) is cut the same way when its pipe arrives (R28). It is only needed at B16.",
-"Outtake SH-109: use the 3 NPS piece cut to 10-1/8 in. Leave it long; it is trimmed at fit-up.",
+"The outtake SH-109 has its own job (R32).",
 "Deburr ID and OD. Flap disc (60-80 grit) to bright metal 1 in back from every weld line, both sides. Mill scale, laser oxide, paint and oil all cause porosity. On each stub grind a band where it passes through each plate."
 ],
 "check": "",
@@ -1364,6 +1393,7 @@
 "ppl": 1,
 "dep": [
 "R18",
+"R32",
 "S09"
 ],
 "steps": [

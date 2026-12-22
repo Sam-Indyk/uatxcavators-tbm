@@ -44,7 +44,7 @@ RULES = [
     ('SH-121 Spindle', r'^BX-T1', 'THRUST-DISC'), ('SH-121 Spindle', r'^BX-T2', 'THRUST-PLUG'), ('SH-121 Spindle', r'^Box sleeve', 'BOX-SLEEVE'),
     ('SH-121 Spindle', r'^FR ', 'RETAINER-F'), ('SH-121 Spindle', r'^RC2', 'SEAL-LIP'), ('SH-121 Spindle', r'^RC ', 'SEAL-CAP'),
     # Dec 22 direct drive and muck hose path (they sit in SV-000 itself)
-    ('DR-000', r'^(Hub|Chain)', 'COUPLING'), ('DR-000', r'^Bolt', 'BOLT-HUB'), ('DR-000', r'^(Plate|Bracket)', 'MOUNT'), ('DR-000', r'^Motor', 'MOTOR'),
+    ('DR-000', r'^(Hub|Chain|Key)', 'COUPLING'), ('DR-000', r'^Bolt.*hub to rod', 'BOLT-HUB'), ('DR-000', r'^Bolt', 'BOLT-MOUNT'), ('DR-000', r'^(Plate|Bracket)', 'MOUNT'), ('DR-000', r'^Motor', 'MOTOR'),
     ('MH-000', None, 'MUCK-HOSE'),
 ]
 # bearings are modelled twice in the same place: keep the catalogue model, whose rings and rollers the jobs use
@@ -81,7 +81,7 @@ for m in meta:
     q = np.clip(np.round(co * 100), -32767, 32767).astype('<i2')
     pos_all.append(q.ravel()); idx_all.append(ix.astype('<u2'))
     lo, hi = co.min(0), co.max(0)
-    col = m['col'] if (m['ap'] or '').startswith('UATX') and not k.startswith('SH-1') else None
+    col = m['col'] if (m['ap'] or '').startswith(('UATX', 'DR ', 'Hose')) and not k.startswith('SH-1') else None
     if col and col[0] > 180 and col[1] < 150 and col[2] < 90:  # orange means 'being worked on' in the app: use bronze
         col = [176, 122, 74]
     bodies.append(dict(k=k, n=m['n'], comp=m['path'][-1], mat=m['mat'], kg=m['kg'], vo=vo, vn=int(nv), io=io, **{'in': int(ni)},

@@ -1,6 +1,6 @@
 // Shamir V2 build app: every build job on the 3D model, who can do what right now, shared ticks.
-import {Viewer, GROUPS} from './viewer.js?v=20261222c';
-import {SYNC_URL} from './config.js';
+import {Viewer, GROUPS} from './viewer.js?v=20261222d';
+import {SYNC_URL, COMP_WEEK} from './config.js?v=20261222d';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -17,6 +17,14 @@ let view = 'build', curJob = null, curPart = null, filt = {chip: '', q: '', ph: 
 const ds = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const work = d => { const w = d.getDay(); return w > 0 && w < 6 && !OFF.has(ds(d)); };
+// Days until competition week, counted by the date in Texas so everyone sees the same number
+function countdown() {
+  const now = pd(new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date()));
+  const d0 = pd(COMP_WEEK), n = Math.round((d0 - now) / 864e5), el = $('#cd'); el.hidden = n < -6;
+  const day = d0.toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+  el.title = 'Competition week starts ' + d0.toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'});
+  el.innerHTML = n > 0 ? `<b>${n} day${n === 1 ? '' : 's'}</b><span>to competition<i> week, ${day}</i></span>` : `<b>It's on</b><span>competition<i> week</i></span>`;
+}
 const fmt = d => d.toLocaleDateString(undefined, {weekday: 'short', month: 'short', day: 'numeric'});
 
 // ================= state + sync =================
@@ -59,6 +67,8 @@ function syncBadge() {
   const url = syncUrl();
   b.className = 'sync ' + (!url ? 'off' : syncOk ? 'ok' : syncOk === false ? 'bad' : '');
   b.textContent = !url ? 'Ticks: this browser only' : syncOk ? `Shared ticks ✓${pendingWrites.length ? ' (' + pendingWrites.length + ' sending)' : ''}` : syncOk === false ? 'Sheet unreachable: saving here, will retry' : 'Connecting…';
+  b.title = b.textContent;
+  b.dataset.short = !url ? 'Not shared' : syncOk ? (pendingWrites.length ? 'Sending' : 'Shared ✓') : syncOk === false ? 'Offline' : '…'; // shown on phones
 }
 
 // ================= job logic =================
@@ -431,6 +441,7 @@ function renderBuild(first) {
 function head() {
   const dn = JOBS.filter(j => isDone(j.id)).length, tot = JOBS.filter(j => !j.cancel).length;
   const pb = partsBuilt(), pct = pb.tot ? Math.round(pb.n / pb.tot * 100) : 0;
+  countdown();
   $('#hstat').innerHTML = `<div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div><b>${pb.n} of ${pb.tot} parts in place</b><span>${dn} of ${tot} jobs done · ${JOBS.filter(j => status(j) === 'R' && j.lane !== 'X').length} ready now</span></div>`;
 }
 let pend = false;
@@ -568,6 +579,7 @@ function topo() { const seen = new Set(); ORDER = []; const visit = id => { if (
     const h = location.hash.slice(1);
     if (h) { view = ''; hashRoute(); if (!view) setView('build'); } else setView('build');
     syncBadge(); await pull(); push();
+    setInterval(countdown, 6e5);
     setInterval(() => { if (!document.hidden) { pull(); push(); } }, 20000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
   } catch (e) { console.error(e); $('#main').innerHTML = `<p>Could not load the app data: ${esc(e.message || e)}</p>`; }

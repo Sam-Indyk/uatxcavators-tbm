@@ -188,6 +188,9 @@ HUB8 = [(2.0 * math.cos(a), 2.0 * math.sin(a)) for a in np.radians(np.arange(0, 
 HEAD12 = [(1.875 * math.cos(a), 1.875 * math.sin(a)) for a in np.radians(np.arange(0, 360, 30))]
 ROD_F = M.bbox(M.select('CH-106')[0])[0][2]
 WEDGE4 = [(2.85, 1.25), (2.85, -1.25), (-2.85, 1.25), (-2.85, -1.25)]
+# front seal cover screws in FR (cover itself is not drawn)
+COVER6 = [(4.85 * math.cos(a), 4.85 * math.sin(a)) for a in np.radians(np.arange(0, 360, 60))]
+SEAL_NOTE = 'The seal cover and the V-ring are not in this 3D model yet.'
 # BX-T2 plug seam in the rear plate bore, and the seams of the BX-A rings
 plug_seam = [circle([0, 0, z], [0, 0, 1], 11.0, 48) for z in (M.bbox(M.select('SH-112')[0])[0][2], ZR)]
 _b = M.bbox(M.select('SEAT-BOX')[0])
@@ -236,6 +239,7 @@ J('R13', LASER1, [edges(LASER1, label='File/flap disc the dross off every edge a
 J('R14', LASER1, [simple('wipe', LASER1, label='Acetone on both faces')])
 J('R15', 'SH-103', [hole_list(ring_bolts(FRONT12, ZF, 1), op='tap', dia=0.375 * IN, label='Tap 3/8-16, 12 holes')], view='front')
 J('R29', SEATS, [simple('count', SEATS, label='22 seat rings: count and mark'), edges(SEATS, n=6, label='Deburr'), simple('measure', SEATS, label='Stack heights, try the bearing')], view='bench', note='BX-A is drawn as 3 rings of 1/2 in; the real parts are 6 rings of 1/4 in.')
+J('R31', 'RETAINER-F', [hole_list(ring_bolts(COVER6, ZF - 4.4, 1), op='drill', dia=0.201 * IN, label='6 x #7 drill'), hole_list(ring_bolts(COVER6, ZF - 4.4, 1), op='tap', dia=0.25 * IN, label='Tap 1/4-20')], note=SEAL_NOTE)
 J('R27', 'SEAT-REAR SEAL-LIP SEAL-CAP', [edges('SEAT-REAR', label='Bevel the outside edges', t='deburr'), hole_list(ring_bolts(REAR8, ZR + 10.8, -1), op='drill', dia=0.53 * IN, label='Seal parts: open the 8 holes to 17/32')], view='rear')
 J('R28', 'SH-124', [simple('deliver', 'SH-124', label='1/4 in pipe nipple')])
 J('R17', 'SH-103 SH-112', [hole_list(ring_bolts(FRONT12, ZF, 1, 1.2), op='plug', dia=0.375 * IN, label='Front seat holes')])
@@ -351,6 +355,7 @@ J('M14', FRAME, [simple('inspect', FRAME, ref=['M09', 'M10', 'M11', 'M12', 'M13'
 J('M15', 'SEAT-BOX', [simple('bore', 'SEAT-BOX', label='Try the bearing in the seat again')], view='front')
 # A: spindle and head
 J('A18', 'SEAL-140 RETAINER-F SEAL-CAP', [simple('deliver', 'SEAL-140 RETAINER-F SEAL-CAP', label='Rear seal, Loctite 641 + 660, seat bolts')])
+J('A25', 'RETAINER-F', [simple('deliver', 'RETAINER-F', label='Seal cover, 2 V-rings, RTV')], note=SEAL_NOTE)
 J('A19', 'BRE-DUCK', [simple('deliver', 'BRE-DUCK', label='Duckbill valve')])
 J('A01', ROD + ' ' + SEATS, [simple('wipe', ROD + ' ' + SEATS, label='Solvent + lint-free rags (not the bearings)')], view='bench')
 J('A02', 'SEAT-FRONT RETAINER-F ' + br_front(), [simple('dial', ROD, label='Dry stack: end play 0.004 to 0.008 in'), simple('shimstack', 'RETAINER-F', label='Shims under the front retainer')], view='front')
@@ -360,9 +365,10 @@ J('A22', 'KOYO-29328 ' + br_front(), [simple('grease', 'KOYO-29328 ' + br_front(
 J('A09', ROD + ' SP-BR KOYO-29328 ' + br_front(), [fit(ROD + ' SP-BR KOYO-29328 ' + br_front(), [0, 0, -60], label='Lower into the box from the front')], view='front')
 J('A23', 'SEAT-FRONT RETAINER-F', [fit('SEAT-FRONT', [0, 0, -30]), fit('RETAINER-F', [0, 0, -30], label='Shims, then the retainer'), hole_list(ring_bolts(FRONT12, ZF - 4.4, 1), op='bolt', dia=0.375 * IN, label='12 x 3/8-16 x 2-1/4')], view='front')
 J('A12', ROD, [simple('dial', ROD, label='End play with a dial indicator')], view='front')
+J('A26', 'RETAINER-F ' + br_front(), [simple('grease', br_front(), label='Pack grease in front of the bearing'), hole_list(ring_bolts(COVER6, ZF - 4.4, 1), op='bolt', dia=0.25 * IN, label='6 x 1/4-20, cut to 3/8 in')], note=SEAL_NOTE, view='front')
 J('A24', 'SEAL-LIP SEAL-CAP SEAL-140 ' + br_rear(), [fit(br_rear(), [0, 0, 25], label='Rear bearing, free to float'), fit('SEAL-LIP SEAL-CAP SEAL-140', [0, 0, 25], label='Lip ring, cap and seal'), hole_list(ring_bolts(REAR8, ZR + 10.8, -1), op='bolt', dia=0.5 * IN, label='8 x 1/2-13 x 1-3/4')], view='rear')
 J('A14', 'BRE-DUCK', [fit('BRE-DUCK', [0, 0, 15])], view='rear')
-J('A15', HEAD + ' ' + MOUNTS + ' BOLT-HEAD', [fit(HEAD + ' ' + MOUNTS, [0, 0, -40]), bolts('BOLT-HEAD', label='12 x M10 x 60, blue threadlocker, star pattern')], view='headfront')
+J('A15', HEAD + ' ' + MOUNTS + ' BOLT-HEAD', [fit(HEAD + ' ' + MOUNTS, [0, 0, -40]), bolts('BOLT-HEAD', label='12 x M10 x 60, blue threadlocker, star pattern')], note='The V-ring on the hub is not in this 3D model yet.', view='headfront')
 J('A16', 'CH-110 BOLT-WEDGE', [fit('CH-110', [0, 0, -15], label='Spacer CH-117, then the wedge'), bolts('BOLT-WEDGE', label='4 x 1/2-13 x 2 flat heads')], note='The 1/2 in spacer CH-117 is not drawn.', view='headfront')
 J('A17', 'CUTTER BOLT-CUT', [fit('CUTTER', [0, 0, -12]), bolts('BOLT-CUT', label='8 cutter screws into the trapped nuts, anti-seize')], note=NOT_DRAWN, view='headfront')
 # D: drive bay

@@ -28,7 +28,7 @@ RULES = [
     ('Box Gusset', None, 'SH-106'), ('Box Strut', None, 'SH-111'), ('Box Band Segment', None, 'SH-114'),
     ('Plate - Thrust Box Rear', None, 'SH-117'), ('Socket Ring', None, 'SH-118'), ('Plate - Intermediate Ring', None, 'SH-105'),
     ('Belly Runner', None, 'SH-120'), ('Runner Screw - FHCS 1/4-20 x 1', None, 'SCREW-RUN'), ('Pressure Port Stub', None, 'SH-124'),
-    ('Breather Check Valve - 2 in slip-in duckbill', None, 'BRE-DUCK'), ('Breather Flush Port - 1/2 NPT half coupling', None, 'BRE-COUP'),
+    ('Breather Check Valve - 2 in slip-in duckbill', None, 'BRE-DUCK'),
     ('Front Ring', None, 'SH-107'), ('Skin Panel', None, 'SH-108'), ('Skin Screw - BHCS 1/4-20 x 1/2', None, 'SCREW-SKIN'), ('Skin Spacer', None, 'SH-121'),
     ('Jacking Pipe', None, 'PJ-101'), ('Thrust Plate', None, 'PJ-111'), ('Spigot Ring', None, 'PJ-112'), ('Saddle Ear', None, 'PJ-114'),
     ('Saddle Pin', None, 'PJ-115'), ('Saddle Block', None, 'PJ-113'), ('Pin Bolt - HHCS 1-1/4-7 x 5 Gr 5', None, 'BOLT-PIN'), ('Pin Washer - F436 1-1/4', None, 'BOLT-PIN'),
@@ -43,7 +43,8 @@ RULES = [
     ('SH-121 Spindle', r'^FR ', 'RETAINER-F'), ('SH-121 Spindle', r'^RC2', 'SEAL-LIP'), ('SH-121 Spindle', r'^RC ', 'SEAL-CAP'),
 ]
 # drawn in the SV-000 v6 export but dropped from Rev I (Daniel's arms have no struts)
-DROP = [('Paddle', 'Strut')]
+# and the breather flush port (Sam, Dec 22: the pipe's rear end is open, so it could never build pressure)
+DROP = [('Paddle', 'Strut'), ('Breather Flush Port - 1/2 NPT half coupling', '')]
 # copies of shell parts that the PJ master also carries (same place): keep the SH-000 ones
 DUP = [('PJ-000', 'Plate - Thrust Box Rear'), ('PJ-000', 'Socket Ring')]
 

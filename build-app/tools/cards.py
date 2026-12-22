@@ -36,10 +36,13 @@ CARDS = {
         weldTo=['BOX-SLEEVE', 'SEAT-BOX', 'SH-103', 'SH-112'], status=B1),
     'SH-109': dict(what="3 in muck outlet at 6 o'clock through both bulkhead plates, with an intake-jet lateral.",
         stock="3 NPS Sch 40 pipe, cut to 10-1/8 in; 1/2 NPS lateral", bom="BOM-005, BOM-006", supplier="Texas Iron & Metal / Westbrook",
-        work="Sub-weld first: cope the 1/2 NPS lateral in at 45°. No grate bars (dropped Dec 20).",
+        work="Sub-weld first: cope the 1/2 NPS lateral in at 45°, with a male 1/2 NPT thread on its outer end for the street elbow. No grate bars (dropped Dec 20).",
         joins="Lateral seal-welded 1/8 all round. Through both plates, seal-welded 3/16 in.", status="Received Dec 17"),
     'SH-124': dict(bom="BOM-359", supplier="Hardware store / McMaster-Carr", status="Not bought"),
-    'BRE-DUCK': dict(work="Slip it into SH-122 from the drive bay. Air leaves the chamber through it, so the bill points toward the drive bay. Follow the valve's flow arrow."),
+    'BRE-DUCK': dict(what="Rubber one-way valve inside the breather: lets air into the chamber while the vacuum runs, keeps slurry out of the drive bay.",
+        work="Slip it into SH-122 from the drive bay with the bill pointing toward the muck chamber. The valve's flow arrow points toward the chamber."),
+    'SH-122': dict(what="2 in breather at 12 o'clock: lets air from the drive bay into the top of the muck chamber. Holds the duckbill valve; its rear end stays open.",
+        work="Plain pipe: no hole and no fitting (flush port dropped Dec 22). Duckbill slips in at assembly.", weldTo=['SH-103', 'SH-112']),
     # thrust box and frame
     'SH-117': dict(work="Weld 2 heavy hex nuts 1-1/4-7 (BOM-345, bought) to the inside over the pin holes FIRST; they can't be reached once the box is closed.", status=B1),
     'SH-104': dict(status=B1), 'SH-114': dict(status=B1), 'SH-106': dict(status=B1), 'SH-105': dict(status=B1, work="Plasma a hose notch at 6 o'clock in ring 1 (M01). Ring 2 waits on the motor mount. Set on spacers at their stations on F4."),
@@ -120,8 +123,11 @@ CARDS = {
     'CYL': dict(joins="Rod ends pinned in the saddles; cap ends pinned to the launch frame LF-200 brackets."),
 }
 GONE = ['SH-115', 'CH-107', 'CH-111', 'KOYO-CONE', 'KOYO-CUP', 'CH-108', 'CH-109', 'SEAL-5', 'ORING', 'SEAL-25', 'BOLT-CAR', 'BOLT-COV', 'CH-112']
+REMOVED = ['BRE-COUP']  # dropped from the design, no card at all
 
 def update_cards(parts):
+    for k in REMOVED:
+        parts.pop(k, None)
     for k, c in CARDS.items():
         parts.setdefault(k, dict(key=k, grp=S, qty=1, weldTo=[], status="", notes="", pending=False)).update(c)
     for k in GONE:

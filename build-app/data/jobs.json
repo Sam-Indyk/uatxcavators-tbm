@@ -292,7 +292,7 @@
 "82 deg countersink for the runners and the wedge.",
 "Annular cutter about 1-5/16 in for the mag drill (socket-ring pin blocks, and later the pipe front blocks). Check the exact size against the SH-117 pin hole.",
 "The M10 tap for the rod is separate: J12.",
-"1/2 in drill (breather port) and 5/8 in drill (0.62 in intake-jet port)."
+"5/8 in drill (0.62 in intake-jet port)."
 ],
 "check": "",
 "parts": "",
@@ -853,7 +853,7 @@
 "ppl": 1,
 "dep": [],
 "steps": [
-"BOM-005 3 NPS Sch 40 (on site Dec 17, one piece already cut to 10-1/8 in), BOM-007 10 NPS XH x 5 in (on site Dec 17), BOM-006 1/2 NPS, BOM-008 2 NPS, BOM-227 1/2 NPT half coupling.",
+"BOM-005 3 NPS Sch 40 (on site Dec 17, one piece already cut to 10-1/8 in), BOM-007 10 NPS XH x 5 in (on site Dec 17), BOM-006 1/2 NPS, BOM-008 2 NPS, BOM-227 1/2 NPT half coupling (spare: the breather flush port was dropped Dec 22).",
 "Tag each piece with its BOM number and part use. The 8 NPS pipe (BOM-236) was for the old rear cover: mark it spare."
 ],
 "check": "",
@@ -1356,63 +1356,6 @@
 "opt": false
 },
 {
-"id": "U01",
-"ph": "U",
-"lane": "H",
-"t": "Breather stub: drill the \u00d80.50 flush-port hole",
-"hrs": 0.5,
-"ppl": 1,
-"dep": [
-"R18",
-"S09"
-],
-"steps": [
-"Position from the CAD (BRE-COUP on SH-122): it sits on the drive-bay end, behind the rear plate, upstream of the duckbill. Measure from the CAD before drilling.",
-"Centre-punch, drill \u00d80.50 on the drill press with the stub in a V-block. Deburr inside and out."
-],
-"check": "",
-"parts": "",
-"tools": "",
-"weld": [],
-"flag": "",
-"safety": "",
-"eta": "",
-"hold": false,
-"opt": false
-},
-{
-"id": "U02",
-"ph": "U",
-"lane": "W",
-"t": "Weld the 1/2 NPT half coupling to the breather stub",
-"hrs": 0.5,
-"ppl": 1,
-"dep": [
-"U01",
-"S25"
-],
-"steps": [
-"Grind the coupling's weld end bright. Centre it over the hole.",
-"Coat the threads with anti-spatter (don't screw a plug in while welding: it can seize).",
-"Tack 2 places, then weld all round."
-],
-"check": "Thread clean (a 1/2 NPT plug starts by hand). Look down the stub: no weld or burr inside the bore.",
-"parts": "",
-"tools": "",
-"weld": [
-{
-"j": "Half coupling to SH-122 breather stub",
-"s": "1/8 in fillet, all round, seal",
-"n": "1 joint"
-}
-],
-"flag": "",
-"safety": "",
-"eta": "",
-"hold": false,
-"opt": false
-},
-{
 "id": "U05",
 "ph": "U",
 "lane": "H",
@@ -1424,7 +1367,8 @@
 "S09"
 ],
 "steps": [
-"Cope one end of the 1/2 NPS lateral to fit the 3.5 in stub OD at 45 deg (grinder, file or hand plasma). Position along the stub from the CAD.",
+"Cope one end of the 1/2 NPS lateral to fit the 3.5 in stub OD at 45 deg (grinder, file or hand plasma). Its centreline meets the stub centreline 9.07 in from the front end (1.0 in from the rear end once trimmed to 10.07 in). The lateral leans toward the FRONT, so the jet fires toward the rear. Seen from the front, it sits 60 deg from the direction of the machine centre, toward the 3 o'clock side.",
+"Outer end of the lateral: it needs a male 1/2 NPT thread for the 45 deg street elbow (BOM-145). Cut the thread BEFORE welding, or use a black steel (not galvanized) 1/2 in nipple threaded on one end.",
 "Drill the \u00d80.62 port through the stub wall at 45 deg, stub in a V-block tilted 45 deg on the drill press (or mag drill).",
 "Deburr the port inside the stub."
 ],
@@ -1432,7 +1376,7 @@
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "",
+"flag": "No 1/2 NPT die is on the tool list, and the records don't say how the thread gets made. Any hardware store that threads pipe can do it.",
 "safety": "",
 "eta": "",
 "hold": false,
@@ -1473,15 +1417,14 @@
 "id": "U07",
 "ph": "U",
 "lane": "H",
-"t": "Inspect the sub-welds",
+"t": "Inspect the sub-weld",
 "hrs": 0.3,
 "ppl": 1,
 "dep": [
-"U02",
 "U06"
 ],
 "steps": [
-"Wire-brush, fillet-gauge each weld, look for pinholes or cracks. Grind out and re-weld any pinhole (these are water barriers)."
+"Wire-brush, fillet-gauge the lateral weld, look for pinholes or cracks. Grind out and re-weld any pinhole (it is a water barrier)."
 ],
 "check": "",
 "parts": "",
@@ -2292,7 +2235,7 @@
 "R28"
 ],
 "steps": [
-"Breather SH-122 at 12 o'clock (coupling on the drive-bay end), outtake SH-109 at 6 o'clock (no grate bars; lateral where the CAD shows it), 4 nozzle stubs SH-113 at 270, 315, 45 and 90 deg, pressure-port stub SH-124 at 135 deg.",
+"Breather SH-122 at 12 o'clock (plain pipe: no hole, no fitting), outtake SH-109 at 6 o'clock (no grate bars; lateral where the CAD shows it), 4 nozzle stubs SH-113 at 270, 315, 45 and 90 deg, pressure-port stub SH-124 at 135 deg.",
 "Every stub ends FLUSH with the front face of SH-103 (Z 6.0). Set it with a straightedge across the face.",
 "Hold one FS ring on the front face: its notch must clear the outtake pipe. At the rear, the pipe passes through the notch in the welded RS stack and the lateral passes the flat.",
 "Mark and trim the drive-bay ends to the CAD length (outtake and breather to Z 16.07)."
@@ -2301,7 +2244,7 @@
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "",
+"flag": "The records don't say how the water hoses and jet tips attach to the 4 nozzle stubs. If they screw on, thread the stub ends before this job: it is hard to do once they are welded in.",
 "safety": "",
 "eta": "",
 "hold": false,
@@ -4505,7 +4448,8 @@
 "A19"
 ],
 "steps": [
-"From the drive bay. Air leaves the chamber through it, so the BILL points DOWNSTREAM, toward the drive bay. Follow the valve's flow arrow."
+"From the drive bay. The BILL points FORWARD, toward the muck chamber: air flows from the drive bay into the chamber while the vacuum runs, and the valve shuts if slurry pushes back.",
+"Cuff end 1.5 in inside the rear end of the pipe. Expand the stainless ring to lock it. The valve's flow arrow points toward the chamber."
 ],
 "check": "",
 "parts": "",
@@ -4746,7 +4690,7 @@
 "id": "D07",
 "ph": "D",
 "lane": "H",
-"t": "Run the motor hoses and the water, breather and pressure lines",
+"t": "Run the motor hoses and the water and pressure lines",
 "hrs": 3,
 "ppl": 2,
 "dep": [
@@ -4756,7 +4700,7 @@
 ],
 "steps": [
 "PTFE paste on NPT threads (not on JIC/ORB seal faces).",
-"3 in muck hose through the ring notches to the outtake stub. Nozzle and pressure-port lines. Breather line.",
+"3 in muck hose through the ring notches to the outtake stub. Nozzle, intake-jet and pressure-port lines. No line on the breather: its rear end stays open to the drive bay.",
 "Leak-check every fitting at pressure before the skin goes on."
 ],
 "check": "",
@@ -5558,7 +5502,7 @@
 "X03"
 ],
 "steps": [
-"Run water through the 4 nozzles, the intake-jet lateral and the breather flush port. Check flow and leaks. Add the detergent additive with ACP-214 per Scott Wells."
+"Run water through the 4 nozzles and the intake-jet lateral. Check flow and leaks. Add the detergent additive with ACP-214 per Scott Wells."
 ],
 "check": "",
 "parts": "",

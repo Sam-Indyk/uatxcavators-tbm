@@ -127,7 +127,7 @@ LASER1 = 'SH-103 SH-112 SH-104 SH-117 SH-105 SH-116 SH-114 SH-106 SH-120 SH-108 
 HSS = 'SH-101 SH-119 SH-111'
 STUBS = 'SH-109 SH-113 SH-122 SH-124'
 CORE = 'BOX-SLEEVE SEAT-BOX'
-BOX = 'SH-103 SH-112 ' + CORE + ' THRUST-PLUG SH-119 SH-116 ' + STUBS + ' BRE-COUP'
+BOX = 'SH-103 SH-112 ' + CORE + ' THRUST-PLUG SH-119 SH-116 ' + STUBS
 SEATS = 'RETAINER-F SEAT-FRONT SEAT-BOX THRUST-DISC THRUST-PLUG SEAT-REAR SEAL-LIP SEAL-CAP SP-BR'
 TBOX = 'SH-104 SH-117 SH-111 SH-114 SH-106'
 SOCK = 'SH-118'
@@ -251,11 +251,9 @@ J('R22', 'SH-103 SH-112', [scribe('SH-103 SH-112', 'SH-119 SH-116 ' + CORE, labe
 J('R23', TBOX + ' ' + SOCK, [grind('SH-104 SH-117', 'SH-111 SH-114 SH-106 SH-118@Socket', label='Strut footprints, band and gusset lines, socket circle'), grind('SH-114 SH-106', 'SH-104 SH-117', label='Welded edges')])
 J('R24', 'SH-104 SH-117', [scribe('SH-104 SH-117', 'SH-111 SH-114 SH-106', label='Lay out struts, bands, gussets')])
 # U: sub-welds
-J('U01', 'SH-122', [hole_list([(np.array([0, 15.6, 38.91]), np.array([0, 1., 0]), 3.0)], dia=0.5 * IN, label='Ø0.50 flush-port hole')], view='below')
-J('U02', 'SH-122 BRE-COUP', [fit('BRE-COUP', [0, -6, 0]), weld('BRE-COUP', 'SH-122', label='1/8 in seal weld all round')])
 J('U05', 'SH-109', [hole_list([(port_c - port_d * 3, port_d, 4.0)], dia=0.62 * IN, label='Ø0.62 port at 45 deg (position approximate)')], props=['lateral'])
 J('U06', 'SH-109', [wpath([circle(port_c, port_d, 1.15, 30)], label='Seal-weld the lateral all round')], props=['lateral'])
-J('U07', 'SH-109 SH-122 BRE-COUP', [simple('inspect', 'SH-109 SH-122 BRE-COUP', ref=['U02', 'U06'], label='Wire-brush, fillet gauge, pinholes')], props=['lateral'])
+J('U07', 'SH-109', [simple('inspect', 'SH-109', ref=['U06'], label='Wire-brush, fillet gauge, pinholes')], props=['lateral'])
 # B: bulkhead box
 J('B21', 'THRUST-PLUG SEAT-BOX', [simple('decide', 'THRUST-PLUG SEAT-BOX', label='Weld sizes approved Dec 21')])
 J('R30', 'THRUST-DISC', [simple('count', 'THRUST-DISC', label='Shim ring 8.75 x 9.25 in, goes behind BX-T1')], note='The shim ring is not in the 3D model.')
@@ -378,7 +376,7 @@ J('D03', 'MOUNT', [simple('fixture', 'MOUNT', label='Cut and prep 4 angle bracke
 J('D04', 'SH-101:l2,4,6,8', [wpath(brk, label='Brackets to the tubes (positions approximate)')], view='frame')
 J('D05', 'COUPLING MOUNT MOTOR', [fit('COUPLING', [0, 0, 20]), fit('MOUNT', [0, 0, 25]), fit('MOTOR', [0, 0, 35])], view='rear')
 J('D06', 'MOTOR', [simple('deliver', 'MOTOR', label='Hoses, fittings, HPU power')])
-J('D07', 'MOTOR SH-122 SH-113', [dict(t='hose', paths=paths_out(hoses), label='Motor hoses, water, breather, pressure lines')], view='rear')
+J('D07', 'MOTOR SH-113', [dict(t='hose', paths=paths_out(hoses), label='Motor hoses, water and pressure lines')], view='rear')
 # Z: close the shell
 J('Z02', 'SH-107', [edges('SH-107', label='Grind the inside step corners'), fit('SH-107@4,', [0, 0, -8], label='Smallest hole at the rear')] + [fit('SH-107@' + s, [0, 0, -20], label=t) for s, t in (('3,', 'Next 1/2 in ring'), ('2,', 'Next 1/2 in ring'), ('rear', 'First 1/4 in ring'), ('front', 'Second 1/4 in ring, line up the outsides, clamp'))])
 def ring_stitches(seams, per=8, L=1.0 * IN):

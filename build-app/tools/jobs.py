@@ -57,7 +57,7 @@ job("S07","S","X","Prep and assembly consumables on hand", eta="2026-12-18",
 job("S08","S","X","Torque wrench picked up from the Union in Austin (Abolox AB126999)", eta="2026-12-21",
     steps=["It was delivered to the Union on W 24th St on Dec 17 instead of the Bastrop lab. Someone has to collect it.","Also check the lab has a 3/8 in drive wrench for the small bolts (5 to 30 ft-lb)."])
 job("S09","S","X","Taps, drills and cutters on hand", eta="2026-12-18",
-    steps=["Taps (plug and bottoming) + tap wrenches: 1/4-20, 3/8-16, 1/2-13. Matching drills: #7 (0.201), 5/16, 27/64. Clearance drills: 0.266 (H), 0.413 (Z) for the M10 holes, 17/32.","82 deg countersink for the runners and the wedge.","Annular cutter about 1-5/16 in for the mag drill (socket-ring pin blocks, and later the pipe front blocks). Check the exact size against the SH-117 pin hole.","The M10 tap for the rod is separate: J12.","1/2 in drill (breather port) and 5/8 in drill (0.62 in intake-jet port)."])
+    steps=["Taps (plug and bottoming) + tap wrenches: 1/4-20, 3/8-16, 1/2-13. Matching drills: #7 (0.201), 5/16, 27/64. Clearance drills: 0.266 (H), 0.413 (Z) for the M10 holes, 17/32.","82 deg countersink for the runners and the wedge.","Annular cutter about 1-5/16 in for the mag drill (socket-ring pin blocks, and later the pipe front blocks). Check the exact size against the SH-117 pin hole.","The M10 tap for the rod is separate: J12.","5/8 in drill (0.62 in intake-jet port)."])
 job("S10","S","X","Plasma table (Langmuir) set up and cutting", eta="2026-12-21",
     steps=["Needed for the 6 o'clock notch in intermediate ring 1, the pipe jig, and the wedge blade if it is cut from plate.","Test-cut 1/2 in scrap and check kerf and bevel."])
 job("S11","S","X","Hoist on site (Global 29524293)", eta="2026-12-22",
@@ -131,7 +131,7 @@ job("R25","R","X","Speedy Metals delivery: tubes, flat bar, square blocks (order
 job("R04","R","H","Receive and count the Speedy Metals steel", hrs=1, ppl=1, dep=["R25"],
     steps=["BOM-001: 8 tubes at 20.50 in, 8 struts at 4.65 in, 8 struts at 3.10 in (HSS 2x2x1/4, a square steel tube).","BOM-230: 58 cubes, 2.5 in: 2 for the socket ring, 56 for the 14 pipes.","Find the mill cert: the tubes should be A500 Gr C (most stock is dual B/C). Tell Sam if it says Gr B only."])
 job("R05","R","H","Receive and tag the pipe", hrs=0.5, ppl=1,
-    steps=["BOM-005 3 NPS Sch 40 (on site Dec 17, one piece already cut to 10-1/8 in), BOM-007 10 NPS XH x 5 in (on site Dec 17), BOM-006 1/2 NPS, BOM-008 2 NPS, BOM-227 1/2 NPT half coupling.","Tag each piece with its BOM number and part use. The 8 NPS pipe (BOM-236) was for the old rear cover: mark it spare."])
+    steps=["BOM-005 3 NPS Sch 40 (on site Dec 17, one piece already cut to 10-1/8 in), BOM-007 10 NPS XH x 5 in (on site Dec 17), BOM-006 1/2 NPS, BOM-008 2 NPS, BOM-227 1/2 NPT half coupling (spare: the breather flush port was dropped Dec 22).","Tag each piece with its BOM number and part use. The 8 NPS pipe (BOM-236) was for the old rear cover: mark it spare."])
 job("R06","R","H","Measure the 10 in pipe for the box sleeve (BOM-007)", hrs=0.5, ppl=1, dep=["R05"], hold=True,
     steps=["ID at 12, 3, 6 and 9 o'clock at BOTH ends (8 readings), OD, wall at 4 places. Look for deep pitting (it is 'less than prime' stock with no mill cert).","The sleeve goes around the thrust bearing, which is 240 mm (9.449 in) outside, and the thrust disc BX-T1, which is 9.70 in outside. The nominal ID is 9.75 in."],
     check="Every ID reading over 9.70 in, so BX-T1 drops in. If not, grind the high spots inside or tell Sam.")
@@ -181,19 +181,14 @@ job("R24","R","H","Lay out the thrust box strut, band and gusset positions", hrs
     steps=[CLOCK,"Struts on SH-117 and SH-104 at R 8.864 on the 8 tube lines. Bands between struts with ends 0.083 in clear of the struts. Gussets from the ring-plate ID to the band face (positions from the CAD).","Pin holes on SH-117 are at 3 and 9 o'clock: they set the clock."])
 
 # ---------------- U: sub-welds ----------------
-job("U01","U","H","Breather stub: drill the Ø0.50 flush-port hole", hrs=0.5, ppl=1, dep=["R18","S09"],
-    steps=["Position from the CAD (BRE-COUP on SH-122): it sits on the drive-bay end, behind the rear plate, upstream of the duckbill. Measure from the CAD before drilling.","Centre-punch, drill Ø0.50 on the drill press with the stub in a V-block. Deburr inside and out."])
-job("U02","U","W","Weld the 1/2 NPT half coupling to the breather stub", hrs=0.5, dep=["U01","S25"],
-    steps=["Grind the coupling's weld end bright. Centre it over the hole.","Coat the threads with anti-spatter (don't screw a plug in while welding: it can seize).","Tack 2 places, then weld all round."],
-    weld=[("Half coupling to SH-122 breather stub","1/8 in fillet, all round, seal","1 joint")],
-    check="Thread clean (a 1/2 NPT plug starts by hand). Look down the stub: no weld or burr inside the bore.")
 job("U05","U","H","Intake-jet lateral: cope the pipe and drill the port", hrs=1.5, ppl=1, dep=["R18","S09"],
-    steps=["Cope one end of the 1/2 NPS lateral to fit the 3.5 in stub OD at 45 deg (grinder, file or hand plasma). Position along the stub from the CAD.","Drill the Ø0.62 port through the stub wall at 45 deg, stub in a V-block tilted 45 deg on the drill press (or mag drill).","Deburr the port inside the stub."])
+    steps=["Cope one end of the 1/2 NPS lateral to fit the 3.5 in stub OD at 45 deg (grinder, file or hand plasma). Its centreline meets the stub centreline 9.07 in from the front end (1.0 in from the rear end once trimmed to 10.07 in). The lateral leans toward the FRONT, so the jet fires toward the rear. Seen from the front, it sits 60 deg from the direction of the machine centre, toward the 3 o'clock side.","Outer end of the lateral: it needs a male 1/2 NPT thread for the 45 deg street elbow (BOM-145). Cut the thread BEFORE welding, or use a black steel (not galvanized) 1/2 in nipple threaded on one end.","Drill the Ø0.62 port through the stub wall at 45 deg, stub in a V-block tilted 45 deg on the drill press (or mag drill).","Deburr the port inside the stub."],
+    flag="No 1/2 NPT die is on the tool list, and the records don't say how the thread gets made. Any hardware store that threads pipe can do it.")
 job("U06","U","W","Seal-weld the intake-jet lateral to the outtake stub", hrs=0.5, dep=["U05","S25"],
     steps=["Tack 3 places, then weld all round.","Run a 5/8 drill through the port afterwards to clear any weld that dripped in."],
     weld=[("1/2 NPS lateral to SH-109 outtake stub","1/8 in fillet, all round, seal","1 joint")])
-job("U07","U","H","Inspect the sub-welds", hrs=0.3, ppl=1, dep=["U02","U06"], hold=True,
-    steps=["Wire-brush, fillet-gauge each weld, look for pinholes or cracks. Grind out and re-weld any pinhole (these are water barriers)."])
+job("U07","U","H","Inspect the sub-weld", hrs=0.3, ppl=1, dep=["U06"], hold=True,
+    steps=["Wire-brush, fillet-gauge the lateral weld, look for pinholes or cracks. Grind out and re-weld any pinhole (it is a water barrier)."])
 
 job("R30","R","X","Shim ring for the thrust disc received (SendCutSend)", eta="2026-12-31",
     steps=["Steel ring, 8.75 in inside x 9.25 in outside, 0.074 in cold rolled sheet. It sits between BX-T1 and the rear plate so the thrust goes straight into the plate.","Measure the real struts (R09) BEFORE ordering: ring thickness must be less than the longest strut minus 4.567 in (nominal 0.083 in). If the struts are short, order a thinner sheet.","Caliper the ring when it arrives. Steel shim stock (BOM-240) makes up the rest."],
@@ -281,7 +276,8 @@ job("B30","B","W","Weld the rear seat stack to the rear plate", hrs=1.5, dep=["B
     check="Bore centred within 1/32 in. The bearing outer ring still slides in by hand.",
     flag="This weld and seam 1 carry the rear bearing's sideways load (299 kN at full push). No undercut, no cracks.")
 job("B16","B","H","Fit the stubs through both plates", hrs=1, ppl=2, dep=["B30","U07","R18","R28"],
-    steps=["Breather SH-122 at 12 o'clock (coupling on the drive-bay end), outtake SH-109 at 6 o'clock (no grate bars; lateral where the CAD shows it), 4 nozzle stubs SH-113 at 270, 315, 45 and 90 deg, pressure-port stub SH-124 at 135 deg.","Every stub ends FLUSH with the front face of SH-103 (Z 6.0). Set it with a straightedge across the face.","Hold one FS ring on the front face: its notch must clear the outtake pipe. At the rear, the pipe passes through the notch in the welded RS stack and the lateral passes the flat.","Mark and trim the drive-bay ends to the CAD length (outtake and breather to Z 16.07)."])
+    steps=["Breather SH-122 at 12 o'clock (plain pipe: no hole, no fitting), outtake SH-109 at 6 o'clock (no grate bars; lateral where the CAD shows it), 4 nozzle stubs SH-113 at 270, 315, 45 and 90 deg, pressure-port stub SH-124 at 135 deg.","Every stub ends FLUSH with the front face of SH-103 (Z 6.0). Set it with a straightedge across the face.","Hold one FS ring on the front face: its notch must clear the outtake pipe. At the rear, the pipe passes through the notch in the welded RS stack and the lateral passes the flat.","Mark and trim the drive-bay ends to the CAD length (outtake and breather to Z 16.07)."],
+    flag="The records don't say how the water hoses and jet tips attach to the 4 nozzle stubs. If they screw on, thread the stub ends before this job: it is hard to do once they are welded in.")
 job("B17","B","W","Seal-weld the stubs at both plates", hrs=2, dep=["B16"],
     steps=["Tack each stub, then weld all round at the front plate and at the rear plate.","Outtake at the rear plate: the RS rings cover the side of the pipe nearest the centre. Weld the part you can reach, about 3/4 of the way round. The all-round weld at the front plate is the water seal.","Grind the front-face welds flush (muck side), so the FS seat rings sit flat."],
     weld=[("Outtake stub SH-109 to SH-103 (front)","3/16 in fillet, all round, seal","1 joint"),
@@ -539,7 +535,7 @@ job("A24","A","H","Rear bearing and seal (from the drive bay)", hrs=2, ppl=2, de
     check="Shaft still turns freely. The rod sticks out behind the seal (about 0.1 in in the model, about 0.5 in with the 17 in rod). Must be done BEFORE the motor mount and skin.",
     flag="The model leaves only 0.1 in of rod behind the seal, so the coupling hub sits very close to it. Check that when the motor side is designed. Lip direction is not in the records. 120 ft-lb is a calculated recommendation.")
 job("A14","A","H","Duckbill valve into the breather stub", hrs=0.2, ppl=1, dep=["B19","A19"],
-    steps=["From the drive bay. Air leaves the chamber through it, so the BILL points DOWNSTREAM, toward the drive bay. Follow the valve's flow arrow."])
+    steps=["From the drive bay. The BILL points FORWARD, toward the muck chamber: air flows from the drive bay into the chamber while the vacuum runs, and the valve shuts if slurry pushes back.","Cuff end 1.5 in inside the rear end of the pipe. Expand the stainless ring to lock it. The valve's flow arrow points toward the chamber."])
 job("A15","A","H","Cutterhead onto the rod", hrs=1.5, ppl=3, dep=["A23","A12","A26","J17","C16","C22","S08"],
     steps=["FR and its bolts must already be on: the arms cover them. So must the seal cover (A26).","Stretch the V-ring (170 VL) onto the hub, lip facing the REAR. Set its front edge from the hub's rear end at the depth measured in A26 + 0.315 in (about 0.64 in), the same all round. Wipe a film of grease on the lip.","Hub over the rod until the bar seats on the rod's front end. The design has Loctite 641 in the hub bore too.","12 x M10 x 60 screws, class 12.9, blue threadlocker, star pattern in 3 stages."],
     check="The bar is tight on the rod end (0.0015 in feeler). The hub's rear end touches the front bearing's inner ring, not the outer ring or FR. Measure the gap from the paddles to the FR bolt heads before tightening (0.115 in nominal; stop and tell Sam if it is under 1/16 in). Turn the head once by hand: the V-ring lip touches the cover all round, and at least 1/16 in clear of the front ring and the outtake.",
@@ -564,8 +560,8 @@ job("D05","D","H","Coupling, mount plate and motor in", hrs=3, ppl=3, dep=["D04"
     steps=["8020 hub on the rear end of the rod: 8 x 1/2-13 screws through oversize holes. Dial-indicate the hub until it runs true, then tighten.","Mount plate, motor through the 13.5 in ring-plate holes, coupling chain, chain grease."])
 job("D06","D","X","Hydraulic hoses and fittings (BOM-055), 480 V power for the pump unit (BOM-202)",
     flag="Hoses not bought; the 3-phase power is waiting on a quote. No date.")
-job("D07","D","H","Run the motor hoses and the water, breather and pressure lines", hrs=3, ppl=2, dep=["D05","D06","M03"],
-    steps=["PTFE paste on NPT threads (not on JIC/ORB seal faces).","3 in muck hose through the ring notches to the outtake stub. Nozzle and pressure-port lines. Breather line.","Leak-check every fitting at pressure before the skin goes on."])
+job("D07","D","H","Run the motor hoses and the water and pressure lines", hrs=3, ppl=2, dep=["D05","D06","M03"],
+    steps=["PTFE paste on NPT threads (not on JIC/ORB seal faces).","3 in muck hose through the ring notches to the outtake stub. Nozzle, intake-jet and pressure-port lines. No line on the breather: its rear end stays open to the drive bay.","Leak-check every fitting at pressure before the skin goes on."])
 
 # ---------------- Z: close the shell ----------------
 job("Z04","Z","X","Skin panels rolled to R 10 in (no roller found yet)",
@@ -662,7 +658,7 @@ job("X04","X","H","Dry test 2: thrust dead-head at the 1,700 psi relief", hrs=3,
     flag="The stop for the front end is not designed. The old lab stop is only rated 60 bar, about half the load.")
 job("X05","X","H","Dry test 3: torque reaction", hrs=2, ppl=3, dep=["X04"])
 job("X06","X","H","Dry test 4: conditioning flow", hrs=2, ppl=2, dep=["X03"],
-    steps=["Run water through the 4 nozzles, the intake-jet lateral and the breather flush port. Check flow and leaks. Add the detergent additive with ACP-214 per Scott Wells."])
+    steps=["Run water through the 4 nozzles and the intake-jet lateral. Check flow and leaks. Add the detergent additive with ACP-214 per Scott Wells."])
 job("X07","X","H","Dry test 5: E-stop", hrs=1, ppl=2, dep=["X03"])
 job("X08","X","H","After the tests: inspect welds and re-check end play", hrs=2, ppl=2, dep=["X04","X05","X06","X07"], hold=True,
     steps=["Look over all 16 tube-end welds, all strut welds, the thrust ring and the pin-block welds for cracks (dye penetrant if available).","Re-check the shaft end play (0.004 to 0.008 in). If it grew, the rear plate or a seat moved: tell Sam.","Gate W3: log the tests, write the punch list."])

@@ -154,7 +154,8 @@ job("R29","R","H","Receive and prep the bearing seat rings (SH-121)", hrs=2.5, p
     check="The bearing outer ring slides into every seat ring by hand. A ring that is tight gets its laser burr filed, nothing more.")
 job("R27","R","H","Drill and tap the 8 new rear seat holes in SH-112 (3/8-16)", hrs=2.5, ppl=2, dep=["R14","R29","S09"],
     steps=["Use one RS seat ring as the drill template: it already has the 8 holes on the 11.0 in circle, with one moved to 285 degrees. Do not lay the holes out from the drawing.","Centre the ring on the SH-112 bore, on the REAR face, with its notch at the outtake hole (6 o'clock). Clamp.","Spot through the ring with a 3/8 in bit, take the ring off, drill 5/16 in through the plate, tap 3/8-16 with the drill press as the guide.","The 8 old 1/4-20 cover holes stay unused."],
-    check="A 3/8-16 bolt goes through the RS ring into all 8 holes by hand.")
+    check="A 3/8-16 bolt goes through the RS ring into all 8 holes by hand.",
+    flag="HOLD, do not drill. The Dec 21 check shows these 8 bolts are too weak (safety factor 0.53), and the holes break through under the sleeve weld (B25). Welding the rings on instead is waiting for Sam's OK.")
 job("R17","R","H","Protect the tapped holes from spatter", hrs=0.3, ppl=1, dep=["R15","R27"],
     steps=["Thread a scrap bolt into each tapped hole (or plug with high-temp tape) before the plates go on the weld table. Chase the threads after welding."])
 job("R28","R","X","1/4 in pipe nipple for the pressure port (BOM-359)", eta="2026-12-29",
@@ -215,7 +216,7 @@ job("B25","B","W","Weld the sleeve to the rear plate, outside and inside", hrs=2
     check="BX-T1 on a 0.074 in shim drops in without touching the inside weld. Inside weld toe stays outside a 9.35 in circle (the shim ring is 9.25 in). Plate still flat within 1/32 in.",
     flag="This is the joint that carries the machine's push. No crack, no gap at the root. If the root won't clean up, STOP and tell Sam.")
 job("B26","B","W","Stack the 6 BX-A rings on the sleeve and weld the seams", hrs=2, dep=["B25"],
-    steps=["Stack the 6 BX-A rings on the sleeve. Disc A (F3) keeps the bores in line with the plate bore. Clamp the stack down.","4 tacks per seam, then weld each seam all round in short, opposite runs. Preheat the sleeve seam to 200 F.","Grind every seam flush so the ribs sit flat.",COOL+" Try disc A after each seam."],
+    steps=["Stack the 6 BX-A rings on the sleeve. Disc A (F3) keeps the bores in line with the plate bore. Clamp the stack down.","4 tacks per seam, then weld each seam all round in short, opposite runs. Preheat the sleeve seam to 200 F.","Grind every seam flush so the ribs sit flat.",COOL+" Try disc A after each seam.","Welding shrinks the bore a few thousandths. If the bearing ring gets tight, dress the bore with a flap wheel a little at a time, trying the bearing often."],
     weld=[("BX-A ring seams and BX-A to sleeve (OD side)","Groove weld 1/8 in deep, all round, ground flush","6 seams")],
     check="Disc A and a clean 23228 outer ring still slide into the bore by hand.")
 job("B01","B","H","Fit-up: struts onto the rear plate", hrs=1, ppl=2, dep=["B26","R12","R17","R09"],
@@ -255,9 +256,9 @@ job("B13","B","W","Rear plate joints with the box rear-down (all reachable)", hr
 job("B14","B","H","Flip the box front-plate down", hrs=0.5, ppl=4, dep=["B13"],
     steps=["Let it cool. Lift with 4 people or the hoist (about 150 lb). Set it on F1 front plate down on clean scrap strips so the front face is not marked.","Keep the clamps on."], safety="Lift with legs, gloves on, hot metal marked HOT.")
 job("B15","B","W","Front plate joints with the box front-down", hrs=3, dep=["B14"],
-    steps=["Same order at the FRONT plate, in opposite pairs of lines:","1) Ribs to SH-103, 1/4 in both sides, full 2.33 in.","2) Front BX-A ring to SH-103, 1/4 in on the outside, between the ribs, 4 quarters.","3) Struts to SH-103, 3/16 in all round.","Also finish any rear-plate joints that could not be reached in B13 (flip back if needed).",COOL+" Check the gap at 8 places after each pair."],
+    steps=["Same order at the FRONT plate, in opposite pairs of lines:","1) Ribs to SH-103, 1/4 in both sides, full 2.33 in.","2) Front BX-A ring to SH-103, 1/4 in on the outside, between the ribs, 4 quarters. The 12 front bolt holes come through right beside this ring: stop the weld 3/16 in each side of every hole so no thread gets welded.","3) Struts to SH-103, 3/16 in all round.","Also finish any rear-plate joints that could not be reached in B13 (flip back if needed).",COOL+" Check the gap at 8 places after each pair."],
     weld=[("16 ribs to front plate SH-103","1/4 in fillet, both sides, full length (2.33 in)","32 welds"),
-          ("BX-A front ring to front plate SH-103","1/4 in fillet, outside, between the ribs","1 ring weld in 4 quarters"),
+          ("BX-A front ring to front plate SH-103","1/4 in fillet, outside, between the ribs, stopping 3/16 in each side of the 12 bolt holes","1 ring weld in 4 quarters"),
           ("8 struts to front plate SH-103","3/16 in fillet, all round","8 x 8 in")])
 job("B16","B","H","Fit the stubs through both plates", hrs=1, ppl=2, dep=["B15","U07","R18","R28"],
     steps=["Breather SH-122 at 12 o'clock (coupling on the drive-bay end), outtake SH-109 at 6 o'clock (no grate bars; lateral where the CAD shows it), 4 nozzle stubs SH-113 at 270, 315, 45 and 90 deg, pressure-port stub SH-124 at 135 deg.","Every stub ends FLUSH with the front face of SH-103 (Z 6.0). Set it with a straightedge across the face.","Hold one FS ring on the front face and one RS ring on the rear face: their notches must clear the outtake pipe, and the flat on RS must clear the lateral.","Mark and trim the drive-bay ends to the CAD length (outtake and breather to Z 16.07)."])

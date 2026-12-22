@@ -1092,7 +1092,7 @@
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "",
+"flag": "HOLD, do not drill. The Dec 21 check shows these 8 bolts are too weak (safety factor 0.53), and the holes break through under the sleeve weld (B25). Welding the rings on instead is waiting for Sam's OK.",
 "safety": "",
 "eta": "",
 "hold": false,
@@ -1650,7 +1650,8 @@
 "Stack the 6 BX-A rings on the sleeve. Disc A (F3) keeps the bores in line with the plate bore. Clamp the stack down.",
 "4 tacks per seam, then weld each seam all round in short, opposite runs. Preheat the sleeve seam to 200 F.",
 "Grind every seam flush so the ribs sit flat.",
-"Let the joint cool to hand-warm before the next weld in the sequence. Try disc A after each seam."
+"Let the joint cool to hand-warm before the next weld in the sequence. Try disc A after each seam.",
+"Welding shrinks the bore a few thousandths. If the bearing ring gets tight, dress the bore with a flap wheel a little at a time, trying the bearing often."
 ],
 "check": "Disc A and a clean 23228 outer ring still slide into the bore by hand.",
 "parts": "",
@@ -2089,7 +2090,7 @@
 "steps": [
 "Same order at the FRONT plate, in opposite pairs of lines:",
 "1) Ribs to SH-103, 1/4 in both sides, full 2.33 in.",
-"2) Front BX-A ring to SH-103, 1/4 in on the outside, between the ribs, 4 quarters.",
+"2) Front BX-A ring to SH-103, 1/4 in on the outside, between the ribs, 4 quarters. The 12 front bolt holes come through right beside this ring: stop the weld 3/16 in each side of every hole so no thread gets welded.",
 "3) Struts to SH-103, 3/16 in all round.",
 "Also finish any rear-plate joints that could not be reached in B13 (flip back if needed).",
 "Let the joint cool to hand-warm before the next weld in the sequence. Check the gap at 8 places after each pair."
@@ -2105,7 +2106,7 @@
 },
 {
 "j": "BX-A front ring to front plate SH-103",
-"s": "1/4 in fillet, outside, between the ribs",
+"s": "1/4 in fillet, outside, between the ribs, stopping 3/16 in each side of the 12 bolt holes",
 "n": "1 ring weld in 4 quarters"
 },
 {

@@ -8,7 +8,7 @@ PHASES = [
  ("S", "0. Lab setup and safety", "Everything that has to be true before the first arc."),
  ("K", "1. Front ring SH-107 (sharp face)", "5 laser-cut rings stacked and welded into the cutting edge. All 5 are on site, so this can start now. It goes on the machine when the shell is closed."),
  ("F", "2. Fixtures", "Build these while waiting for parts. They hold each weldment square: there is no lathe and no job shop, so parts are used as welded."),
- ("R", "3. Receiving and metal prep", "Count, mark, measure, deburr, degrease and grind every part before it goes near the weld table."),
+ ("R", "3. Receiving and metal prep", "Count, mark, measure, degrease and grind every part before it goes near the weld table."),
  ("U", "4. Sub-welds (stubs)", "Small welds that must be done before the stubs go through the bulkhead box."),
  ("B", "5. Bulkhead box", "The box that holds the bearings. The bearing seats are laser-cut rings, so nothing is bored."),
  ("G", "6. Centre wedge CH-110", "Hard steel blade on a laminated base. The blade is not cut or ordered yet."),
@@ -142,15 +142,15 @@ job("R09","R","H","Measure every HSS piece and record", hrs=1.5, ppl=1, dep=["R0
     steps=["Caliper each piece at all 4 corners. Write the readings on the piece and in the shim record sheet (Frame shim and tack procedure doc).","The longest of each set sets the gap. Write the longest bulkhead strut length big: the box sleeve is cut to match it (R26)."])
 job("R12","R","H","Grind weld zones on all 24 HSS pieces", hrs=3, ppl=2, dep=["R08","S05"],
     steps=[GRIND+" On HSS: 1 in back from both ends, all 4 faces.","Do not grind the end faces themselves (they are the bearing faces)."])
-job("R13","R","H","Deburr all batch 1 laser parts", hrs=3, ppl=2, dep=["R02","S05"],
-    steps=["File or flap-disc the dross off the bottom edge of every cut and every hole.","Break sharp edges lightly (do not round the plate ODs that the skin sits on).","The 5 front ring pieces are deburred and degreased in Z02."])
+job("R13","R","H","Check the batch 1 laser parts for leftover burrs", hrs=0.5, ppl=2, dep=["R02","S05"],
+    steps=["SendCutSend parts arrive already deburred (Sam, Dec 22), so this is only a check.","With gloves on, look and feel along the edges and holes on BOTH faces of each part. File off any burr you find. Do not round the plate ODs that the skin sits on.","The 5 front ring pieces are handled in Z02."])
 job("R14","R","H","Degrease the batch 1 laser parts (pickled and oiled steel)", hrs=1, ppl=2, dep=["R13"],
     steps=["SendCutSend HRPO plate comes oiled. Wipe both faces of every part with acetone.","Keep the cleaned parts off the floor, covered."])
 job("R15","R","H","Tap the 12 front seat holes in SH-103 (3/8-16)", hrs=2, ppl=1, dep=["R14","S09"],
     steps=["These 12 holes on the Ø280 mm circle now hold the front bearing seat rings (FR and FS).","First measure one hole. If it is 5/16 in (0.3125, the tap drill) tap it. If it is bigger or missing, STOP and tell Sam.","Put SH-103 flat on the drill press table. Use the press as a tap guide: tap in the chuck, chuck loose, turn by hand with tapping oil so every thread is square to the face.","Blow out chips. Thread a bolt into each to check."],
     check="All 12 accept a 3/8-16 bolt by hand.")
-job("R29","R","H","Receive and prep the bearing seat rings (SH-121)", hrs=2.5, ppl=2, dep=["C01","S05"],
-    steps=["22 pieces: FR x1, FS x3, BX-A x6, BX-T1 x1, BX-T2 x1, RS x7, RC2 x1, RC x1, BR x1. Paint-marker the code on each.","BX-T1: grind a 3/16 in x 45 deg corner off ONE outer edge, all the way round, and mark that face REAR. It has to clear the weld inside the sleeve.","Deburr every edge, including the bores. Do not enlarge the 250.15 mm bores: they are the bearing seats. Wipe with acetone.","Stack each set and caliper the height at 4 places: FS x3 (nominal 1.500 in), BX-A x6 (1.500), RS x7 (3.500). Write the real heights down: they set the sleeve length and the end-play shim.","Try a 23228 bearing outer ring in FS, BX-A and RS."],
+job("R29","R","H","Receive and prep the bearing seat rings (SH-121)", hrs=2, ppl=2, dep=["C01","S05"],
+    steps=["22 pieces: FR x1, FS x3, BX-A x6, BX-T1 x1, BX-T2 x1, RS x7, RC2 x1, RC x1, BR x1. Paint-marker the code on each.","BX-T1: grind a 3/16 in x 45 deg corner off ONE outer edge, all the way round, and mark that face REAR. It has to clear the weld inside the sleeve.","They arrive deburred: check both faces and the bores, and file off only what is left. Do not enlarge the 250.15 mm bores: they are the bearing seats. Wipe with acetone.","Stack each set and caliper the height at 4 places: FS x3 (nominal 1.500 in), BX-A x6 (1.500), RS x7 (3.500). Write the real heights down: they set the sleeve length and the end-play shim.","Try a 23228 bearing outer ring in FS, BX-A and RS."],
     check="The bearing outer ring slides into every seat ring by hand. A ring that is tight gets its laser burr filed, nothing more.")
 job("R31","R","H","Drill and tap 6 cover screw holes in the front retainer FR", hrs=0.7, ppl=1, dep=["R29","S09","A25"],
     steps=["Lay the new seal cover on the FRONT face of FR, centred on the bore, with no cover hole at 6 o'clock (the outtake notch). Transfer-punch the 6 holes: they sit on a 9.70 in circle, 60 deg apart, first one at 3 o'clock.","Drill #7 (0.201 in) right through, tap 1/4-20 right through.","Cut six 1/4-20 button head screws (BOM-037, on hand) down to 3/8 in under the head and dress the thread."],
@@ -303,7 +303,7 @@ job("G01","G","X","CH-110 wedge blade: how it gets cut, and the plate for it (BO
 job("G02","G","H","Get the wedge blade to shape and grind the bevels", hrs=2.5, ppl=1, dep=["G01"],
     steps=["If it is plate: plasma-cut the profile from the CH-110 blade DXF (needs S10). If it is a laser-cut blank: skip straight to grinding.","Grind the 45 degree bevels, 0.25 in, on the V edges. This steel is hard: use a hard grinding wheel, not a flap disc, and keep it cool.","Grind the weld edge bright."])
 job("G03","G","H","Prep the wedge base layers and open the countersinks", hrs=1, ppl=1, dep=["R14","S09"],
-    steps=["Deburr the 1/2 in and 1/4 in CH-110 base layers, grind the weld zones bright.","Open the 4 countersinks to Ø1.010 in, 82 deg, so the heads sit flush. Go slowly: only about 0.08 in of wall is left at the outer edge.","Stack the layers and clamp in line with bolts through the countersunk holes."],
+    steps=["The 1/2 in and 1/4 in CH-110 base layers arrive deburred: file off any burr left, then grind the weld zones bright.","Open the 4 countersinks to Ø1.010 in, 82 deg, so the heads sit flush. Go slowly: only about 0.08 in of wall is left at the outer edge.","Stack the layers and clamp in line with bolts through the countersunk holes."],
     check="A 1/2-13 flat head screw sits flush in all 4 holes.")
 job("G04","G","W","Weld the blade to the base", hrs=1.5, dep=["G02","G03","S25"],
     steps=["Preheat to about 300 F; check the plate maker's data sheet for the steel you actually got. Check with temp sticks.","Low-hydrogen practice: dry, clean wire; no moisture on the parts.","Weld both sides, full 7.5 in length, with end returns.","Let it cool SLOWLY (wrap in a welding blanket). Fast cooling cracks AR plate."],
@@ -375,8 +375,8 @@ job("C18","C","X","Cutter mount hardware (BOM-358) and F436 washers (BOM-040)", 
 job("C20","C","X","Flat bar 1/2 x 3/4 for the gap blocks CH-116", eta="2026-12-29",
     steps=["About 12 in of 1/2 x 3/4 in A36 flat bar makes the 8 blocks with saw waste. SendCutSend can't cut this part."],
     flag="Not on any order. Dec 29 is an assumed date.")
-job("C03","C","H","Receive, mark and prep the cutterhead parts", hrs=5, ppl=2, dep=["C01","S05","C02"],
-    steps=["Count and mark every part. lam1 is the FRONT layer (it has the long nut pockets), lam2 the middle, lam3 the REAR (no small wedge holes).","Deburr, degrease, grind weld zones bright on all edges that get welded.",
+job("C03","C","H","Receive, mark and prep the cutterhead parts", hrs=4, ppl=2, dep=["C01","S05","C02"],
+    steps=["Count and mark every part. lam1 is the FRONT layer (it has the long nut pockets), lam2 the middle, lam3 the REAR (no small wedge holes).","The parts arrive deburred: file off any burr left. Degrease, then grind weld zones bright on all edges that get welded.",
            "Grind the weld bevels while the parts are loose. Bar layers, all round the outside: lam1 rear edge, lam2 both edges, lam3 front edge, 30 deg and 5/16 in deep, so two layers together make a 60 deg V.",
            "Hub rings: 3/16 in x 45 deg on both outside edges of all 10. On the ring that sits on the bar, make the bar-side edge 1/4 in.",
            "Paddle plates: on the outer face, 1/4 in x 45 deg along the bar edge and the hub edge. On the inner face (where the two plates meet), 3/16 in x 45 deg along the top, the step and the tip.",
@@ -505,7 +505,7 @@ job("A18","A","X","Rear seal, Loctite and seat bolts (BOM-351, 352, 353)", eta="
     steps=["Lip seal 140 x 170 x 15 mm.","Loctite 641 (holds the inner rings on the rod) and Loctite 660 (fills the gap around the outer rings).","Front seat: 12 socket screws 3/8-16 x 2-1/4 in. Seal cap: 8 socket screws 1/2-13 x 1-3/4 in with hardened washers. The 6 cutter screws already bought (BOM-239) are this size and are no longer used on the cutters."],
     flag="Not bought. Jan 4 is an assumed date; the seal may take longer.")
 job("A25","A","X","Front seal parts: cover ring and V-ring (BOM-365, 366, 367)", eta="2027-01-04",
-    steps=["Seal cover: 0.074 in (14 ga) steel, 10.20 in OD, 6.75 in bore, 6 holes. Check it is flat, and deburr the bore.","2 rubber V-rings, type 170 VL (one is a spare).","1 tube of RTV silicone sealant."],
+    steps=["Seal cover: 0.074 in (14 ga) steel, 10.20 in OD, 6.75 in bore, 6 holes. Check it is flat and has no burr on the bore.","2 rubber V-rings, type 170 VL (one is a spare).","1 tube of RTV silicone sealant."],
     flag="Not bought. Jan 4 is an assumed date.")
 job("A19","A","X","Breather duckbill valve (BOM-151)", eta="2027-01-04", flag="Not bought. Jan 4 is an assumed date.")
 job("A01","A","H","Clean everything for the bearing assembly", hrs=1, ppl=1, dep=["J17","M15","S07"],
@@ -627,7 +627,7 @@ job("N02","N","X","Saddle blocks PJ-113 (x4) and ears PJ-114 (x8)",
     steps=["Blocks: 4.10 x 3.94 in and 3.29 in tall, with a half-round seat for the cylinder cross tube. One piece of 2 in plate is too thin. Cut 2 slices of 2 in A36 per block with the seat in the outline, and stand them side by side along the pin (8 slices). Ears: 20 mm plate, or 2 layers of 3/8 in welded together (16 pieces; DXF ready in the batch 2 pending-card folder)."],
     flag="No supplier and no order. No date.")
 job("N03","N","H","Prep the 12 spigot segments PJ-112", hrs=1, ppl=1, dep=["C01","S05"],
-    steps=["12 pieces of 1/4 in: 8 top segments (flip 4 of them for the left side) and 4 bottom segments. 4 layers = 1 in.","Deburr, degrease, grind the inside edges bright.","Grind 1/8 in x 45 deg on the inside edge wherever two layers touch. Leave the outside square: it slides into the pipe."])
+    steps=["12 pieces of 1/4 in: 8 top segments (flip 4 of them for the left side) and 4 bottom segments. 4 layers = 1 in.","They arrive deburred: file off any burr left. Degrease, then grind the inside edges bright.","Grind 1/8 in x 45 deg on the inside edge wherever two layers touch. Leave the outside square: it slides into the pipe."])
 job("N08","N","W","Join the saddle ear layers and block slices", hrs=2.5, dep=["N02","S05","S25"],
     steps=["Ears: grind a 1/8 in x 45 deg bevel on the long edges where the two 3/8 in layers touch. Clamp each pair with the pin holes in line (use a pin). 6 welds, 1 in long: 3 down each long edge. Grind flush.",
            "Blocks: grind a 1/4 in x 45 deg bevel where the two 2 in slices meet, on the 2 outside faces that have no ears. Clamp with the half-round seats in line (use a piece of 2.5 in round). Fill both seams, grind flush.",

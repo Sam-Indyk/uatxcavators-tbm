@@ -18,7 +18,7 @@
 {
 "k": "R",
 "n": "3. Receiving and metal prep",
-"d": "Count, mark, measure, deburr, degrease and grind every part before it goes near the weld table."
+"d": "Count, mark, measure, degrease and grind every part before it goes near the weld table."
 },
 {
 "k": "U",
@@ -969,17 +969,17 @@
 "id": "R13",
 "ph": "R",
 "lane": "H",
-"t": "Deburr all batch 1 laser parts",
-"hrs": 3,
+"t": "Check the batch 1 laser parts for leftover burrs",
+"hrs": 0.5,
 "ppl": 2,
 "dep": [
 "R02",
 "S05"
 ],
 "steps": [
-"File or flap-disc the dross off the bottom edge of every cut and every hole.",
-"Break sharp edges lightly (do not round the plate ODs that the skin sits on).",
-"The 5 front ring pieces are deburred and degreased in Z02."
+"SendCutSend parts arrive already deburred (Sam, Dec 22), so this is only a check.",
+"With gloves on, look and feel along the edges and holes on BOTH faces of each part. File off any burr you find. Do not round the plate ODs that the skin sits on.",
+"The 5 front ring pieces are handled in Z02."
 ],
 "check": "",
 "parts": "",
@@ -1047,7 +1047,7 @@
 "ph": "R",
 "lane": "H",
 "t": "Receive and prep the bearing seat rings (SH-121)",
-"hrs": 2.5,
+"hrs": 2,
 "ppl": 2,
 "dep": [
 "C01",
@@ -1056,7 +1056,7 @@
 "steps": [
 "22 pieces: FR x1, FS x3, BX-A x6, BX-T1 x1, BX-T2 x1, RS x7, RC2 x1, RC x1, BR x1. Paint-marker the code on each.",
 "BX-T1: grind a 3/16 in x 45 deg corner off ONE outer edge, all the way round, and mark that face REAR. It has to clear the weld inside the sleeve.",
-"Deburr every edge, including the bores. Do not enlarge the 250.15 mm bores: they are the bearing seats. Wipe with acetone.",
+"They arrive deburred: check both faces and the bores, and file off only what is left. Do not enlarge the 250.15 mm bores: they are the bearing seats. Wipe with acetone.",
 "Stack each set and caliper the height at 4 places: FS x3 (nominal 1.500 in), BX-A x6 (1.500), RS x7 (3.500). Write the real heights down: they set the sleeve length and the end-play shim.",
 "Try a 23228 bearing outer ring in FS, BX-A and RS."
 ],
@@ -2444,7 +2444,7 @@
 "S09"
 ],
 "steps": [
-"Deburr the 1/2 in and 1/4 in CH-110 base layers, grind the weld zones bright.",
+"The 1/2 in and 1/4 in CH-110 base layers arrive deburred: file off any burr left, then grind the weld zones bright.",
 "Open the 4 countersinks to \u00d81.010 in, 82 deg, so the heads sit flush. Go slowly: only about 0.08 in of wall is left at the outer edge.",
 "Stack the layers and clamp in line with bolts through the countersunk holes."
 ],
@@ -3076,7 +3076,7 @@
 "ph": "C",
 "lane": "H",
 "t": "Receive, mark and prep the cutterhead parts",
-"hrs": 5,
+"hrs": 4,
 "ppl": 2,
 "dep": [
 "C01",
@@ -3085,7 +3085,7 @@
 ],
 "steps": [
 "Count and mark every part. lam1 is the FRONT layer (it has the long nut pockets), lam2 the middle, lam3 the REAR (no small wedge holes).",
-"Deburr, degrease, grind weld zones bright on all edges that get welded.",
+"The parts arrive deburred: file off any burr left. Degrease, then grind weld zones bright on all edges that get welded.",
 "Grind the weld bevels while the parts are loose. Bar layers, all round the outside: lam1 rear edge, lam2 both edges, lam3 front edge, 30 deg and 5/16 in deep, so two layers together make a 60 deg V.",
 "Hub rings: 3/16 in x 45 deg on both outside edges of all 10. On the ring that sits on the bar, make the bar-side edge 1/4 in.",
 "Paddle plates: on the outer face, 1/4 in x 45 deg along the bar edge and the hub edge. On the inner face (where the two plates meet), 3/16 in x 45 deg along the top, the step and the tip.",
@@ -4163,7 +4163,7 @@
 "ppl": 1,
 "dep": [],
 "steps": [
-"Seal cover: 0.074 in (14 ga) steel, 10.20 in OD, 6.75 in bore, 6 holes. Check it is flat, and deburr the bore.",
+"Seal cover: 0.074 in (14 ga) steel, 10.20 in OD, 6.75 in bore, 6 holes. Check it is flat and has no burr on the bore.",
 "2 rubber V-rings, type 170 VL (one is a spare).",
 "1 tube of RTV silicone sealant."
 ],
@@ -5236,7 +5236,7 @@
 ],
 "steps": [
 "12 pieces of 1/4 in: 8 top segments (flip 4 of them for the left side) and 4 bottom segments. 4 layers = 1 in.",
-"Deburr, degrease, grind the inside edges bright.",
+"They arrive deburred: file off any burr left. Degrease, then grind the inside edges bright.",
 "Grind 1/8 in x 45 deg on the inside edge wherever two layers touch. Leave the outside square: it slides into the pipe."
 ],
 "check": "",

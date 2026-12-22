@@ -373,7 +373,7 @@ J('A15', HEAD + ' ' + MOUNTS + ' SEAL-VRING BOLT-HEAD', [fit('SEAL-VRING', [0, 0
 J('A16', WEDGE + ' BOLT-WEDGE', [fit('CH-117', [0, 0, -15], label='Spacer CH-117'), fit('CH-110', [0, 0, -15], label='Wedge'), bolts('BOLT-WEDGE', label='4 x 1/2-13 x 2 flat heads')], view='headfront')
 J('A17', 'CUTTER BOLT-CUT', [fit('CUTTER', [0, 0, -12]), bolts('BOLT-CUT', label='8 cutter screws into the trapped nuts, anti-seize')], view='headfront')
 # D: drive bay
-J('D01', 'MOTOR COUPLING', [simple('decide', 'MOTOR COUPLING', label='Coupling and motor mount settled')])
+J('D01', 'MOTOR COUPLING', [simple('deliver', 'MOTOR COUPLING', label='Chain coupling delivered')])
 J('D02', 'MOUNT BOLT-MOUNT', [simple('deliver', 'MOUNT BOLT-MOUNT', label='Plate steel, angle, bolts and nuts')])
 J('D03', 'MOUNT@Bracket', [simple('fixture', 'MOUNT@Bracket', label='Cut and prep 4 angle brackets')])
 J('D04', 'MOUNT@Bracket SH-101:l1,3,5,7 SH-101:l2,4,6,8', [weld('MOUNT@Bracket', 'SH-101', label='4 brackets to the tubes')], view='frame')

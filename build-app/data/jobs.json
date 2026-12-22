@@ -4764,7 +4764,7 @@
 "steps": [
 "Design done Dec 22 (Rev I Fusion, DR-000).",
 "1/2 in A36 offcut for a 13.25 in plate; 8 in of 3 x 2 x 1/4 angle.",
-"8 x 1/2-13 x 2-3/4 SHCS Gr 8 (hub to rod), 4 x 1/2-13 x 1-1/2 bolts + nuts (motor to plate), 4 x 1/2-13 x 1-1/4 bolts + nuts (plate to brackets), 13/16 counterbore, Loctite 660 (BOM-352)."
+"8 x 1/2-13 x 2-3/4 SHCS Gr 8 (hub to rod), 4 x 1/2-13 x 2-1/4 hex bolts Gr 8 + nuts (motor to plate), 4 x 1/2-13 x 1-1/2 hex bolts Gr 8 + nuts (plate to brackets), 16 washers, 13/16 counterbore, Loctite 660 (BOM-352)."
 ],
 "check": "",
 "parts": "",

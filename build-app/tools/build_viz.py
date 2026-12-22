@@ -244,7 +244,7 @@ J('R27', 'SEAT-REAR SEAL-LIP SEAL-CAP', [edges('SEAT-REAR', label='Bevel the out
 J('R28', 'SH-124', [simple('deliver', 'SH-124', label='1/4 in pipe nipple')])
 J('R17', 'SH-103 SH-112', [hole_list(ring_bolts(FRONT12, ZF, 1, 1.2), op='plug', dia=0.375 * IN, label='Front seat holes')])
 J('R32', 'SH-109', [simple('measure', 'SH-109', label='Check 3.50 in outside, 0.216 in wall'), saw('SH-109', label='Cut 10-1/4 in off the long pipe'), grind('SH-109', 'SH-103 SH-112', label='Grind weld zones bright')])
-SMALL = STUBS.replace('SH-109 ', '')
+SMALL = 'SH-122 SH-124'
 J('R18', SMALL, [saw(SMALL, label='Saw stubs to length'), grind(SMALL, 'SH-103 SH-112', label='Grind weld zones bright')])
 J('R20', 'SH-103 SH-112 SH-116', [grind('SH-103 SH-112', 'SH-119 SH-116 ' + CORE + ' ' + STUBS, label='Strut footprints, rib lines, sleeve band, stub holes'), grind('SH-116', 'SH-103 SH-112 ' + CORE, label='Rib edges')])
 J('R26', 'BOX-SLEEVE', [saw('BOX-SLEEVE', label='Cut to longest strut minus the BX-A stack (~3.150 in)'), simple('measure', 'BOX-SLEEVE', label='Check against the longest strut')])
@@ -253,7 +253,14 @@ J('R22', 'SH-103 SH-112', [scribe('SH-103 SH-112', 'SH-119 SH-116 ' + CORE, labe
 J('R23', TBOX + ' ' + SOCK, [grind('SH-104 SH-117', 'SH-111 SH-114 SH-106 SH-118@Socket', label='Strut footprints, band and gusset lines, socket circle'), grind('SH-114 SH-106', 'SH-104 SH-117', label='Welded edges')])
 J('R24', 'SH-104 SH-117', [scribe('SH-104 SH-117', 'SH-111 SH-114 SH-106', label='Lay out struts, bands, gussets')])
 # U: sub-welds
-J('U05', 'SH-109', [hole_list([(port_c - port_d * 3, port_d, 4.0)], dia=0.62 * IN, label='Ø0.62 port at 45 deg (position approximate)')], props=['lateral'])
+JET_NOTE = 'The jet tips are not drawn in this 3D view yet.'
+NOZ = [M.centre(i) for i in M.select('SH-113')]
+noz_front = [(np.array([c[0], c[1], ZF]), np.array([0, 0, 1.0]), 0.75 * IN) for c in NOZ]
+J('R34', 'SH-113', [simple('deliver', 'SH-113', label='6 Sch 80 nipples, 4 hex plugs, tap and drill')], note=JET_NOTE)
+J('R35', 'SH-113', [simple('deliver', 'SH-113', label='Fan spray tips')], note=JET_NOTE)
+J('R33', 'SH-113', [saw('SH-113', label='Cut one threaded end off, 7-1/4 in left'), hole_list(noz_front, op='drill', dia=37 / 64 * IN, label='37/64 drill, 3/4 deep'), hole_list(noz_front, op='tap', dia=0.675 * IN, label='Tap 3/8-18 NPT'), grind('SH-113', 'SH-103 SH-112', label='Grind weld zones bright')], note=JET_NOTE)
+J('A27', 'SH-113 SH-103', [hole_list(noz_front, op='bolt', dia=0.675 * IN, label='Screw in 2 fan tips and 2 sweep plugs')], note=JET_NOTE, view='front')
+J('U05', 'SH-109', [hole_list([(port_c - port_d * 3, port_d, 4.0)], dia=11 / 64 * IN, label='11/64 in jet hole at 45 deg (position approximate)')], props=['lateral'])
 J('U06', 'SH-109', [wpath([circle(port_c, port_d, 1.15, 30)], label='Seal-weld the lateral all round')], props=['lateral'])
 J('U07', 'SH-109', [simple('inspect', 'SH-109', ref=['U06'], label='Wire-brush, fillet gauge, pinholes')], props=['lateral'])
 # B: bulkhead box

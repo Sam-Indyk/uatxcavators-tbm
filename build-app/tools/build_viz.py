@@ -279,7 +279,7 @@ J('G07', 'CH-110@Blade', [simple('deliver', 'CH-110@Blade', label='Hardfacing wi
 J('G05', 'CH-110@Blade', [wpath([front_edge], label='Thin hardfacing passes on the chamfered edges')])
 J('G06', 'CH-110', [simple('inspect', 'CH-110', ref=['G04', 'G05'], label='No cracks; FHCS sits flush')])
 # T: thrust box
-J('T01', 'SH-118@Pin', [edges('SH-118@Pin', label='Grind 1/4 in off one face', t='grind'), holes('BOLT-PIN#0,6', 'SH-117', op='annular', dia=1.3125 * IN, length=8.5, back=-3, axis=[0, 0, 1], label='Ø1-5/16 clearance, mag drill + annular cutter')], view='rear')
+J('T01', 'SH-118@Pin', [edges('SH-118@Pin', label='Deburr, mark the pipe side'), holes('BOLT-PIN#0,6', 'SH-117', op='annular', dia=1.3125 * IN, length=8.5, back=-3, axis=[0, 0, 1], label='Ø1-5/16 clearance, mag drill + annular cutter')], view='rear')
 J('T02', 'SH-117', [fit('SH-117', None), holes('BOLT-PIN#0,6', 'SH-104', op='plug', dia=1.25 * IN, length=2.5, axis=[0, 0, -1], back=-1.5)], props=['nuts'], view='thrustin')
 J('T03', 'SH-117', [wpath(nut_paths, label='Nuts to the inside face, around the flats')], props=['nuts'], view='thrustin')
 J('T04', 'SH-117 SH-111 SH-104', [fit('SH-117', [0, 0, 25]), fit('SH-111', [0, 0, -20]), fit('SH-104', [0, 0, -25])], props=['table'], view='tbox')
@@ -407,7 +407,7 @@ J('X06', 'SH-113 SH-109', [simple('flow', 'SH-113', label='Conditioning water ou
 J('X07', HEAD + ' CUTTER', [simple('spin', HEAD + ' CH-103 CUTTER CH-110 BOLT-CUT BOLT-WEDGE BOLT-HEAD', label='E-stop: head stops', estop=True)], view='headfront')
 J('X08', BOX + ' ' + TBOX + ' ' + FRAME, [simple('inspect', BOX + ' ' + TBOX + ' ' + FRAME, ref=['B13', 'B15', 'T08', 'M09', 'M13'], label='Re-inspect welds'), simple('dial', ROD, label='Re-check the end play')])
 # P: jacking pipes
-J('P01', 'PJ-101@Pin', [edges('PJ-101@Pin', label='Grind 1/4 in off one face, 56 blocks', t='grind')])
+J('P01', 'PJ-101@Pin', [edges('PJ-101@Pin', label='Deburr, mark the pipe side, 56 blocks')])
 J('P06', 'PJ-101@Pipe', [simple('deliver', 'PJ-101@Pipe', label='1/4 in MDF')])
 J('P02', 'PJ-101@front', [holes('PJ-101@front', [0, 0, 300], op='annular', dia=1.3125 * IN, length=8.5, back=1.5, axis=[0, 0, 1], label='Ø1.3125 through, 28 blocks')])
 J('P03', 'PJ-101@rear', [holes('PJ-101@rear', [0, 0, 300], op='tap', dia=1.25 * IN, length=8.0, back=1.5, axis=[0, 0, 1], label='Thread the 28 rear blocks')])

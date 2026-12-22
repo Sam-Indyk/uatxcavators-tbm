@@ -279,8 +279,8 @@ job("G06","G","H","Inspect the wedge, clean the countersinks", hrs=0.3, ppl=1, d
     steps=["Countersinks still clean and a 1/2-13 FHCS sits flush. No cracks.","The CH-117 spacer (1/2 in, batch 2) goes under the wedge: check its holes line up."])
 
 # ---------------- T: thrust box ----------------
-job("T01","T","H","Grind and drill the 2 socket-ring pin blocks (clearance holes)", hrs=2, ppl=1, dep=["R04","S09"],
-    steps=["Take 2 of the 2.5 in cubes (BOM-230, already sawn). Grind 1/4 in off one face so each is 2.25 in tall. Deburr, grind bright.","Drill a clearance hole through each, about Ø1-5/16 in (match the SH-117 pin hole: measure it first), with the mag drill and annular cutter. Hole centre 1.019 in from the block's inner face, so that it lines up with the SH-117 pin hole once the block sits on the bore.","Deburr both ends of each hole."],
+job("T01","T","H","Drill the 2 socket-ring pin blocks (clearance holes)", hrs=1.5, ppl=1, dep=["R04","S09"],
+    steps=["Take 2 of the 2.5 in cubes (BOM-230, already sawn). Leave them full size: no 1/4 in to grind off (Sam, Dec 21). Deburr, grind the weld edges bright, and mark one face PIPE SIDE.","Drill a clearance hole through each, about Ø1-5/16 in (match the SH-117 pin hole: measure it first), with the mag drill and annular cutter. Hole centre 1.23 in from the PIPE SIDE face (1.27 in from the inner face), midway across the width, so that it lines up with the SH-117 pin hole once the block sits on the bore.","Deburr both ends of each hole."],
     check="A 1-1/4 in bolt passes through freely.")
 job("T02","T","H","Fit the 2 heavy hex nuts over the SH-117 pin holes", hrs=0.5, ppl=1, dep=["R23","R03"],
     steps=["Run a 1-1/4-7 bolt through each pin hole from the REAR face and thread a heavy hex nut (BOM-345, 4 bought) on the INSIDE face, snug. The bolt holds the nut square and centred.","Coat the bolt threads with anti-spatter."])
@@ -313,7 +313,7 @@ job("T11","T","X","Cierra pipe pieces delivered (BOM-031)", eta="2027-01-04",
 job("T12","T","H","Prep the socket ring", hrs=1, ppl=1, dep=["T11","S05"],
     steps=["Check the 3.00 in ring: ends square within 1/32 in (it is used as cut). Deburr.",GRIND+" OD at the plate end; inside at the 2 pin-block spots (3 and 9 o'clock)."])
 job("T13","T","H","Fit the socket ring and pin blocks on SH-117", hrs=1, ppl=2, dep=["T12","T10","T01","F03"],
-    steps=["Flip the box so SH-117's REAR face is up. Disc B (F3) centres the ring on the SH-117 bore.","Set the 2 pin blocks inside the ring at 3 and 9 o'clock, flush on SH-117 over the pin holes. Run a 1-1/4-7 bolt through block, plate and into the welded nut to line them up.","Measure the gap between each block's flat face and the curved bore at the centre (about 0.08 in expected)."],
+    steps=["Flip the box so SH-117's REAR face is up. Disc B (F3) centres the ring on the SH-117 bore.","Set the 2 pin blocks inside the ring at 3 and 9 o'clock, PIPE SIDE face against the ring bore, flush on SH-117 over the pin holes. The full 2.5 in blocks reach 1/4 in further toward the middle than the old 2.25 in ones; the hole line stays at R 8.3125 in. Run a 1-1/4-7 bolt through block, plate and into the welded nut to line them up.","Measure the gap between each block's flat face and the curved bore at the centre (about 0.08 in expected)."],
     check="Ring runout to the SH-117 OD within 1/32 in. Bolts run through both blocks into the nuts.")
 job("T14","T","W","Weld the socket ring and pin blocks", hrs=2.5, dep=["T13"],
     steps=["Tack the ring at 4 places, then weld its OD to SH-117 all round. Leave the INSIDE clear: it is the pipe spigot seat.","Pin blocks: weld to the ring bore (2 x 2.5 in sides + 2.5 in along the bore) and to the SH-117 face. Where the block-to-bore gap at the centre is over 1/16 in, add the gap to the leg (so about 3/8 in there).","Keep the bolts in while welding so the holes stay lined up (anti-spatter on them)."],
@@ -578,13 +578,13 @@ job("X08","X","H","After the tests: inspect welds and re-check end play", hrs=2,
     steps=["Look over all 16 tube-end welds, all strut welds, the thrust ring and the pin-block welds for cracks (dye penetrant if available).","Re-check the shaft end play (0.004 to 0.008 in). If it grew, the thrust plug or a seat moved: tell Sam.","Gate W3: log the tests, write the punch list."])
 
 # ---------------- P: pipes ----------------
-job("P01","P","H","Grind 56 pipe pin blocks to 2.25 in", hrs=8, ppl=1, dep=["R04","S05"],
-    steps=["The blocks come as 2.5 in cubes, already sawn. Take 1/4 in off ONE face so each is 2.25 in tall. Band-sawing a slice off and then grinding is faster than grinding it all.","Mark the ground face. Grind the weld edges bright."],
-    check="2.25 in (plus or minus 1/32) on every block.", flag="The tolerance is a suggestion.")
+job("P01","P","H","Deburr and mark 56 pipe pin blocks (full 2.5 in, no grinding down)", hrs=3, ppl=1, dep=["R04","S05"],
+    steps=["The blocks come as 2.5 in cubes, already sawn. Use them full size: the extra 1/4 in goes toward the middle of the pipe (Sam, Dec 21).","Deburr. Mark one face PIPE SIDE. Grind the weld edges bright."],
+    check="Every block measured and marked PIPE SIDE.", flag="3 h is an estimate (about 3 min a block).")
 job("P02","P","H","Drill the 28 front (clearance) blocks Ø1.3125", hrs=5, ppl=1, dep=["P01","S09"],
-    steps=["Mag drill or drill press, annular cutter. Hole 1.019 in from the inner face."])
+    steps=["Mag drill or drill press, annular cutter. Hole centre 1.23 in from the PIPE SIDE face (1.27 in from the inner face), midway across the width."])
 job("P03","P","H","Make the 28 rear blocks' thread (match the socket-ring pick)", hrs=6, ppl=1, dep=["P01","S09"],
-    steps=["The drawing says tap the rear pair 1-1/4-7. Sam picked clearance holes with welded nuts for the socket ring; check with Sam whether the pipes follow the same approach before drilling."],
+    steps=["Same hole position as the front blocks: 1.23 in from the PIPE SIDE face.","The drawing says tap the rear pair 1-1/4-7. Sam picked clearance holes with welded nuts for the socket ring; check with Sam whether the pipes follow the same approach before drilling."],
     flag="Pipe rear blocks: tapped 1-1/4-7 or clearance + nut? Not decided. The nut route needs the other 28 nuts (BOM-237, not bought).")
 job("P04","P","H","Build jig F8 (pin-block jig)", hrs=3, ppl=1, dep=["S10"],
     steps=["Plate with 2 pins at R 8.3125 in, 180 deg apart, locating on the pipe end."])
@@ -592,7 +592,7 @@ job("P06","P","X","1/4 in MDF for the pipe packers (BOM-242)", eta="2027-01-04",
 job("P05","P","H","Glue a 1/4 in MDF packer on each pipe joint", hrs=2, ppl=1, dep=["T11","P06"])
 for i in range(1,15):
     job(f"P1{i:02d}","P","W",f"Pipe {i}: weld the 4 pin blocks", hrs=1.5, dep=["P02","P03","P04","T11"] if i==1 else [f"P1{i-1:02d}"],
-        steps=["Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."]+(["Spare pipe: the 5 m drive needs 11."] if i>11 else []),
+        steps=["Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. PIPE SIDE face against the bore; the extra 1/4 in points to the middle. Add the end-face gap to the leg where over 1/16 in."]+(["Spare pipe: the 5 m drive needs 11."] if i>11 else []),
         weld=[(f"Pipe {i}: 4 pin blocks to pipe bore","3/8 in fillet, all round (2 passes)","4 blocks")])
 
 # ---------------- checks and output ----------------

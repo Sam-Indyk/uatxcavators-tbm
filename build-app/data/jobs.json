@@ -2318,16 +2318,16 @@
 "id": "T01",
 "ph": "T",
 "lane": "H",
-"t": "Grind and drill the 2 socket-ring pin blocks (clearance holes)",
-"hrs": 2,
+"t": "Drill the 2 socket-ring pin blocks (clearance holes)",
+"hrs": 1.5,
 "ppl": 1,
 "dep": [
 "R04",
 "S09"
 ],
 "steps": [
-"Take 2 of the 2.5 in cubes (BOM-230, already sawn). Grind 1/4 in off one face so each is 2.25 in tall. Deburr, grind bright.",
-"Drill a clearance hole through each, about \u00d81-5/16 in (match the SH-117 pin hole: measure it first), with the mag drill and annular cutter. Hole centre 1.019 in from the block's inner face, so that it lines up with the SH-117 pin hole once the block sits on the bore.",
+"Take 2 of the 2.5 in cubes (BOM-230, already sawn). Leave them full size: no 1/4 in to grind off (Sam, Dec 21). Deburr, grind the weld edges bright, and mark one face PIPE SIDE.",
+"Drill a clearance hole through each, about \u00d81-5/16 in (match the SH-117 pin hole: measure it first), with the mag drill and annular cutter. Hole centre 1.23 in from the PIPE SIDE face (1.27 in from the inner face), midway across the width, so that it lines up with the SH-117 pin hole once the block sits on the bore.",
 "Deburr both ends of each hole."
 ],
 "check": "A 1-1/4 in bolt passes through freely.",
@@ -2655,7 +2655,7 @@
 ],
 "steps": [
 "Flip the box so SH-117's REAR face is up. Disc B (F3) centres the ring on the SH-117 bore.",
-"Set the 2 pin blocks inside the ring at 3 and 9 o'clock, flush on SH-117 over the pin holes. Run a 1-1/4-7 bolt through block, plate and into the welded nut to line them up.",
+"Set the 2 pin blocks inside the ring at 3 and 9 o'clock, PIPE SIDE face against the ring bore, flush on SH-117 over the pin holes. The full 2.5 in blocks reach 1/4 in further toward the middle than the old 2.25 in ones; the hole line stays at R 8.3125 in. Run a 1-1/4-7 bolt through block, plate and into the welded nut to line them up.",
 "Measure the gap between each block's flat face and the curved bore at the centre (about 0.08 in expected)."
 ],
 "check": "Ring runout to the SH-117 OD within 1/32 in. Bolts run through both blocks into the nuts.",
@@ -5159,22 +5159,22 @@
 "id": "P01",
 "ph": "P",
 "lane": "H",
-"t": "Grind 56 pipe pin blocks to 2.25 in",
-"hrs": 8,
+"t": "Deburr and mark 56 pipe pin blocks (full 2.5 in, no grinding down)",
+"hrs": 3,
 "ppl": 1,
 "dep": [
 "R04",
 "S05"
 ],
 "steps": [
-"The blocks come as 2.5 in cubes, already sawn. Take 1/4 in off ONE face so each is 2.25 in tall. Band-sawing a slice off and then grinding is faster than grinding it all.",
-"Mark the ground face. Grind the weld edges bright."
+"The blocks come as 2.5 in cubes, already sawn. Use them full size: the extra 1/4 in goes toward the middle of the pipe (Sam, Dec 21).",
+"Deburr. Mark one face PIPE SIDE. Grind the weld edges bright."
 ],
-"check": "2.25 in (plus or minus 1/32) on every block.",
+"check": "Every block measured and marked PIPE SIDE.",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "The tolerance is a suggestion.",
+"flag": "3 h is an estimate (about 3 min a block).",
 "safety": "",
 "eta": "",
 "hold": false,
@@ -5192,7 +5192,7 @@
 "S09"
 ],
 "steps": [
-"Mag drill or drill press, annular cutter. Hole 1.019 in from the inner face."
+"Mag drill or drill press, annular cutter. Hole centre 1.23 in from the PIPE SIDE face (1.27 in from the inner face), midway across the width."
 ],
 "check": "",
 "parts": "",
@@ -5216,6 +5216,7 @@
 "S09"
 ],
 "steps": [
+"Same hole position as the front blocks: 1.23 in from the PIPE SIDE face.",
 "The drawing says tap the rear pair 1-1/4-7. Sam picked clearance holes with welded nuts for the socket ring; check with Sam whether the pipes follow the same approach before drilling."
 ],
 "check": "",
@@ -5306,7 +5307,7 @@
 "T11"
 ],
 "steps": [
-"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. PIPE SIDE face against the bore; the extra 1/4 in points to the middle. Add the end-face gap to the leg where over 1/16 in."
 ],
 "check": "",
 "parts": "",
@@ -5335,7 +5336,7 @@
 "P101"
 ],
 "steps": [
-"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. PIPE SIDE face against the bore; the extra 1/4 in points to the middle. Add the end-face gap to the leg where over 1/16 in."
 ],
 "check": "",
 "parts": "",
@@ -5364,7 +5365,7 @@
 "P102"
 ],
 "steps": [
-"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. PIPE SIDE face against the bore; the extra 1/4 in points to the middle. Add the end-face gap to the leg where over 1/16 in."
 ],
 "check": "",
 "parts": "",
@@ -5393,7 +5394,7 @@
 "P103"
 ],
 "steps": [
-"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. PIPE SIDE face against the bore; the extra 1/4 in points to the middle. Add the end-face gap to the leg where over 1/16 in."
 ],
 "check": "",
 "parts": "",
@@ -5422,7 +5423,7 @@
 "P104"
 ],
 "steps": [
-"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. PIPE SIDE face against the bore; the extra 1/4 in points to the middle. Add the end-face gap to the leg where over 1/16 in."
 ],
 "check": "",
 "parts": "",
@@ -5451,7 +5452,7 @@
 "P105"
 ],
 "steps": [
-"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. PIPE SIDE face against the bore; the extra 1/4 in points to the middle. Add the end-face gap to the leg where over 1/16 in."
 ],
 "check": "",
 "parts": "",
@@ -5480,7 +5481,7 @@
 "P106"
 ],
 "steps": [
-"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. PIPE SIDE face against the bore; the extra 1/4 in points to the middle. Add the end-face gap to the leg where over 1/16 in."
 ],
 "check": "",
 "parts": "",
@@ -5509,7 +5510,7 @@
 "P107"
 ],
 "steps": [
-"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. PIPE SIDE face against the bore; the extra 1/4 in points to the middle. Add the end-face gap to the leg where over 1/16 in."
 ],
 "check": "",
 "parts": "",
@@ -5538,7 +5539,7 @@
 "P108"
 ],
 "steps": [
-"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. PIPE SIDE face against the bore; the extra 1/4 in points to the middle. Add the end-face gap to the leg where over 1/16 in."
 ],
 "check": "",
 "parts": "",
@@ -5567,7 +5568,7 @@
 "P109"
 ],
 "steps": [
-"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. PIPE SIDE face against the bore; the extra 1/4 in points to the middle. Add the end-face gap to the leg where over 1/16 in."
 ],
 "check": "",
 "parts": "",
@@ -5596,7 +5597,7 @@
 "P110"
 ],
 "steps": [
-"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in."
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. PIPE SIDE face against the bore; the extra 1/4 in points to the middle. Add the end-face gap to the leg where over 1/16 in."
 ],
 "check": "",
 "parts": "",
@@ -5625,7 +5626,7 @@
 "P111"
 ],
 "steps": [
-"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in.",
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. PIPE SIDE face against the bore; the extra 1/4 in points to the middle. Add the end-face gap to the leg where over 1/16 in.",
 "Spare pipe: the 5 m drive needs 11."
 ],
 "check": "",
@@ -5655,7 +5656,7 @@
 "P112"
 ],
 "steps": [
-"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in.",
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. PIPE SIDE face against the bore; the extra 1/4 in points to the middle. Add the end-face gap to the leg where over 1/16 in.",
 "Spare pipe: the 5 m drive needs 11."
 ],
 "check": "",
@@ -5685,7 +5686,7 @@
 "P113"
 ],
 "steps": [
-"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. Add the end-face gap to the leg where over 1/16 in.",
+"Jig F8 locates the blocks. 2 clearance blocks at the front end, 2 threaded blocks at the rear, at 3 and 9 o'clock. PIPE SIDE face against the bore; the extra 1/4 in points to the middle. Add the end-face gap to the leg where over 1/16 in.",
 "Spare pipe: the 5 m drive needs 11."
 ],
 "check": "",

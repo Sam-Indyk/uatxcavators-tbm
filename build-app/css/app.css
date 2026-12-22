@@ -123,7 +123,7 @@ table.stack td{padding:8px 10px;border-bottom:1px solid #eef1f4;vertical-align:t
 .pane{padding:16px}
 #right>.jh,#right>h2,#right>.sub,#right>dl,#right>.legend3,#right>.det,#right>.why,#right>.box{margin-left:16px;margin-right:16px}
 #right>h2{margin-top:16px}
-#stagewrap{display:flex;flex-direction:column;min-width:0;min-height:0}
+#stagewrap{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
 #stage{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 35%,#ffffff 0%,#e9eef3 55%,#d5dde5 100%)}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #loading{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:var(--ink2);font-weight:600}
@@ -188,27 +188,80 @@ dialog{border:0;border-radius:16px;padding:22px;width:min(460px,92vw);box-shadow
 dialog label{display:block;font-size:13.5px;font-weight:600;margin:12px 0}dialog input{display:block;width:100%;margin-top:5px}
 .drow{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 
+#panes{display:none}
+
 /* ---------- small screens ---------- */
 @media (max-width:1100px){
   #work,#work.build{grid-template-columns:240px 1fr 300px}
   .cols2{grid-template-columns:1fr}
   .hstat div:last-child{display:none}
 }
-@media (max-width:820px){
-  :root{--hh:104px}
-  #top{flex-wrap:wrap;height:auto;padding:8px 12px;gap:8px 12px}
-  nav{order:3;width:100%}
-  .brand span{display:none}
+/* phones, upright or on their side. Keep this condition the same as `small` in js/app.js */
+@media (max-width:820px), (max-height:500px) and (min-width:560px) and (max-width:1000px) and (orientation:landscape){
+  :root{--hh:52px;--tab:calc(56px + env(safe-area-inset-bottom))}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  button,a,select,label{touch-action:manipulation}
+  /* 16px stops iOS zooming the page when a box is tapped */
+  select,input[type=search],input[type=date],textarea,dialog input{font-size:16px}
+  #top{gap:10px;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+  .brand .logo,.brand span,.hstat div:last-child{display:none}
+  .hstat{flex:none}.sync{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .gear{width:40px;height:40px;flex:none}
+  /* tabs move to the bottom, all five visible */
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:40;height:var(--tab);padding:4px max(4px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px,env(safe-area-inset-left));background:var(--top)}
+  nav button{flex:1;min-width:0;flex-direction:column;justify-content:center;gap:1px;padding:4px 0;font-size:12px}
+  nav button i{font-size:16px;line-height:1.2}
+  body{padding-bottom:var(--tab)}
   body.w3d{overflow:auto}
+  /* 3D view on top, then one panel at a time */
   #work,#work.build{display:flex;flex-direction:column;height:auto}
-  #stagewrap{order:-1}#stage{height:62vh;flex:none}
-  #left,#right{border:0;border-top:1px solid var(--line);max-height:none}
-  #work.build #right{order:0}#work.build #left{order:1}
-  .sync{max-width:96px;overflow:hidden;text-overflow:ellipsis}
-  #work.job #left{max-height:40vh}
-  #buildbar{left:8px;right:8px;bottom:8px;padding:8px 10px}
+  #stagewrap{order:-2}#panes{order:-1}
+  #stage{height:40vh;height:40svh;min-height:200px;flex:none}
+  #left,#right{border:0;overflow:visible}
+  #work:not(.pl) #left,#work.pl #right{display:none}
+  #right{padding-bottom:24px}
+  #panes{display:flex;gap:4px;position:sticky;top:var(--hh);z-index:6;background:#fff;border-bottom:1px solid var(--line);padding:6px 12px}
+  #panes button{flex:1;min-height:40px;border:0;border-radius:9px;background:#eef1f4;color:var(--ink2);font-size:14px;font-weight:650;cursor:pointer}
+  #panes button[aria-pressed=true]{background:var(--ink);color:#fff}
+  .jlf{top:calc(var(--hh) + 53px)}
+  .ji{padding:11px 14px;font-size:15px}.grp{padding-left:14px}
+  .btn{min-height:40px}.btn.icon{flex:none;width:40px}
+  .chk{width:32px;height:32px}.mini .chk{width:30px;height:30px}
+  #playbar{padding:8px 12px}
+  .pbrow{flex-wrap:wrap}#scrub{min-width:0;width:0;height:32px}#spd{padding:7px 4px}
+  #sublab{order:9;flex:0 0 100%;height:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .stp{min-height:36px}#steps{padding-top:4px}
+  #buildbar{position:static;border:0;border-top:1px solid var(--line);border-radius:0;background:#fff;box-shadow:none;padding:9px 12px}
   .seqkey,.tgl,#bspd{display:none}
+  .bblab{flex:0 0 100%;min-width:0;white-space:normal;height:38px;line-height:19px}
+  .seq{margin:6px 0 2px}
+  #hud{top:10px;left:10px}#tools{top:10px;right:10px}
   .hudc{padding:6px 10px}.hudc .big{font-size:24px}.hudc span{display:none}
-  #main{padding:18px 14px 60px}
-  .tf input{width:100%}.tf{width:100%}
+  /* pages */
+  #main{padding:16px max(12px,env(safe-area-inset-right)) 32px max(12px,env(safe-area-inset-left))}
+  .toolbar{gap:8px;margin:0 0 12px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}
+  .chip{flex:none;min-height:38px}a.chip{min-height:0;padding:6px 12px}
+  .tf{width:100%}.tf select,.tf input{flex:1 1 0;width:0;min-width:0}
+  .why{margin-left:14px}.det{padding-left:16px}
+  .cols2{gap:8px}.cols2>*{min-width:0}
+  .gates{flex-wrap:wrap;row-gap:16px;padding:16px 6px}.gate{flex:0 0 33.33%;min-width:0}
+  /* Today: people one under the other, small pictures */
+  .lanes{grid-template-columns:minmax(0,1fr);overflow:visible}.lane{min-width:0}
+  .lc{display:flex}.lc .thumb{width:104px;flex:none;aspect-ratio:auto;min-height:92px;height:auto}.lcb{flex:1;min-width:0}
+  .waitgrid{grid-template-columns:minmax(0,1fr)}
+}
+/* phone on its side: 3D view left, panel right */
+@media (max-height:500px) and (min-width:560px) and (max-width:1000px) and (orientation:landscape){
+  :root{--hh:44px;--tab:calc(44px + env(safe-area-inset-bottom))}
+  nav button{flex-direction:row;gap:6px}
+  .gear{height:34px}
+  body.w3d{overflow:hidden}
+  #work,#work.build{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr);height:calc(100vh - var(--hh) - var(--tab));height:calc(100dvh - var(--hh) - var(--tab));padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+  #stagewrap{grid-column:1;grid-row:1/3}#stage{height:auto;min-height:0;flex:1}
+  #panes{grid-column:2;grid-row:1;position:static}#panes button{min-height:34px}
+  #left,#right{grid-column:2;grid-row:2;overflow-y:auto;border-left:1px solid var(--line)}
+  .jlf{top:0}
+  .bblab,#sublab{display:none}
+  .toolbar{position:static}
 }

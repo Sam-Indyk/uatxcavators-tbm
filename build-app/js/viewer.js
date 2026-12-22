@@ -275,7 +275,9 @@ export class Viewer {
     const c = bb.getCenter(new THREE.Vector3()), r = Math.max(bb.getSize(new THREE.Vector3()).length() / 2, 14);
     if (Array.isArray(dir)) dir = new THREE.Vector3(...dir);
     dir = (dir || new THREE.Vector3(1.1, .75, -1.3)).clone().normalize();
-    const d = r / Math.sin(THREE.MathUtils.degToRad(this.cam.fov / 2)) * pad;
+    // a view taller than it is wide (phones) is limited by its width, not its height
+    const half = THREE.MathUtils.degToRad(this.cam.fov / 2), fit = Math.min(half, Math.atan(Math.tan(half) * this.cam.aspect));
+    const d = r / Math.sin(fit) * pad;
     this.camAnim = {t0: performance.now(), ft: this.ctl.target.clone(), fp: this.cam.position.clone(), tt: c, tp: c.clone().add(dir.multiplyScalar(d))};
   }
   static VIEWS = {front: [.45, .4, -1], rear: [.45, .45, 1], box: [1.1, .8, -1.1], below: [.5, -1, -.5], side: [1, .35, -.2], head: [.9, .6, -1], headfront: [.35, .35, -1],
@@ -583,6 +585,7 @@ export class Viewer {
   snapshot(viz, built, w = 360, h = 210) {
     const keep = {size: this.renderer.getSize(new THREE.Vector2()), cam: this.cam.position.clone(), tgt: this.ctl.target.clone(), aspect: this.cam.aspect};
     const keepBuild = this.build;
+    this.cam.aspect = w / h; // showJob frames for the picture's shape, not the page's
     this.showJob(viz, built, {thumb: true, at: 1e9});
     this.t = this.T - .6; this.applyTime();
     this.renderer.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix();

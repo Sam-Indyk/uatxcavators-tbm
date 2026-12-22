@@ -15,6 +15,10 @@ Watch the Shamir V2 micro-TBM come together, and know what to work on next.
 
 Live page (GitHub Pages, once Pages is on for this repo): `https://sam-indyk.github.io/uatxcavators-tbm/build-app/`
 
+Phones: the tabs sit at the bottom, the 3D view is on top, and one panel shows under it (buttons switch between this job and all jobs).
+The screen-size condition is in both `css/app.css` and `js/app.js` (`small`). After changing css or js, bump the `?v=` in
+`index.html` and in the `viewer.js` import so browsers don't mix old and new files.
+
 Static site, no build step. three.js 0.160 is vendored in `vendor/three/` so the page works without a CDN.
 
 ## Files

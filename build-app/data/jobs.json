@@ -2664,6 +2664,28 @@
 "opt": false
 },
 {
+"id": "T16",
+"ph": "T",
+"lane": "X",
+"t": "1-1/4-7 nuts and 2 bolts on hand (BOM-345, BOM-232)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"4 heavy hex nuts (BOM-345): bought Dec 15 from FMW Fasteners, arrival not confirmed. Check the lab first.",
+"2 bolts 1-1/4-7 to hold the nuts while they are welded: the pipe bolts (BOM-232) are not bought yet. Any plain 1-1/4-7 bolt or threaded rod works."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Dec 29 is an assumed date.",
+"safety": "",
+"eta": "2026-12-29",
+"hold": false,
+"opt": false
+},
+{
 "id": "T02",
 "ph": "T",
 "lane": "H",
@@ -2672,7 +2694,8 @@
 "ppl": 1,
 "dep": [
 "R23",
-"R03"
+"R03",
+"T16"
 ],
 "steps": [
 "Run a 1-1/4-7 bolt through each pin hole from the REAR face and thread a heavy hex nut (BOM-345, 4 bought) on the INSIDE face, snug. The bolt holds the nut square and centred.",
@@ -3606,13 +3629,36 @@
 "opt": false
 },
 {
+"id": "C23",
+"ph": "C",
+"lane": "X",
+"t": "Anti-stick coating picked and bought",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Scott Wells' advice for the Bastrop clay. Sam picks the product."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "No product chosen. Jan 4 is an assumed date.",
+"safety": "",
+"eta": "2027-01-04",
+"hold": false,
+"opt": false
+},
+{
 "id": "C17",
 "ph": "C",
 "lane": "H",
 "t": "Coat the cutters with anti-stick coating",
 "hrs": 0.5,
 "ppl": 1,
-"dep": [],
+"dep": [
+"C23"
+],
 "steps": [
 "Scott Wells' advice for the Bastrop clay. Coat the 8 cutters (4 spares too) except the carbide tip and the seat face."
 ],
@@ -3620,7 +3666,7 @@
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "No coating product is chosen in the records. Sam to pick one.",
+"flag": "",
 "safety": "",
 "eta": "",
 "hold": false,
@@ -4789,6 +4835,27 @@
 "opt": false
 },
 {
+"id": "D08",
+"ph": "D",
+"lane": "X",
+"t": "Cutterhead motor on site (Chief BMK6-1000, BOM-052)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Ordered before Dec 16 (Sam). About 75 lb."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "No order number or arrival date in the records. Tick it if the motor is already here.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
 "id": "D05",
 "ph": "D",
 "lane": "H",
@@ -4797,7 +4864,8 @@
 "ppl": 3,
 "dep": [
 "D04",
-"A24"
+"A24",
+"D08"
 ],
 "steps": [
 "8020 hub on the rear end of the rod: 8 x 1/2-13 screws through oversize holes. Dial-indicate the hub until it runs true, then tighten.",
@@ -5761,6 +5829,25 @@
 "opt": false
 },
 {
+"id": "P07",
+"ph": "P",
+"lane": "X",
+"t": "1-1/4-7 tap, 1-1/8 drill and big tap wrench (BOM-363)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Not bought (about $221). Jan 4 is an assumed date.",
+"safety": "",
+"eta": "2027-01-04",
+"hold": false,
+"opt": false
+},
+{
 "id": "P03",
 "ph": "P",
 "lane": "H",
@@ -5769,7 +5856,8 @@
 "ppl": 1,
 "dep": [
 "P01",
-"S09"
+"S09",
+"P07"
 ],
 "steps": [
 "Same hole position as the front blocks: 1.23 in from the PIPE SIDE face, midway across the width.",
@@ -5781,7 +5869,7 @@
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Tap, 1-1/8 drill and big tap wrench (BOM-363, about $221) are not bought yet.",
+"flag": "",
 "safety": "",
 "eta": "",
 "hold": false,

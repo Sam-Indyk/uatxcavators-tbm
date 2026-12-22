@@ -1,5 +1,5 @@
 // Shamir V2 build app: every build job on the 3D model, who can do what right now, shared ticks.
-import {Viewer, GROUPS} from './viewer.js?v=20261222b';
+import {Viewer, GROUPS} from './viewer.js?v=20261222c';
 import {SYNC_URL} from './config.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -129,9 +129,16 @@ function stTxt(j) {
   if (s === 'C') return `<span class="st sC">Cancelled</span>`;
   if (s === 'P') return `<span class="st sP">On hold</span>`;
   if (s === 'R') return `<span class="st sR">Ready now</span>`;
-  const b = [...blockers(j)].map(d => BY[d].paused ? d + ' (on hold)' : d); return `<span class="st sB">After ${j.dep.filter(d => !ok(d)).map(esc).join(', ')}${b.length ? ' · waits on ' + b.map(esc).join(', ') : ''}</span>`;
+  return `<span class="st sB">Not ready${blockers(j).size ? ': waiting for parts' : ''}</span>`;
 }
-function why(j) { const r = j.cancel || j.paused; return r && !isDone(j.id) ? `<div class="why ${j.cancel ? 'wC' : 'wP'}">${esc(r)}</div>` : '';
+// Why a job can't start: the deliveries and decisions it waits for, in words, then the jobs before it.
+function notYet(j) {
+  if (status(j) !== 'B') return '';
+  const wait = [...blockers(j)].map(d => BY[d]), before = j.dep.filter(d => !ok(d) && BY[d].lane !== 'X');
+  const day = x => x.paused ? 'on hold' : eta(x) ? 'expected ' + fmt(pd(eta(x))) : 'no date yet';
+  return `<div class="why wB"><b>Can't start yet.</b>${wait.length ? ` Not here yet:<ul>${wait.map(x => `<li><a data-go="${esc(x.id)}">${esc(x.t)}</a> (${esc(day(x))})</li>`).join('')}</ul>` : ''}${before.length ? ` Do first: ${before.map(d => `<a data-go="${esc(d)}">${esc(d)} ${esc(BY[d].t)}</a>`).join(', ')}.` : ''}</div>`;
+}
+function why(j) { const r = j.cancel || j.paused; return r && !isDone(j.id) ? `<div class="why ${j.cancel ? 'wC' : 'wP'}">${esc(r)}</div>` : notYet(j);
 }
 function ops(j) { const v = VIZ[j.id]; if (!v) return ''; return [...new Set(v.anims.map(a => OPNAME[a.t] || a.t))].map(o => `<span class="op">${esc(o)}</span>`).join(''); }
 function card(j, big) {
@@ -201,7 +208,10 @@ function vNow() {
   h += `<section class="lane w"><h3><i style="background:var(--red)"></i>Welder</h3>`;
   if (curW) h += laneCard(curW, '<span class="tag tW">Now</span>');
   else { const w = Wq[0]; h += `<div class="empty"><b>The welder has nothing ready.</b>${w ? ` Next weld ${esc(w.id)} waits on ${w.dep.filter(d => !ok(d)).map(d => `<a data-play="${esc(d)}">${esc(d)}</a>`).join(', ')}.` : ' All welds done.'}</div>`; }
-  Wq.filter(j => j !== curW).slice(0, 4).forEach(j => h += laneCard(j, `<span class="mut">${esc(status(j) === 'R' ? 'ready' : 'after ' + j.dep.filter(d => !ok(d)).join(', '))}</span>`));
+  // only welds whose parts are here; the first one that waits for a delivery gets a line of text, not a card
+  Wq.filter(j => j !== curW && !blockers(j).size).slice(0, 4).forEach(j => h += laneCard(j, `<span class="mut">${esc(status(j) === 'R' ? 'ready' : 'after ' + j.dep.filter(d => !ok(d)).join(', '))}</span>`));
+  const late = Wq.find(j => blockers(j).size);
+  if (late) h += `<div class="empty">Later welds wait for parts. Next is <a data-play="${esc(late.id)}">${esc(late.id)} ${esc(late.t)}</a>, which needs: ${[...blockers(late)].map(d => esc(BY[d].t) + (eta(BY[d]) ? ' (expected ' + esc(fmt(pd(eta(BY[d])))) + ')' : '')).join('; ')}.</div>`;
   h += `</section>`;
   for (let k = 0; k < N; k++) {
     const l = lanes[k]; const first = l[0];
@@ -271,7 +281,7 @@ function jobList() {
     if (only === 'open' && (s === 'D' || s === 'C')) continue; if (only === 'ready' && s !== 'R') continue; if (only === 'held' && s !== 'P' && s !== 'C') continue;
     if (q && !(j.id + ' ' + j.t).toLowerCase().includes(q)) continue;
     if (j.ph !== ph) { ph = j.ph; h += `<div class="grp">${esc(PH[ph].n)}</div>`; }
-    h += `<div class="ji s${s}${id === curJob ? ' sel' : ''}" data-play="${esc(id)}"><i class="ld l${j.lane}"></i><span class="k">${esc(id)}</span><span>${esc(j.t)}${s === 'P' ? ' <em class="htag">on hold</em>' : s === 'C' ? ' <em class="htag c">cancelled</em>' : ''}</span></div>`;
+    h += `<div class="ji s${s}${id === curJob ? ' sel' : ''}" data-play="${esc(id)}"><i class="ld l${j.lane}"></i><span class="k">${esc(id)}</span><span>${esc(j.t)}${s === 'P' ? ' <em class="htag">on hold</em>' : s === 'C' ? ' <em class="htag c">cancelled</em>' : s === 'B' ? ` <em class="htag b">${blockers(j).size ? 'waiting for parts' : 'not ready'}</em>` : s === 'R' ? ' <em class="htag r">ready</em>' : ''}</span></div>`;
   }
   return h;
 }
@@ -286,7 +296,7 @@ function playJob(id) {
   $('#steps').innerHTML = steps;
   const s = status(j);
   $('#right').innerHTML = `<div class="jh">${chk(j)}<div><div class="sub">${esc(PH[j.ph].n)}</div><h2>${esc(j.id)} · ${esc(j.t)}</h2><div class="meta"><span class="tag t${j.lane}">${LANE[j.lane]}</span>${j.lane !== 'X' ? `<span>${j.hrs} h${j.ppl > 1 ? ' · ' + j.ppl + ' people' : ''}</span>` : ''}${j.hold ? '<span class="tag tX">Hold point</span>' : ''}${stTxt(j)}${s !== 'D' ? `<span>Proj. ${esc(when(id))}</span>` : ''}</div></div></div>
-    <div class="legend3"><span><i style="background:#f26b1d"></i>this job</span><span><i style="background:#7f93a8"></i>already built</span><span><i style="background:#dfe5eb;border:1px solid #b8c2cc"></i>rest of the machine</span></div>` + why(j) + detail(j);
+    ${why(j)}<div class="legend3"><span><i style="background:#f26b1d"></i>this job</span><span><i style="background:#7f93a8"></i>already built</span><span><i style="background:#dfe5eb;border:1px solid #b8c2cc"></i>rest of the machine</span></div>` + detail(j);
   bindRight(); setPane('right'); toTop();
 }
 viewerStepHook = (i, sub, frac) => {

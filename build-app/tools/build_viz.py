@@ -295,6 +295,7 @@ J('G05', 'CH-110@Blade', [wpath([front_edge], label='Thin hardfacing passes on t
 J('G06', 'CH-110', [simple('inspect', 'CH-110', ref=['G04', 'G05'], label='No cracks; FHCS sits flush')])
 # T: thrust box
 J('T01', 'SH-118@Pin', [edges('SH-118@Pin', label='Deburr, mark the pipe side'), holes('BOLT-PIN#0,6', 'SH-117', op='annular', dia=1.3125 * IN, length=8.5, back=-3, axis=[0, 0, 1], label='Ø1-5/16 clearance, mag drill + annular cutter')], view='rear')
+J('T16', 'BOLT-PIN#0,6', [simple('deliver', 'BOLT-PIN#0,6', label='4 heavy hex nuts, 2 bolts 1-1/4-7')])
 J('T02', 'SH-117', [fit('SH-117', None), holes('BOLT-PIN#0,6', 'SH-104', op='plug', dia=1.25 * IN, length=2.5, axis=[0, 0, -1], back=-1.5)], props=['nuts'], view='thrustin')
 J('T03', 'SH-117', [wpath(nut_paths, label='Nuts to the inside face, around the flats')], props=['nuts'], view='thrustin')
 J('T04', 'SH-117 SH-111 SH-104', [fit('SH-117', [0, 0, 25]), fit('SH-111', [0, 0, -20]), fit('SH-104', [0, 0, -25])], props=['table'], view='tbox')
@@ -329,6 +330,7 @@ J('C21', PLATES + ' CUTTER NUT-CUT', [simple('inspect', PLATES, ref=['C11'], lab
 J('C14', HEAD, [simple('inspect', HEAD, ref=['C05', 'C07', 'C09'], label='Inspect'), simple('measure', 'CH-101', label='Straightedge inside the hub')])
 J('C16', 'CH-101', [hole_list(ring_bolts(WEDGE4, zmin, 1, 3.0), op='tap', dia=0.5 * IN, label='Chase 27/64, tap 1/2-13, about 1 in deep')], view='headfront')
 J('C22', MOUNTS + ' CH-101', [fit('NUT-CUT', [0, 0, -12], label='Nuts in the pockets'), fit(PLATES, [0, 0, -12], label='Plates on'), bolts('BOLT-PLATE@bolt', label='8 x 7/16-14 x 2-1/2')], view='headfront')
+J('C23', 'CUTTER', [simple('decide', 'CUTTER', label='Pick the anti-stick coating')])
 J('C17', 'CUTTER', [simple('spray', 'CUTTER', label='Anti-stick coating')])
 # J: spindle rod
 J('J11', ROD, [simple('deliver', ROD, label='140 mm chrome rod, 17 in, ~115 lb')])
@@ -376,6 +378,7 @@ J('D02', 'MOUNT', [simple('decide', 'MOUNT', label='Design the mount plate + bra
 J('D03', 'MOUNT@Bracket', [simple('fixture', 'MOUNT@Bracket', label='Cut and prep 4 angle brackets')])
 J('D04', 'MOUNT@Bracket SH-101:l1,3,5,7 SH-101:l2,4,6,8', [weld('MOUNT@Bracket', 'SH-101', label='4 brackets to the tubes')], view='frame')
 J('D05', 'COUPLING BOLT-HUB MOUNT MOTOR', [fit('COUPLING@spindle BOLT-HUB', [0, 0, 20], label='Hub on the rod face, 8 x 1/2-13'), fit('MOUNT@Plate', [0, 0, 25], label='Mount plate'), fit('COUPLING@motor MOTOR', [0, 0, 35], label='Motor with its hub')], view='rear')
+J('D08', 'MOTOR', [simple('deliver', 'MOTOR', label='Motor on site')])
 J('D06', 'MOTOR', [simple('deliver', 'MOTOR', label='Hoses, fittings, HPU power')])
 J('D07', 'MUCK-HOSE MOTOR SH-113', [fit('MUCK-HOSE', [0, 0, 30], label='3 in muck hose through the ring notches'), dict(t='hose', paths=paths_out(hoses), label='Motor hoses, water and pressure lines (routes approximate)')], view='rear')
 # Z: close the shell
@@ -425,6 +428,7 @@ J('X06', 'SH-113 SH-109', [simple('flow', 'SH-113', label='Conditioning water ou
 J('X07', HEAD + ' CUTTER', [simple('spin', SPIN, label='E-stop: head stops', estop=True)], view='headfront')
 J('X08', BOX + ' ' + TBOX + ' ' + FRAME, [simple('inspect', BOX + ' ' + TBOX + ' ' + FRAME, ref=['B13', 'B15', 'T08', 'M09', 'M13'], label='Re-inspect welds'), simple('dial', ROD, label='Re-check the end play')])
 # P: jacking pipes
+J('P07', 'PJ-101@Pin', [simple('deliver', 'PJ-101@Pin', label='Tap, drill and tap wrench')])
 J('P01', 'PJ-101@Pin', [edges('PJ-101@Pin', label='Deburr, mark the pipe side, 56 blocks')])
 J('P06', 'PJ-101@Pipe', [simple('deliver', 'PJ-101@Pipe', label='1/4 in MDF')])
 J('P02', 'PJ-101@front', [holes('PJ-101@front', [0, 0, 300], op='annular', dia=1.3125 * IN, length=8.5, back=1.5, axis=[0, 0, 1], label='Ø1.3125 through, 28 blocks')])

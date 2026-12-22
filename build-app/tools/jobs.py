@@ -331,7 +331,10 @@ job("G06","G","H","Inspect the wedge, clean the countersinks", hrs=0.3, ppl=1, d
 job("T01","T","H","Drill the 2 socket-ring pin blocks (clearance holes)", hrs=1.5, ppl=1, dep=["R04","S09"],
     steps=["Take 2 of the 2.5 in cubes (BOM-230, already sawn). Leave them full size: no 1/4 in to grind off (Sam, Dec 21). Deburr, grind the weld edges bright, and mark one face PIPE SIDE.","Drill a clearance hole through each, about Ø1-5/16 in (match the SH-117 pin hole: measure it first), with the mag drill and annular cutter. Hole centre 1.23 in from the PIPE SIDE face (1.27 in from the inner face), midway across the width, so that it lines up with the SH-117 pin hole once the block sits on the bore.","Deburr both ends of each hole."],
     check="A 1-1/4 in bolt passes through freely.")
-job("T02","T","H","Fit the 2 heavy hex nuts over the SH-117 pin holes", hrs=0.5, ppl=1, dep=["R23","R03"],
+job("T16","T","X","1-1/4-7 nuts and 2 bolts on hand (BOM-345, BOM-232)", eta="2026-12-29",
+    steps=["4 heavy hex nuts (BOM-345): bought Dec 15 from FMW Fasteners, arrival not confirmed. Check the lab first.","2 bolts 1-1/4-7 to hold the nuts while they are welded: the pipe bolts (BOM-232) are not bought yet. Any plain 1-1/4-7 bolt or threaded rod works."],
+    flag="Dec 29 is an assumed date.")
+job("T02","T","H","Fit the 2 heavy hex nuts over the SH-117 pin holes", hrs=0.5, ppl=1, dep=["R23","R03","T16"],
     steps=["Run a 1-1/4-7 bolt through each pin hole from the REAR face and thread a heavy hex nut (BOM-345, 4 bought) on the INSIDE face, snug. The bolt holds the nut square and centred.","Coat the bolt threads with anti-spatter."])
 job("T03","T","W","Weld the 2 nuts inside SH-117 (do first: unreachable later)", hrs=0.5, dep=["T02","S25"],
     steps=["Weld each nut to the inside face of SH-117 around its flats. Keep weld off the threads.","Back the bolts out while still warm, then run them in and out again by hand."],
@@ -447,9 +450,10 @@ job("C16","C","H","Tap the 4 wedge holes (1/2-13)", hrs=0.7, ppl=1, dep=["C14","
 job("C22","C","H","Bolt the mount plates to the bar with the nuts inside", hrs=1.5, ppl=2, dep=["C21","C14","S08"],
     steps=["Put the 8 heavy hex nuts in the lam1 pockets, plate on top so the nuts are trapped.","8 bolts 7/16-14 x 2-1/2 Grade 8 through the plate and all 3 layers, nuts on the back. Start a cutter bolt in each nut before tightening so the nuts are lined up.","Torque, then grind each bolt tail flush with its nut: there is only 0.125 in to the front ring."],
     check="All 8 cutter bolts still run in by hand. No bolt tail sticks out past its nut.", flag="The 7/16 bolt torque is not in the records; confirm it.")
-job("C17","C","H","Coat the cutters with anti-stick coating", hrs=0.5, ppl=1,
-    steps=["Scott Wells' advice for the Bastrop clay. Coat the 8 cutters (4 spares too) except the carbide tip and the seat face."],
-    flag="No coating product is chosen in the records. Sam to pick one.")
+job("C23","C","X","Anti-stick coating picked and bought", eta="2027-01-04",
+    steps=["Scott Wells' advice for the Bastrop clay. Sam picks the product."], flag="No product chosen. Jan 4 is an assumed date.")
+job("C17","C","H","Coat the cutters with anti-stick coating", hrs=0.5, ppl=1, dep=["C23"],
+    steps=["Scott Wells' advice for the Bastrop clay. Coat the 8 cutters (4 spares too) except the carbide tip and the seat face."])
 
 # ---------------- J: spindle rod ----------------
 job("J11","J","X","140 mm chrome rod delivered (CRC, 17 in, cart 88907)", eta="2027-01-04",
@@ -578,7 +582,9 @@ job("D03","D","H","Make the mount plate, 4 brackets and drill the spindle hub", 
 job("D04","D","W","Weld the motor-mount brackets to the frame tubes", hrs=1.5, dep=["D03","M15"],
     steps=["If the bearings are already in: put the ground clamp on the same tube you are welding, never on the box or the shaft, or the current goes through the bearings.","Bolt the mount plate to the brackets loosely, line the plate up to the rod with a dial indicator, then tack and weld the brackets."],
     weld=[("4 angle brackets (2 in leg) to frame tube inner faces","3/16 fillet, both 2 in edges of the leg (hand calc ~16x at 1,860 N·m)","4 brackets, 8 x 2 in")])
-job("D05","D","H","Coupling, mount plate and motor in", hrs=3, ppl=3, dep=["D04","A24"],
+job("D08","D","X","Cutterhead motor on site (Chief BMK6-1000, BOM-052)",
+    steps=["Ordered before Dec 16 (Sam). About 75 lb."], flag="No order number or arrival date in the records. Tick it if the motor is already here.")
+job("D05","D","H","Coupling, mount plate and motor in", hrs=3, ppl=3, dep=["D04","A24","D08"],
     steps=["8020 hub on the rear end of the rod: 8 x 1/2-13 screws through oversize holes. Dial-indicate the hub until it runs true, then tighten.","Motor hub on the motor shaft: key + Loctite 660 in the bore (the 1.65 in key alone is near its limit at full torque). Set the hub so the 0.266 in gap to the spindle hub is even.","Motor in from the rear through the 13.5 in holes, ports up (12 o'clock), pilot into the plate, 4 bolts. Coupling chain on, chain grease."])
 job("D06","D","X","Hydraulic hoses and fittings (BOM-055), 480 V power for the pump unit (BOM-202)",
     flag="Hoses not bought; the 3-phase power is waiting on a quote. No date.")
@@ -692,9 +698,10 @@ job("P01","P","H","Deburr and mark 56 pipe pin blocks (full 2.5 in, no grinding 
     check="Every block measured and marked PIPE SIDE.", flag="3 h is an estimate (about 3 min a block).")
 job("P02","P","H","Drill the 28 front (clearance) blocks Ø1.3125", hrs=5, ppl=1, dep=["P01","S09"],
     steps=["Mag drill or drill press, annular cutter. The mag drill cuts 2 in deep at most and the block is 2.5 in, so on the mag drill cut from one end, flip, and finish from the other. Hole centre 1.23 in from the PIPE SIDE face (1.27 in from the inner face), midway across the width."])
-job("P03","P","H","Drill and tap the 28 rear blocks 1-1/4-7", hrs=6, ppl=1, dep=["P01","S09"],
+job("P07","P","X","1-1/4-7 tap, 1-1/8 drill and big tap wrench (BOM-363)", eta="2027-01-04", flag="Not bought (about $221). Jan 4 is an assumed date.")
+job("P03","P","H","Drill and tap the 28 rear blocks 1-1/4-7", hrs=6, ppl=1, dep=["P01","S09","P07"],
     steps=["Same hole position as the front blocks: 1.23 in from the PIPE SIDE face, midway across the width.","Drill press: pilot about 1/2 in, then 1-1/8 in right through. Keep the block clamped and square.","Tap 1-1/4-7 right through. Start the tap straight in the drill press chuck, turned by hand, then finish with the long tap wrench. Cutting oil, back off every half turn.","Do ONE block first and run a bolt through it before drilling the other 27. If tapping is too hard by hand, stop and tell Sam: the hole can still be opened to 1-5/16 in for a welded nut."],
-    check="A 1-1/4-7 bolt runs in by hand at least 2 in.", flag="Tap, 1-1/8 drill and big tap wrench (BOM-363, about $221) are not bought yet.")
+    check="A 1-1/4-7 bolt runs in by hand at least 2 in.")
 job("P04","P","H","Build jig F8 (pin-block jig)", hrs=3, ppl=1, dep=["S10"],
     steps=["Plate with 2 pins at R 8.3125 in, 180 deg apart, locating on the pipe end."])
 job("P06","P","X","1/4 in MDF for the pipe packers (BOM-242)", eta="2027-01-04", flag="Not bought. Jan 4 is an assumed date.")

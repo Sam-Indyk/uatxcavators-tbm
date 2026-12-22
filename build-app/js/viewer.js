@@ -191,9 +191,6 @@ export class Viewer {
     };
     this.phIdx = {};
     const add = (k, i) => (this.phIdx[k] ??= []).push(i);
-    add('COUPLING', ph('COUPLING', new THREE.CylinderGeometry(7.6, 7.6, 9.5, 32), 0, 0, 51.6, true));
-    add('MOUNT', ph('MOUNT', new THREE.BoxGeometry(34, 34, 1.27), 0, 0, 57.9));
-    add('MOTOR', ph('MOTOR', new THREE.CylinderGeometry(8.1, 8.1, 20, 32), 0, 0, 68.6, true));
     for (const c of d.pins) { add('CYL', ph('CYL', new THREE.CylinderGeometry(4.5, 4.5, 60, 24), c[0], c[1], c[2] + 48, true)); add('CYL', ph('CYL', new THREE.CylinderGeometry(2, 2, 18, 16), c[0], c[1], c[2] + 9, true)); }
     this.byKey = {}; for (const m of this.meshes) (this.byKey[m.userData.key] ??= []).push(m);
     for (const m of this.meshes) m.userData.home = m.position.clone(), m.userData.homeQ = m.quaternion.clone();

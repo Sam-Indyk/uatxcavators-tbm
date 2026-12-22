@@ -1,5 +1,5 @@
 // Shamir V2 build app: every build job on the 3D model, who can do what right now, shared ticks.
-import {Viewer, GROUPS} from './viewer.js?v=20261222';
+import {Viewer, GROUPS} from './viewer.js?v=20261222b';
 import {SYNC_URL} from './config.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

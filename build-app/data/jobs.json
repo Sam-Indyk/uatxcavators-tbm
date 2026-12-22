@@ -2943,7 +2943,8 @@
 "ppl": 2,
 "dep": [
 "C01",
-"S05"
+"S05",
+"C02"
 ],
 "steps": [
 "Count and mark every part. lam1 is the FRONT layer (it has the long nut pockets), lam2 the middle, lam3 the REAR (no small wedge holes).",

@@ -111,7 +111,7 @@ CARDS = {
     # pipe jacking
     'PJ-101': dict(what="Pipe pushed in behind the machine one at a time. Each has 2 clearance blocks at the front and 2 threaded blocks at the rear.",
         stock="NPS 20 Std pipe A53 B, 18.00 in as cut by Cierra; 4 of the 2.5 in A36 cubes each, full size",
-        work="Drill the front pair Ø1.3125, 1.23 in from the face that sits on the bore; thread the rear pair (tap or welded nut: not decided). Weld the 4 blocks inside with jig F8.", status="Pipe: "+CIERRA[0].lower()+CIERRA[1:]),
+        work="Drill the front pair Ø1.3125, 1.23 in from the face that sits on the bore; drill 1-1/8 and tap the rear pair 1-1/4-7. Weld the 4 blocks inside with jig F8.", status="Pipe: "+CIERRA[0].lower()+CIERRA[1:]),
     'PJ-111': dict(name="Thrust ring plate", what="Plate the 4 cylinders push on; it pushes the last pipe. Open at the top so the hoses lift out.", stock="One solid 2.5 in A36 plate, about 213 lb",
         supplier="Burn or waterjet shop: not quoted", work="2 lift holes for a 2-leg sling. Finished ring about 305 lb.", status="Not ordered (DXF RevD ready)"),
     'PJ-112': dict(name="Spigot segments", qty=12, stock="1/4 in A36, 4 layers = 1 in (8 top, 4 bottom segments)", bom="BOM-360", supplier="SendCutSend (batch 2)", make="Laser cut.", status=B2, pending=False),

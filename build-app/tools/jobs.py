@@ -609,10 +609,10 @@ job("P01","P","H","Deburr and mark 56 pipe pin blocks (full 2.5 in, no grinding 
     steps=["The blocks come as 2.5 in cubes, already sawn. Use them full size: the extra 1/4 in goes toward the middle of the pipe (Sam, Dec 21).","Deburr. Mark one face PIPE SIDE. Grind the weld edges bright."],
     check="Every block measured and marked PIPE SIDE.", flag="3 h is an estimate (about 3 min a block).")
 job("P02","P","H","Drill the 28 front (clearance) blocks Ø1.3125", hrs=5, ppl=1, dep=["P01","S09"],
-    steps=["Mag drill or drill press, annular cutter. Hole centre 1.23 in from the PIPE SIDE face (1.27 in from the inner face), midway across the width."])
-job("P03","P","H","Make the 28 rear blocks' thread (match the socket-ring pick)", hrs=6, ppl=1, dep=["P01","S09"],
-    steps=["Same hole position as the front blocks: 1.23 in from the PIPE SIDE face.","The drawing says tap the rear pair 1-1/4-7. Sam picked clearance holes with welded nuts for the socket ring; check with Sam whether the pipes follow the same approach before drilling."],
-    flag="Pipe rear blocks: tapped 1-1/4-7 or clearance + nut? Not decided. The nut route needs the other 28 nuts (BOM-237, not bought).")
+    steps=["Mag drill or drill press, annular cutter. The mag drill cuts 2 in deep at most and the block is 2.5 in, so on the mag drill cut from one end, flip, and finish from the other. Hole centre 1.23 in from the PIPE SIDE face (1.27 in from the inner face), midway across the width."])
+job("P03","P","H","Drill and tap the 28 rear blocks 1-1/4-7", hrs=6, ppl=1, dep=["P01","S09"],
+    steps=["Same hole position as the front blocks: 1.23 in from the PIPE SIDE face, midway across the width.","Drill press: pilot about 1/2 in, then 1-1/8 in right through. Keep the block clamped and square.","Tap 1-1/4-7 right through. Start the tap straight in the drill press chuck, turned by hand, then finish with the long tap wrench. Cutting oil, back off every half turn.","Do ONE block first and run a bolt through it before drilling the other 27. If tapping is too hard by hand, stop and tell Sam: the hole can still be opened to 1-5/16 in for a welded nut."],
+    check="A 1-1/4-7 bolt runs in by hand at least 2 in.", flag="Tap, 1-1/8 drill and big tap wrench (BOM-363, about $221) are not bought yet.")
 job("P04","P","H","Build jig F8 (pin-block jig)", hrs=3, ppl=1, dep=["S10"],
     steps=["Plate with 2 pins at R 8.3125 in, 180 deg apart, locating on the pipe end."])
 job("P06","P","X","1/4 in MDF for the pipe packers (BOM-242)", eta="2027-01-04", flag="Not bought. Jan 4 is an assumed date.")

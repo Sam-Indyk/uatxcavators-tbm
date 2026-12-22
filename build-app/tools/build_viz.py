@@ -414,7 +414,7 @@ J('X08', BOX + ' ' + TBOX + ' ' + FRAME, [simple('inspect', BOX + ' ' + TBOX + '
 J('P01', 'PJ-101@Pin', [edges('PJ-101@Pin', label='Deburr, mark the pipe side, 56 blocks')])
 J('P06', 'PJ-101@Pipe', [simple('deliver', 'PJ-101@Pipe', label='1/4 in MDF')])
 J('P02', 'PJ-101@front', [holes('PJ-101@front', [0, 0, 300], op='annular', dia=1.3125 * IN, length=8.5, back=1.5, axis=[0, 0, 1], label='Ø1.3125 through, 28 blocks')])
-J('P03', 'PJ-101@rear', [holes('PJ-101@rear', [0, 0, 300], op='tap', dia=1.25 * IN, length=8.0, back=1.5, axis=[0, 0, 1], label='Thread the 28 rear blocks')])
+J('P03', 'PJ-101@rear', [holes('PJ-101@rear', [0, 0, 300], op='tap', dia=1.25 * IN, length=8.0, back=1.5, axis=[0, 0, 1], label='Tap 1-1/4-7, 28 blocks')])
 J('P04', 'PJ-101@Pipe#0', [simple('fixture', 'PJ-101@Pipe#0', label='Jig F8 holds the 4 blocks in line')])
 J('P05', 'PJ-101@Pipe', [simple('fixture', 'PJ-101@Pipe', label='Glue 1/4 in MDF packers')], props=['packer'])
 pipes = M.select('PJ-101@Pipe')

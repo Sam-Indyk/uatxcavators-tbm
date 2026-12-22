@@ -49,7 +49,7 @@ CARDS = {
         work="Plain pipe: no hole and no fitting (flush port dropped Dec 22). Duckbill slips in at assembly.", weldTo=['SH-103', 'SH-112']),
     # thrust box and frame
     'SH-117': dict(work="Weld 2 heavy hex nuts 1-1/4-7 (BOM-345, bought) to the inside over the pin holes FIRST; they can't be reached once the box is closed.", status=B1),
-    'SH-104': dict(status=B1), 'SH-114': dict(status=B1), 'SH-106': dict(status=B1), 'SH-105': dict(status=B1, work="Plasma a hose notch at 6 o'clock in ring 1 (M01). Ring 2 waits on the motor mount. Set on spacers at their stations on F4."),
+    'SH-104': dict(status=B1), 'SH-114': dict(status=B1), 'SH-106': dict(status=B1), 'SH-105': dict(status=B1, work="Plasma the same Ø3.75 in hose notch at 6 o'clock in both rings (M01, M03). Set on spacers at their stations on F4."),
     'SH-120': dict(status=B1), 'SH-111': dict(status=SPEEDY), 'SH-101': dict(status=SPEEDY),
     'SH-118': dict(what="Short ring of jacking pipe on the rear plate that the first jacking pipe seats in; its 2 blocks take the pin bolts.",
         stock="NPS 20 Std pipe, 3.00 in as cut; 2 of the 2.5 in A36 cubes, full size",
@@ -132,14 +132,14 @@ CARDS = {
     'BOLT-WEDGE': dict(name="Wedge screws 1/2-13 x 2 FHCS", bom="BOM-358", status="Not bought (the 1-1/2 in ones on hand are too short)", pending=True),
     # drive
     'COUPLING': dict(name="Chain coupling 8020", what="Two sprocket hubs and a double chain that join the motor shaft to the rear end of the rod.", stock="Martin 8020, 2 hubs with 1-1/2 in bore + 8020 chain; spindle hub drilled 8 x 17/32 on a 4.0 in circle",
-        joins="Spindle hub bolted to the rod face and dial-indicated; motor hub keyed on the motor.", status="Released Dec 21, not paid yet", notes="The chain is not drawn."),
+        joins="Spindle hub bolted to the rod face and dial-indicated; motor hub keyed on the motor shaft with Loctite 660 in the bore.", status="Released Dec 21; Sam buying (BOM-053, $680.64)", notes="The chain is not drawn."),
     'BOLT-HUB': dict(name="Hub bolts 1/2-13 x 2-3/4 Gr 8", grp="Fasteners & purchased", qty=8, what="Clamp the spindle-side coupling hub to the rear face of the rod.", stock="Socket head cap screw, Grade 8", bom="BOM-361", supplier="McMaster-Carr", make="Purchased.",
-        work="Check the tapped depth in the rod before buying.", joins="Through the hub into the 8 x 1/2-13 taps in the rod.", status="Not bought", pending=True),
+        work="The rod holes are tapped 1.25 in deep; with the head in the 0.55 in counterbore the screw goes about 0.68 in into the rod.", joins="Through the hub into the 8 x 1/2-13 taps in the rod.", status="Not bought", pending=True),
     'MOUNT': dict(name="Motor mount plate and brackets", what="Round plate on 4 angle brackets welded to the frame tubes. The motor bolts to it.", stock="1/2 in A36 plate, 13.25 in diameter, with a hose notch at 6 o'clock; 3 x 2 x 1/4 angle, 4 pieces 2 in long",
         bom="BOM-361", supplier="Lab / local", make="Lab plasma from an offcut.", work="Pilot hole 5.03 in. 11/16 in bracket holes, so the plate can be lined up with a dial indicator.", joins="Brackets welded to the tubes at 22.5°, 112.5°, 202.5° and 292.5°; plate and motor bolted.", status="Drawn Dec 22, not made"),
     'MOTOR': dict(notes="Drawn from the data-sheet sizes, ports at 12 o'clock."),
     'MUCK-HOSE': dict(name="Muck hose, 3 in", grp="Drive", qty=1, what="Carries the muck from the outtake stub to the rear. Only its path inside the shell is drawn.", stock="3 in hose, 3.5 in outside", bom="\u2014", supplier="TBD", make="Purchased.",
-        work="Runs at 6 o'clock through the notches in both ring plates and the motor mount plate.", joins="Slips over the end of SH-109.", status="Size set (3 in); this is the path only", pending=True),
+        work="Runs at 6 o'clock through the notches in both ring plates and the motor mount plate. Tight: about 0.02 in from the thrust ring and 0.04 in from the thrust box rear plate, 0.3 in from the motor, so route it carefully.", joins="Slips over the end of SH-109.", status="Size set (3 in); this is the path only", pending=True),
     # pipe jacking
     'PJ-101': dict(what="Pipe pushed in behind the machine one at a time. Each has 2 clearance blocks at the front and 2 threaded blocks at the rear.",
         stock="NPS 20 Std pipe A53 B, 18.00 in as cut by Cierra; 4 of the 2.5 in A36 cubes each, full size",

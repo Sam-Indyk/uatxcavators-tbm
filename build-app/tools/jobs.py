@@ -479,10 +479,10 @@ job("J17","J","H","Clean the rod and dry-fit every ring and bearing", hrs=1.5, p
 job("M01","M","H","Notch intermediate ring plate 1 at 6 o'clock (approved deviation)", hrs=1, ppl=1, dep=["R03","S10"],
     steps=["On SH-105 ring 1 (the one at Z 18.23, nearest the bulkhead): plasma a Ø3.75 in hole centred at (0, -6.92) in (straight below the centre), merged into the centre hole, out to about r 8.8 in. It clears the tubes by about 0.2 in. This lets the 3 in muck hose through.","Grind the cut edge smooth (the hose rubs on it)."],
     flag="Sam approved this notch Dec 17.")
-job("M02","M","X","Ring 2 notch size decided (waits on the motor mount design)", dep=["D02"],
-    flag="Ring 2 (Z 24.94) notch depends on where the motor and mount end up. No date.")
+job("M02","M","X","Ring 2 notch size decided", eta="2026-12-22",
+    steps=["Same notch as ring 1: Ø3.75 in centred at (0, -6.92) in, merged into the centre hole, out to about r 8.8 in. Checked in Rev I Fusion Dec 22 with the real motor and the 3 in hose path."])
 job("M03","M","H","Notch intermediate ring plate 2 (size from M02)", hrs=1, ppl=1, dep=["M02","S10"],
-    steps=["Same method as M01, at 6 o'clock, size from M02.","The frame will probably be welded by then. Cut it in place with the hand plasma: shield the tubes, shaft and bearings with a steel plate, grind the edge smooth."])
+    steps=["Same notch as M01: Ø3.75 in centred at (0, -6.92) in, at 6 o'clock, merged into the centre hole.","The frame will probably be welded by then. Cut it in place with the hand plasma: shield the tubes, shaft and bearings with a steel plate, grind the edge smooth."])
 job("M04","M","H","Prep the ring plates", hrs=1, ppl=1, dep=["M01","R14","S05"],
     steps=[GRIND+" At the 8 tube notches on both faces."])
 job("M05","M","H","Frame fit-up on F4: thrust box down, tubes, ring plates", hrs=2, ppl=3, dep=["T15","B19","M04","F04","R12","R09"],
@@ -566,17 +566,20 @@ job("A17","A","H","Bolt on the 8 cutters", hrs=0.5, ppl=1, dep=["A15","C17","C18
     check="This is gate W2. The wedge can follow later if its blade is late.")
 
 # ---------------- D: drive bay ----------------
-job("D01","D","X","Coupling released and motor flange design restarted (Sam)",
-    steps=["Motor: Chief BMK6-1000, straight onto the shaft with no gearbox for now (Sam, Dec 20).","The 8020 chain coupling is still on hold, and the motor flange is paused (Dec 21)."],
-    flag="On hold with no date. The coupling, motor mount, hoses, skin and every dry test wait on this.")
-job("D02","D","X","Motor mount plate and brackets designed and bought", dep=["D01"], flag="Design paused, nothing on the BOM. No date.")
-job("D03","D","H","Cut and prep the 4 motor-mount angle brackets", hrs=1.5, ppl=1, dep=["D02","S05"],
-    steps=["Early draft: 4 angles 3 x 2 x 1/4 x 2 in at 22.5, 112.5, 202.5, 292.5 deg on the tube inner faces. Use the final design."])
+job("D01","D","X","8020 chain coupling delivered (Sam buys, MROSupply)", eta="2026-12-30",
+    steps=["Motor: Chief BMK6-1000, straight onto the rod with no gearbox (Sam, Dec 21).","Coupling: 2 x Martin 8020 hubs with 1-1/2 in bore + 8020CHN double chain, $680.64 from MROSupply (BOM-053). Released Dec 21; Sam pays."],
+    flag="Assumed date: no order confirmation seen yet (Dec 22).")
+job("D02","D","X","Motor mount steel and bolts on hand (BOM-361)", dep=["D01"], eta="2026-12-23",
+    steps=["Design done Dec 22 (Rev I Fusion, DR-000).","1/2 in A36 offcut for a 13.25 in plate; 8 in of 3 x 2 x 1/4 angle.","8 x 1/2-13 x 2-3/4 SHCS Gr 8 (hub to rod), 4 x 1/2-13 x 1-1/2 bolts + nuts (motor to plate), 4 x 1/2-13 x 1-1/4 bolts + nuts (plate to brackets), 13/16 counterbore, Loctite 660 (BOM-352)."],
+    flag="Assumed date: BOM-361 not bought yet; mostly offcuts and local hardware.")
+job("D03","D","H","Make the mount plate, 4 brackets and drill the spindle hub", hrs=4, ppl=1, dep=["D02","S05"],
+    steps=["Plate: plasma a 13.25 in disc from 1/2 in A36. Pilot hole Ø5.03 in at the centre (motor pilot is Ø5.00). 4 motor holes Ø0.56 on a 6.37 in circle at 45, 135, 225, 315 deg. Hose U-notch: Ø3.75 in circle centred 6.35 in straight below the centre (6 o'clock).","Plate bracket holes Ø11/16 (oversize for alignment) at r 5.6 in at 22.5, 112.5 and 202.5 deg; the 292.5 deg hole is moved 0.5 in sideways toward 300 deg, away from the hose. Grind all cut edges smooth.","Brackets: 4 pieces of 3 x 2 x 1/4 angle, 2 in long. One Ø9/16 hole in the 3 in leg, 5.6 in from the machine centre when fitted (drill to match the plate).","Spindle hub (one of the two 8020 1-1/2 hubs): on the drill press, 8 x Ø17/32 through on a 4.0 in circle at 22.5 deg + every 45 deg, matching the rod's tapped holes. Counterbore each Ø13/16 x 0.55 in deep from the sprocket face."],
+    check="Hub holes line up with the rod's 8 tapped holes (test with a transfer punch or paper template).")
 job("D04","D","W","Weld the motor-mount brackets to the frame tubes", hrs=1.5, dep=["D03","M15"],
     steps=["If the bearings are already in: put the ground clamp on the same tube you are welding, never on the box or the shaft, or the current goes through the bearings.","Bolt the mount plate to the brackets loosely, line the plate up to the rod with a dial indicator, then tack and weld the brackets."],
-    weld=[("4 angle brackets to frame tube inner faces","Size per the final design","4 brackets")])
+    weld=[("4 angle brackets (2 in leg) to frame tube inner faces","3/16 fillet, both 2 in edges of the leg (hand calc ~16x at 1,860 N·m)","4 brackets, 8 x 2 in")])
 job("D05","D","H","Coupling, mount plate and motor in", hrs=3, ppl=3, dep=["D04","A24"],
-    steps=["8020 hub on the rear end of the rod: 8 x 1/2-13 screws through oversize holes. Dial-indicate the hub until it runs true, then tighten.","Mount plate, motor through the 13.5 in ring-plate holes, coupling chain, chain grease."])
+    steps=["8020 hub on the rear end of the rod: 8 x 1/2-13 screws through oversize holes. Dial-indicate the hub until it runs true, then tighten.","Motor hub on the motor shaft: key + Loctite 660 in the bore (the 1.65 in key alone is near its limit at full torque). Set the hub so the 0.266 in gap to the spindle hub is even.","Motor in from the rear through the 13.5 in holes, ports up (12 o'clock), pilot into the plate, 4 bolts. Coupling chain on, chain grease."])
 job("D06","D","X","Hydraulic hoses and fittings (BOM-055), 480 V power for the pump unit (BOM-202)",
     flag="Hoses not bought; the 3-phase power is waiting on a quote. No date.")
 job("D07","D","H","Run the motor hoses and the water and pressure lines", hrs=3, ppl=2, dep=["D05","D06","M03"],

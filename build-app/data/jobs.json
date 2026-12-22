@@ -3827,20 +3827,20 @@
 "id": "M02",
 "ph": "M",
 "lane": "X",
-"t": "Ring 2 notch size decided (waits on the motor mount design)",
+"t": "Ring 2 notch size decided",
 "hrs": 1.0,
 "ppl": 1,
-"dep": [
-"D02"
+"dep": [],
+"steps": [
+"Same notch as ring 1: \u00d83.75 in centred at (0, -6.92) in, merged into the centre hole, out to about r 8.8 in. Checked in Rev I Fusion Dec 22 with the real motor and the 3 in hose path."
 ],
-"steps": [],
 "check": "",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Ring 2 (Z 24.94) notch depends on where the motor and mount end up. No date.",
+"flag": "",
 "safety": "",
-"eta": "",
+"eta": "2026-12-22",
 "hold": false,
 "opt": false
 },
@@ -3856,7 +3856,7 @@
 "S10"
 ],
 "steps": [
-"Same method as M01, at 6 o'clock, size from M02.",
+"Same notch as M01: \u00d83.75 in centred at (0, -6.92) in, at 6 o'clock, merged into the centre hole.",
 "The frame will probably be welded by then. Cut it in place with the hand plasma: shield the tubes, shaft and bearings with a steel plate, grind the edge smooth."
 ],
 "check": "",
@@ -4687,21 +4687,21 @@
 "id": "D01",
 "ph": "D",
 "lane": "X",
-"t": "Coupling released and motor flange design restarted (Sam)",
+"t": "8020 chain coupling delivered (Sam buys, MROSupply)",
 "hrs": 1.0,
 "ppl": 1,
 "dep": [],
 "steps": [
-"Motor: Chief BMK6-1000, straight onto the shaft with no gearbox for now (Sam, Dec 20).",
-"The 8020 chain coupling is still on hold, and the motor flange is paused (Dec 21)."
+"Motor: Chief BMK6-1000, straight onto the rod with no gearbox (Sam, Dec 21).",
+"Coupling: 2 x Martin 8020 hubs with 1-1/2 in bore + 8020CHN double chain, $680.64 from MROSupply (BOM-053). Released Dec 21; Sam pays."
 ],
 "check": "",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "On hold with no date. The coupling, motor mount, hoses, skin and every dry test wait on this.",
+"flag": "Assumed date: no order confirmation seen yet (Dec 22).",
 "safety": "",
-"eta": "",
+"eta": "2026-12-30",
 "hold": false,
 "opt": false
 },
@@ -4709,20 +4709,24 @@
 "id": "D02",
 "ph": "D",
 "lane": "X",
-"t": "Motor mount plate and brackets designed and bought",
+"t": "Motor mount steel and bolts on hand (BOM-361)",
 "hrs": 1.0,
 "ppl": 1,
 "dep": [
 "D01"
 ],
-"steps": [],
+"steps": [
+"Design done Dec 22 (Rev I Fusion, DR-000).",
+"1/2 in A36 offcut for a 13.25 in plate; 8 in of 3 x 2 x 1/4 angle.",
+"8 x 1/2-13 x 2-3/4 SHCS Gr 8 (hub to rod), 4 x 1/2-13 x 1-1/2 bolts + nuts (motor to plate), 4 x 1/2-13 x 1-1/4 bolts + nuts (plate to brackets), 13/16 counterbore, Loctite 660 (BOM-352)."
+],
 "check": "",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Design paused, nothing on the BOM. No date.",
+"flag": "Assumed date: BOM-361 not bought yet; mostly offcuts and local hardware.",
 "safety": "",
-"eta": "",
+"eta": "2026-12-23",
 "hold": false,
 "opt": false
 },
@@ -4730,17 +4734,20 @@
 "id": "D03",
 "ph": "D",
 "lane": "H",
-"t": "Cut and prep the 4 motor-mount angle brackets",
-"hrs": 1.5,
+"t": "Make the mount plate, 4 brackets and drill the spindle hub",
+"hrs": 4,
 "ppl": 1,
 "dep": [
 "D02",
 "S05"
 ],
 "steps": [
-"Early draft: 4 angles 3 x 2 x 1/4 x 2 in at 22.5, 112.5, 202.5, 292.5 deg on the tube inner faces. Use the final design."
+"Plate: plasma a 13.25 in disc from 1/2 in A36. Pilot hole \u00d85.03 in at the centre (motor pilot is \u00d85.00). 4 motor holes \u00d80.56 on a 6.37 in circle at 45, 135, 225, 315 deg. Hose U-notch: \u00d83.75 in circle centred 6.35 in straight below the centre (6 o'clock).",
+"Plate bracket holes \u00d811/16 (oversize for alignment) at r 5.6 in at 22.5, 112.5 and 202.5 deg; the 292.5 deg hole is moved 0.5 in sideways toward 300 deg, away from the hose. Grind all cut edges smooth.",
+"Brackets: 4 pieces of 3 x 2 x 1/4 angle, 2 in long. One \u00d89/16 hole in the 3 in leg, 5.6 in from the machine centre when fitted (drill to match the plate).",
+"Spindle hub (one of the two 8020 1-1/2 hubs): on the drill press, 8 x \u00d817/32 through on a 4.0 in circle at 22.5 deg + every 45 deg, matching the rod's tapped holes. Counterbore each \u00d813/16 x 0.55 in deep from the sprocket face."
 ],
-"check": "",
+"check": "Hub holes line up with the rod's 8 tapped holes (test with a transfer punch or paper template).",
 "parts": "",
 "tools": "",
 "weld": [],
@@ -4770,9 +4777,9 @@
 "tools": "",
 "weld": [
 {
-"j": "4 angle brackets to frame tube inner faces",
-"s": "Size per the final design",
-"n": "4 brackets"
+"j": "4 angle brackets (2 in leg) to frame tube inner faces",
+"s": "3/16 fillet, both 2 in edges of the leg (hand calc ~16x at 1,860 N\u00b7m)",
+"n": "4 brackets, 8 x 2 in"
 }
 ],
 "flag": "",
@@ -4794,7 +4801,8 @@
 ],
 "steps": [
 "8020 hub on the rear end of the rod: 8 x 1/2-13 screws through oversize holes. Dial-indicate the hub until it runs true, then tighten.",
-"Mount plate, motor through the 13.5 in ring-plate holes, coupling chain, chain grease."
+"Motor hub on the motor shaft: key + Loctite 660 in the bore (the 1.65 in key alone is near its limit at full torque). Set the hub so the 0.266 in gap to the spindle hub is even.",
+"Motor in from the rear through the 13.5 in holes, ports up (12 o'clock), pilot into the plate, 4 bolts. Coupling chain on, chain grease."
 ],
 "check": "",
 "parts": "",

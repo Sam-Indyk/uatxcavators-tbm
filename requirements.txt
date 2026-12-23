@@ -6,3 +6,4 @@ gmsh
 scikit-fem
 pyamg
 matplotlib
+ezdxf>=1.1

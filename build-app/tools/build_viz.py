@@ -312,7 +312,8 @@ J('T14', SOCK + ' SH-117', [weld('SH-118@Socket', 'SH-117', label='Ring OD to SH
 J('T15', TBOX + ' ' + SOCK, [simple('inspect', TBOX + ' ' + SOCK, ref=['T03', 'T08', 'T10', 'T14'], label='Gauge every weld; bolts run in by hand')])
 # C: cutterhead
 B2 = HEAD + ' ' + SEATS + ' PJ-112'
-J('C01', B2, [simple('deliver', B2, label='SK637269: cutterhead, seat rings, spigot')])
+J('C24', SEATS.replace(' SEAT-REAR', ''), [simple('deliver', SEATS.replace(' SEAT-REAR', ''), label='SK637269 FedEx box: seat rings (no RS)')])
+J('C01', B2, [simple('deliver', B2, label='SK637269 UPS boxes: cutterhead, RS rings, spigot')])
 J('C02', HEAD, [simple('decide', HEAD, label='Weld sizes approved Dec 21')])
 J('C18', 'NUT-CUT BOLT-CUT BOLT-PLATE BOLT-WEDGE', [simple('deliver', 'NUT-CUT BOLT-CUT BOLT-PLATE BOLT-WEDGE', label='Nuts, cutter screws, 7/16 bolts, wedge screws')])
 J('C20', 'CH-116', [simple('deliver', 'CH-116', label='1/2 x 3/4 flat bar for the gap blocks')])

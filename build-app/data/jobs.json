@@ -806,7 +806,7 @@
 "ppl": 1,
 "dep": [],
 "steps": [
-"Shipped Dec 17. Tracking shows Wednesday Dec 23 (was Dec 22).",
+"Shipped Dec 17. Sam, Dec 24: delayed until Monday Dec 28 (was Dec 22, then Dec 23). Central Transport PRO 455443630.",
 "BOM-001 square tubes, BOM-230 blocks (58 pieces, already sawn to 2.5 in cubes), BOM-225 flat bar 1/4 x 1/2 (bought for the dropped grate bars: spare)."
 ],
 "check": "",
@@ -815,7 +815,7 @@
 "weld": [],
 "flag": "",
 "safety": "",
-"eta": "2026-12-23",
+"eta": "2026-12-28",
 "hold": false,
 "opt": false
 },
@@ -1050,15 +1050,15 @@
 "hrs": 2,
 "ppl": 2,
 "dep": [
-"C01",
+"C24",
 "S05"
 ],
 "steps": [
-"22 pieces: FR x1, FS x3, BX-A x6, BX-T1 x1, BX-T2 x1, RS x7, RC2 x1, RC x1, BR x1. Paint-marker the code on each.",
+"15 pieces from the FedEx box: FR x1, FS x3, BX-A x6, BX-T1 x1, BX-T2 x1, RC2 x1, RC x1, BR x1. The 7 RS rings come later in a UPS box and are checked in R27. Paint-marker the code on each.",
 "BX-T1: grind a 3/16 in x 45 deg corner off ONE outer edge, all the way round, and mark that face REAR. It has to clear the weld inside the sleeve.",
 "They arrive deburred: check both faces and the bores, and file off only what is left. Do not enlarge the 250.15 mm bores: they are the bearing seats. Wipe with acetone.",
-"Stack each set and caliper the height at 4 places: FS x3 (nominal 1.500 in), BX-A x6 (1.500), RS x7 (3.500). Write the real heights down: they set the sleeve length and the end-play shim.",
-"Try a 23228 bearing outer ring in FS, BX-A and RS."
+"Stack each set and caliper the height at 4 places: FS x3 (nominal 1.500 in), BX-A x6 (1.500). Write the real heights down: they set the sleeve length and the end-play shim.",
+"Try a 23228 bearing outer ring in FS and BX-A."
 ],
 "check": "The bearing outer ring slides into every seat ring by hand. A ring that is tight gets its laser burr filed, nothing more.",
 "parts": "",
@@ -1106,10 +1106,12 @@
 "ppl": 2,
 "dep": [
 "R29",
+"C01",
 "S05",
 "S09"
 ],
 "steps": [
+"The RS rings come in a UPS box (C01). Paint-marker them, caliper the 7-ring stack height at 4 places (nominal 3.500 in) and try a 23228 outer ring in each.",
 "Stack the 7 RS rings with the notches lined up and number them 1 to 7. Ring 1 goes against the rear plate.",
 "Seam 1 (between rings 1 and 2): grind a 30 deg bevel 1/4 in deep on both outside edges. Seams 2 to 6: the same, 3/16 in deep. Two bevels together make a V. No bevel in the pipe notch, and none on the bottom edge of ring 1 or the top edge of ring 7.",
 "Do not touch the 250.15 mm bores.",
@@ -2992,7 +2994,7 @@
 "dep": [],
 "steps": [
 "14 pipes at 18.00 in and 1 socket ring at 3.00 in, about 1,730 lb: forklift needed.",
-"Sam, Dec 22: Cierra is cutting the pipes now, and they are expected Wednesday Dec 23."
+"Delivered to the lab Wed Dec 23 (Sam). Count them and ask Cierra for the mill cert."
 ],
 "check": "",
 "parts": "",
@@ -3124,17 +3126,39 @@
 "opt": false
 },
 {
-"id": "C01",
+"id": "C24",
 "ph": "C",
 "lane": "X",
-"t": "Laser batch 2 delivered (SendCutSend SK637269)",
+"t": "Laser batch 2, box 1 of 5 delivered (FedEx): seat rings except RS",
 "hrs": 1.0,
 "ppl": 1,
 "dep": [],
 "steps": [
-"Ordered Dec 21, in production. Ships about Dec 24, in hand about Dec 28.",
-"Cutterhead: CH-101 lam1, lam2, lam3 (one each), CH-102 paddle x4, CH-114 gusset x4, CH-113 hub ring x10, CH-115 cutter mount plate x2, CH-117 wedge spacer x1.",
-"Bearing seat rings (SH-121, 22 pieces) and the thrust ring spigot segments PJ-112 (12 pieces) are in the same order."
+"FedEx 387257107583, delivered Dec 23, 2:08 PM.",
+"In the box (matched by size on the SendCutSend tracker): BX-A x6, FS x3, BX-T1, BX-T2, BR, FR, RC, RC2. The 7 RS rear seat rings are NOT in it: they come with C01."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "",
+"safety": "",
+"eta": "2026-12-23",
+"hold": false,
+"opt": false
+},
+{
+"id": "C01",
+"ph": "C",
+"lane": "X",
+"t": "Laser batch 2, the 4 UPS boxes (SendCutSend SK637269)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"4 UPS boxes, on the way in Austin Dec 24. If they don't come Dec 24, expect Mon Dec 28.",
+"1ZWK02050326995588: CH-101 lam1, lam2, lam3. 1ZWK02050332222212: CH-102 paddle x4, CH-114 gusset x4, CH-115 cutter mount plate x2, CH-117 wedge spacer.",
+"1ZX4832D0301794406: CH-113 hub ring x10 and the 12 spigot segments PJ-112. 1ZWK02050313687417: the 7 RS rear seat rings."
 ],
 "check": "",
 "parts": "",

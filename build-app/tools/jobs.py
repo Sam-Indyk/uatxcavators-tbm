@@ -126,8 +126,8 @@ job("R02","R","H","Receive laser batch 1: count and check every part", hrs=2, pp
     check="Every line counted; anything missing or wrong reported to Sam the same day.")
 job("R03","R","H","Mark every laser part with its part number and orientation", hrs=1, ppl=2, dep=["R02"],
     steps=["Paint-marker the part number on every part. SH-103, SH-112, SH-104 and both SH-105 are all Ø19.88 in and look alike; SH-117 is Ø20.00. Mark them before anything else.","On every plate mark FRONT FACE and 12 o'clock (breather side on the bulkhead plates).","Bag and label the CH-103 slices (16) and CH-110 layers so they don't get lost. Mark CH-112 'NOT USED'."])
-job("R25","R","X","Speedy Metals delivery: tubes, flat bar, square blocks (order S1157802)", eta="2026-12-23",
-    steps=["Shipped Dec 17. Tracking shows Wednesday Dec 23 (was Dec 22).","BOM-001 square tubes, BOM-230 blocks (58 pieces, already sawn to 2.5 in cubes), BOM-225 flat bar 1/4 x 1/2 (bought for the dropped grate bars: spare)."])
+job("R25","R","X","Speedy Metals delivery: tubes, flat bar, square blocks (order S1157802)", eta="2026-12-28",
+    steps=["Shipped Dec 17. Sam, Dec 24: delayed until Monday Dec 28 (was Dec 22, then Dec 23). Central Transport PRO 455443630.","BOM-001 square tubes, BOM-230 blocks (58 pieces, already sawn to 2.5 in cubes), BOM-225 flat bar 1/4 x 1/2 (bought for the dropped grate bars: spare)."])
 job("R04","R","H","Receive and count the Speedy Metals steel", hrs=1, ppl=1, dep=["R25"],
     steps=["BOM-001: 8 tubes at 20.50 in, 8 struts at 4.65 in, 8 struts at 3.10 in (HSS 2x2x1/4, a square steel tube).","BOM-230: 58 cubes, 2.5 in: 2 for the socket ring, 56 for the 14 pipes.","Find the mill cert: the tubes should be A500 Gr C (most stock is dual B/C). Tell Sam if it says Gr B only."])
 job("R05","R","H","Receive and tag the pipe", hrs=0.5, ppl=1,
@@ -149,14 +149,14 @@ job("R14","R","H","Degrease the batch 1 laser parts (pickled and oiled steel)", 
 job("R15","R","H","Tap the 12 front seat holes in SH-103 (3/8-16)", hrs=2, ppl=1, dep=["R14","S09"],
     steps=["These 12 holes on the Ø280 mm circle now hold the front bearing seat rings (FR and FS).","First measure one hole. If it is 5/16 in (0.3125, the tap drill) tap it. If it is bigger or missing, STOP and tell Sam.","Put SH-103 flat on the drill press table. Use the press as a tap guide: tap in the chuck, chuck loose, turn by hand with tapping oil so every thread is square to the face.","Blow out chips. Thread a bolt into each to check."],
     check="All 12 accept a 3/8-16 bolt by hand.")
-job("R29","R","H","Receive and prep the bearing seat rings (SH-121)", hrs=2, ppl=2, dep=["C01","S05"],
-    steps=["22 pieces: FR x1, FS x3, BX-A x6, BX-T1 x1, BX-T2 x1, RS x7, RC2 x1, RC x1, BR x1. Paint-marker the code on each.","BX-T1: grind a 3/16 in x 45 deg corner off ONE outer edge, all the way round, and mark that face REAR. It has to clear the weld inside the sleeve.","They arrive deburred: check both faces and the bores, and file off only what is left. Do not enlarge the 250.15 mm bores: they are the bearing seats. Wipe with acetone.","Stack each set and caliper the height at 4 places: FS x3 (nominal 1.500 in), BX-A x6 (1.500), RS x7 (3.500). Write the real heights down: they set the sleeve length and the end-play shim.","Try a 23228 bearing outer ring in FS, BX-A and RS."],
+job("R29","R","H","Receive and prep the bearing seat rings (SH-121)", hrs=2, ppl=2, dep=["C24","S05"],
+    steps=["15 pieces from the FedEx box: FR x1, FS x3, BX-A x6, BX-T1 x1, BX-T2 x1, RC2 x1, RC x1, BR x1. The 7 RS rings come later in a UPS box and are checked in R27. Paint-marker the code on each.","BX-T1: grind a 3/16 in x 45 deg corner off ONE outer edge, all the way round, and mark that face REAR. It has to clear the weld inside the sleeve.","They arrive deburred: check both faces and the bores, and file off only what is left. Do not enlarge the 250.15 mm bores: they are the bearing seats. Wipe with acetone.","Stack each set and caliper the height at 4 places: FS x3 (nominal 1.500 in), BX-A x6 (1.500). Write the real heights down: they set the sleeve length and the end-play shim.","Try a 23228 bearing outer ring in FS and BX-A."],
     check="The bearing outer ring slides into every seat ring by hand. A ring that is tight gets its laser burr filed, nothing more.")
 job("R31","R","H","Drill and tap 6 cover screw holes in the front retainer FR", hrs=0.7, ppl=1, dep=["R29","S09","A25"],
     steps=["Lay the new seal cover on the FRONT face of FR, centred on the bore, with no cover hole at 6 o'clock (the outtake notch). Transfer-punch the 6 holes: they sit on a 9.70 in circle, 60 deg apart, first one at 3 o'clock.","Drill #7 (0.201 in) right through, tap 1/4-20 right through.","Cut six 1/4-20 button head screws (BOM-037, on hand) down to 3/8 in under the head and dress the thread."],
     check="With cover and washer on, no screw end sticks out of the back of FR: the front bearing's outer ring sits right against it.")
-job("R27","R","H","Bevel the 7 rear seat rings (RS) and open the seal cap holes", hrs=3, ppl=2, dep=["R29","S05","S09"],
-    steps=["Stack the 7 RS rings with the notches lined up and number them 1 to 7. Ring 1 goes against the rear plate.","Seam 1 (between rings 1 and 2): grind a 30 deg bevel 1/4 in deep on both outside edges. Seams 2 to 6: the same, 3/16 in deep. Two bevels together make a V. No bevel in the pipe notch, and none on the bottom edge of ring 1 or the top edge of ring 7.","Do not touch the 250.15 mm bores.","Seal parts RC2 and RC: drill the 8 bolt holes out from 0.406 to 17/32 in.","Do NOT drill any holes in the rear plate SH-112: the rings are welded on, not bolted (Sam, Dec 21)."],
+job("R27","R","H","Bevel the 7 rear seat rings (RS) and open the seal cap holes", hrs=3, ppl=2, dep=["R29","C01","S05","S09"],
+    steps=["The RS rings come in a UPS box (C01). Paint-marker them, caliper the 7-ring stack height at 4 places (nominal 3.500 in) and try a 23228 outer ring in each.","Stack the 7 RS rings with the notches lined up and number them 1 to 7. Ring 1 goes against the rear plate.","Seam 1 (between rings 1 and 2): grind a 30 deg bevel 1/4 in deep on both outside edges. Seams 2 to 6: the same, 3/16 in deep. Two bevels together make a V. No bevel in the pipe notch, and none on the bottom edge of ring 1 or the top edge of ring 7.","Do not touch the 250.15 mm bores.","Seal parts RC2 and RC: drill the 8 bolt holes out from 0.406 to 17/32 in.","Do NOT drill any holes in the rear plate SH-112: the rings are welded on, not bolted (Sam, Dec 21)."],
     check="With the rings stacked, every seam shows an even V all round.")
 job("R17","R","H","Protect the tapped holes from spatter", hrs=0.3, ppl=1, dep=["R15"],
     steps=["Thread a scrap bolt into each tapped hole (or plug with high-temp tape) before the plates go on the weld table. Chase the threads after welding."])
@@ -365,7 +365,7 @@ job("T10","T","W","Weld the bands and gussets", hrs=3, dep=["T09"],
     weld=[("8 bands SH-114 to SH-104 and SH-117","3/16 in fillet (AISC minimum governs)","32 welds x 5.25 in"),
           ("4 gussets SH-106 to plates and band face","3/16 in fillet","12 welds")])
 job("T11","T","X","Cierra pipe pieces delivered (BOM-031)", eta="2026-12-23",
-    steps=["14 pipes at 18.00 in and 1 socket ring at 3.00 in, about 1,730 lb: forklift needed.","Sam, Dec 22: Cierra is cutting the pipes now, and they are expected Wednesday Dec 23."])
+    steps=["14 pipes at 18.00 in and 1 socket ring at 3.00 in, about 1,730 lb: forklift needed.","Delivered to the lab Wed Dec 23 (Sam). Count them and ask Cierra for the mill cert."])
 job("T12","T","H","Prep the socket ring", hrs=1, ppl=1, dep=["T11","S05"],
     steps=["Check the 3.00 in ring: ends square within 1/32 in (it is used as cut). Deburr.",GRIND+" OD at the plate end; inside at the 2 pin-block spots (3 and 9 o'clock)."])
 job("T13","T","H","Fit the socket ring and pin blocks on SH-117", hrs=1, ppl=2, dep=["T12","T10","T01","F03"],
@@ -381,8 +381,12 @@ job("T15","T","H","Clean and inspect the thrust box", hrs=1, ppl=2, dep=["T14"],
 
 
 # ---------------- C: cutterhead ----------------
-job("C01","C","X","Laser batch 2 delivered (SendCutSend SK637269)", eta="2026-12-28",
-    steps=["Ordered Dec 21, in production. Ships about Dec 24, in hand about Dec 28.","Cutterhead: CH-101 lam1, lam2, lam3 (one each), CH-102 paddle x4, CH-114 gusset x4, CH-113 hub ring x10, CH-115 cutter mount plate x2, CH-117 wedge spacer x1.","Bearing seat rings (SH-121, 22 pieces) and the thrust ring spigot segments PJ-112 (12 pieces) are in the same order."])
+job("C24","C","X","Laser batch 2, box 1 of 5 delivered (FedEx): seat rings except RS", eta="2026-12-23",
+    steps=["FedEx 387257107583, delivered Dec 23, 2:08 PM.","In the box (matched by size on the SendCutSend tracker): BX-A x6, FS x3, BX-T1, BX-T2, BR, FR, RC, RC2. The 7 RS rear seat rings are NOT in it: they come with C01."])
+job("C01","C","X","Laser batch 2, the 4 UPS boxes (SendCutSend SK637269)", eta="2026-12-28",
+    steps=["4 UPS boxes, on the way in Austin Dec 24. If they don't come Dec 24, expect Mon Dec 28.",
+           "1ZWK02050326995588: CH-101 lam1, lam2, lam3. 1ZWK02050332222212: CH-102 paddle x4, CH-114 gusset x4, CH-115 cutter mount plate x2, CH-117 wedge spacer.",
+           "1ZX4832D0301794406: CH-113 hub ring x10 and the 12 spigot segments PJ-112. 1ZWK02050313687417: the 7 RS rear seat rings."])
 job("C02","C","X","Cutterhead weld sizes confirmed by Sam", eta="2026-12-21",
     steps=["Approved by Sam Dec 21, 2026. The sizes are in C03 to C11. Numbers: Google Doc 'Cutterhead and thrust ring welds (C02, N05, N06)' in the Drive.",
            "Bar layer seams: V groove 5/16 in deep, all round. Hub ring seams: V groove 3/16 in deep, flush. Hub to bar: 1/4 in groove at the hub outside, flush, plus 1/4 in fillet at the front.",

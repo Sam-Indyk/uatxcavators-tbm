@@ -19,7 +19,7 @@ PHASES = [
  ("A", "11. Spindle and cutterhead assembly", "Bearings slipped on with Loctite, bolt-on seat rings, seal, cutterhead, wedge and cutters."),
  ("D", "12. Drive bay (motor side paused)", "Motor mount, coupling, motor, hoses. Must be done before the skin closes the shell."),
  ("Z", "13. Close the shell", "Fit the finished front ring, then the skin and runners. Skin goes on LAST."),
- ("L", "14. Launch frame LF-200", "Bolt-together frame for the 5 degree pit launch. Steel not bought, no shop drawings yet."),
+ ("L", "14. Launch frame LF-200", "Bolt-together frame for the 5 degree pit launch. Steel not bought (BOM-417 to 432 wait for approval). Plate cutting files are ready; no shop drawings yet."),
  ("N", "15. Thrust ring", "Open-top ring the cylinders push on. It pushes the last pipe."),
  ("X", "16. Dry tests", "Spin, thrust, torque reaction, conditioning flow, E-stop, proof load."),
  ("P", "17. Jacking pipes", "Pin blocks into the 14 pipes. Not needed for the dry tests."),
@@ -465,9 +465,8 @@ job("C17","C","H","Coat the cutters with anti-stick coating", hrs=0.5, ppl=1, de
     steps=["Scott Wells' advice for the Bastrop clay. Coat the 8 cutters (4 spares too) except the carbide tip and the seat face."])
 
 # ---------------- J: spindle rod ----------------
-job("J11","J","X","140 mm chrome rod delivered (CRC, 17 in, cart 88907)", eta="2027-01-04",
-    steps=["Induction-hardened chrome rod, 140 mm, 17 in long, about 115 lb, by Old Dominion freight.","CRC replied on Dec 21: to take the sales tax off they need the exemption form, and they would cancel this order and have it placed again. Until that is answered there is no ship date."],
-    flag="No ship date from CRC. Jan 4 is an assumed date.")
+job("J11","J","X","140 mm chrome rod delivered (CRC, 17 in, BOM-348)", eta="2026-12-30",
+    steps=["Induction-hardened chrome rod, 140 mm, 17 in long, about 115 lb, by Old Dominion freight.","Old Dominion wrote on Dec 29 that delivery is set up for Wed Dec 30. Have 2 people there to unload, and check the crate and the chrome for damage before signing."])
 job("J12","J","X","M10 tap set and 8.5 mm drill bits (BOM-354)", eta="2027-01-06",
     steps=["M10 x 1.5 plug and bottoming taps, 1/2-13 bottoming tap, and 2 x 8.5 mm bits."],
     flag="Taps ordered Dec 29 from Zoro, due by Jan 6. The 8.5 mm bits were NOT ordered: check the lab for one.")
@@ -619,29 +618,47 @@ job("Z09","Z","H","Fit the sled runners over the skin", hrs=2, ppl=2, dep=["Z08"
 job("X01","L","X","Thrust cylinders on site and plumbed (BOM-056, Bailey)", eta="2027-01-08",
     flag="Jan 8 is the date from the older plan; not re-confirmed.")
 LF = "Hours are an estimate from the LF-200 model; there are no shop drawings yet."
-job("L01","L","X","Launch frame steel and bolts bought (LF-200)",
-    steps=["Bought steel: 4 W8x31 beams 94 in, 2 W6x15 82 in, HSS 3x3x1/4, 1.5 in round, 1 in and 3/4 in flat bar (bracket plates and ears, drilled in the lab), 1/2 in flat bar for the 96 in foot plate and skirt, 5/8 and 3/4 in bolts, 2 leveling jacks.",
-           "Plasma-cut in the lab from 1/2 in A36 plate (the plasma cutter arrived Dec 23; about 281 lb of plate plus scrap): 5 cross plates with the 5 deg rail seats cut in, 2 ring-slot side plates, 4 slot strips with tabs, 4 end gussets. DXFs: tools/lf200_plasma_dxf.py (out/dxf/lf200_plasma). The rail angle and the slot spacing come from the cut, not from the welder. The C6 roll channels and channel posts are gone.","The 3/4 in bolts and nuts bought before the redesign (BOM-346) may fit: check them first."],
-    flag="No BOM lines, nothing bought: Sam asked for the model only (Dec 21). No date.")
+job("L01","L","X","Launch frame beams, bars and bracket plates bought (BOM-417 to 426)",
+    steps=["Beams: 4 W8x31, 93-1/2 in (BOM-417); 2 W6x15, 88 in (BOM-418). Kickers: 2 square tubes 3x3x1/4, 40 in (BOM-419).",
+           "Rails: 2 round bars 1-1/2 in, 52 in (BOM-420). Cylinder cap pins: 1-1/2 in 4140 round, 36 in (BOM-421).",
+           "Flat bar: straps 1/2 x 4, 4 at 31-5/8 in and 2 at 35-1/2 in (BOM-422); foot plate 1/2 x 8, 94-1/2 in (BOM-423); bearing skirt 1/2 x 3-1/2, 94-1/2 in (BOM-424); ears 3/4 x 4, 36 in (BOM-426).",
+           "Bracket plates: 2 pieces of 1 in plate cut to 11 x 15-1/4 in (BOM-425).",
+           "Pieces over 90 in need truck freight or a pickup from a local yard (BOM-432)."],
+    flag="Not bought: the BOM lines wait for approval. No date.")
+job("L10","L","X","1/2 in A36 plate, 48 x 96 in, for the plasma-cut launch frame parts (BOM-427)",
+    steps=["One sheet, 653 lb, sheared into two 48 x 48 in pieces. The parts weigh 394 lb, so it also covers the test coupons."],
+    flag="Not bought: the BOM line waits for approval. No date.")
+job("L11","L","X","Launch frame bolts, jacks and pin keepers (BOM-428, 430, 431)",
+    steps=["52 sets of 5/8-11 x 1-3/4 in Grade 8 bolts, heavy hex nuts and hardened washers (BOM-428).","2 leveling jack bolts 1-8 x 8 in with heavy hex nuts (BOM-430). 8 washers and 8 cotter pins for the cap pins (BOM-431).",
+           "The 16 bracket bolts are already on hand (BOM-346, BOM-429): check that 16 of the 22 are at least 2-1/2 in long."],
+    flag="Not bought: the BOM lines wait for approval. No date.")
 job("L02","L","X","Launch frame weld sizes and shop drawings",
     steps=["Weld sizes set Dec 22 (Sam accepted the recommendations) and listed on L04 to L07. Checked at the 594 kN relief load (148.5 kN per cylinder): kicker ends 3/16 in all round FoS 4.3 top / 4.7 bottom, cylinder ears 5/16 in 65 MPa even if an ear is not seated (allowable 145 MPa, E70), end caps 9 MPa, skirt 60 N/mm.",
            "Sizes are at least the AWS D1.1 minimum fillet for the thinner part joined (3/16 in up to 1/2 in plate, 1/4 in up to 3/4 in).",
            "Nut welds only hold the nut in place: the bolt pulls the nut against the flange, so the weld carries no bolt load."],
-    flag="Sizes are set. The L07 welds for the plasma-cut base (LF-200 v9, Dec 22) are new and wait for Sam's review. Shop drawings are still not done. No date.")
-job("L03","L","H","Cut, drill and prep the launch frame steel", hrs=16, ppl=2, dep=["L01","L02","S05","S09"],
-    steps=["Plasma: cut the test coupon and the 2.0 in test tab first (TEST-COUPON DXFs). Try the tab in each closed slot, a 1/2 in plate edge in each open slot and a 1.5 in round bar in each seat. Columns left to right are 0.015 / 0.030 / 0.045 / 0.060 in per side. Take the tightest column that fits by hand, rerun tools/lf200_plasma_dxf.py --clr <value> if it is not 0.030, then cut the launch frame plates. Set the kerf compensation in the CAM: the DXF lines are the finished edge.",
-           "Saw the beams, HSS and flat bar to length, mag-drill the bolt holes (match-drill straps and brackets to their beams), drill the ear pin holes on the drill press, grind the weld zones. Grind the dross off the plasma parts, most of all inside the slots and seats.",LF], flag="Estimate, no drawings yet.")
-job("L04","L","W","Weld the end caps and strap nuts on the 4 wall beams", hrs=4, dep=["L03","S25"],
-    steps=["End caps on LF-201-1 to -4. 5/8 in nuts welded inside the front flanges, bolted up while welding so they stay square.",LF],
+    flag="Sizes are set. The L07 welds for the plasma-cut base (LF-200 v9, Dec 22) are new and wait for Sam's review. The plasma cutting files for every 1/2 in plate part are done (Dec 29). Shop drawings for the sawn and drilled parts are still not done. No date.")
+job("L12","L","H","Plasma-cut the 1/2 in launch frame plates", hrs=6, ppl=2, dep=["L10","S10","S05","S09"],
+    steps=["Cut the test coupon and the 2.0 in test tab first (TEST-COUPON DXFs). Try the tab in each closed slot, a 1/2 in plate edge in each open slot and a 1.5 in round bar in each seat. Columns left to right are 0.015 / 0.030 / 0.045 / 0.060 in per side. Take the tightest column that fits by hand, rerun tools/lf200_plasma_dxf.py --clr <value> if it is not 0.030, then cut the launch frame plates. Set the kerf compensation in the CAM: the DXF lines are the finished edge.",
+           "Cut the parts. Files are in out/dxf/lf200_plasma: 5 cross plates LF-203-CP1 to CP5 (1 each), 2 slot side plates LF-205-SP, 4 slot strips LF-205-ST, 4 end gussets LF-205-GU, 8 beam end caps LF-201-EC, 4 foot ribs LF-203F-RB, 2 kicker top clips LF-208-TC, 2 kicker bottom clips LF-208-BC, 2 jack pads LF-209-PD.",
+           "Grind the dross off, most of all inside the slots and seats. Mark each part with its number.",LF],
+    check="33 parts. The tab goes into every slot by hand. The bolts drop through the end cap and clip holes.",
+    flag="The kicker bottom clip holes are 0.75 in from the plate edge; the usual minimum for a 5/8 in bolt is 7/8 in.")
+job("L03","L","H","Saw, drill and prep the launch frame beams and bars", hrs=10, ppl=2, dep=["L01","L02","S05","S09"],
+    steps=["Saw: 2 kickers from the 3x3 tube, 36.7 in long with both ends mitred; 4 cap pins 8.75 in; 4 upper ears 4.32 in and 4 lower ears 4.0 in (lower ears trimmed to 3.5 in wide). The beams, foot plate and skirt arrive at length.",
+           "Mag-drill the beams: 11/16 in for the 5/8 in strap and kicker bolts, 13/16 in for the 16 bracket bolts in beams 2 and 3. Match-drill the straps (8 holes in each front strap, 4 in each end strap) and the bracket plates (8 holes, 13/16 in) to their beams.",
+           "Drill the ear pin holes 1.53 in on the drill press. Drill the cap pin ends for the 1/4 in cotter pins. Grind the weld zones.",LF], flag="Estimate, no drawings yet. The model shows the strap holes at 13/16 in, which is loose on a 5/8 in bolt: settle the size before drilling.")
+job("L04","L","W","Weld the end caps and strap nuts on the 4 wall beams", hrs=4, dep=["L03","L11","L12","S25"],
+    steps=["End caps on LF-201-1 to -4 (plasma-cut, 8 x 8 in, hole 2 in below the top edge). 5/8 in nuts welded inside the front flanges, bolted up while welding so they stay square.",LF],
     weld=[("1/2 in end caps to the 4 W8x31 beams (both flanges outside, web both sides)","3/16 in fillet, all round","8 caps"),
           ("5/8 in strap nuts inside the front flanges (bolt threaded in while welding)","1/8 in fillet on 2 opposite flats, none on the threads","32 nuts (8 per beam)"),
           ("5/8 in end-strap nuts behind the end caps","1/8 in fillet on 2 opposite flats","8 nuts (2 per beam)"),
-          ("3/4 in bracket nuts inside the front flanges of beams 2 and 3","1/8 in fillet on 2 opposite flats","16 nuts (8 per beam)")], flag="Estimate, no drawings yet.")
+          ("3/4 in bracket nuts inside the front flanges of beams 2 and 3","1/8 in fillet on 2 opposite flats","16 nuts (8 per beam)"),
+          ("5/8 in kicker top-clip nuts inside the front flange","1/8 in fillet on 2 opposite flats","4 nuts (2 per kicker)")], flag="Estimate, no drawings yet.")
 job("L05","L","W","Weld the wall foot (LF-203F)", hrs=2.5, dep=["L04"],
-    steps=["Foot plate, bearing skirt and 4 ribs. 168 lb finished.",LF], weld=[("1/2 in bearing skirt to 1/2 in foot plate","3/16 in fillet, both sides, full length (95.5 in)","2 welds"),
+    steps=["Foot plate (1/2 x 8 bar), bearing skirt (1/2 x 3-1/2 bar) and 4 plasma-cut ribs. 168 lb finished.",LF], weld=[("1/2 in bearing skirt to 1/2 in foot plate","3/16 in fillet, both sides, full length (94.5 in)","2 welds"),
           ("4 ribs (1/2 in) to foot plate and skirt","3/16 in fillet, both sides, full length","16 welds")], flag="Estimate, no drawings yet.")
 job("L06","L","W","Weld the 2 cylinder brackets (LF-207)", hrs=3, dep=["L05"],
-    steps=["1 in plates with 3/4 in ears, 58 lb each, both cut from flat bar and drilled (SendCutSend stops at 1/2 in; two laminated layers would weaken the approved 5/16 in ear weld). Fit the cylinder pins while tacking.",LF], weld=[("3/4 in ears to the 1 in bracket plates (ears fitted tight to the plate so they bear)","5/16 in fillet, all round (both 4 in sides and both ends)","8 ears")], flag="Estimate, no drawings yet.")
+    steps=["1 in plates with 3/4 in ears, 58 lb each. The plates are bought cut to 11 x 15-1/4 in, the ears are sawn from 3/4 x 4 bar. Fit the cylinder pins while tacking.",LF], weld=[("3/4 in ears to the 1 in bracket plates (ears fitted tight to the plate so they bear)","5/16 in fillet, all round (both 4 in sides and both ends)","8 ears")], flag="Estimate, no drawings yet.")
 job("L07","L","W","Weld the base (LF-203 W6 beams + plasma-cut cross plates, LF-205 ring slots, rails) and the kickers", hrs=7, dep=["L06"],
     steps=["Stand the 5 plasma-cut cross plates between the W6x15 beams. Their top edges and rail seats are cut at 5 deg, so the rails sit at the launch angle when the W6 beams are level. Drop the two 1.5 in rails into the seats: no measuring for slope or spacing. Plasma is less exact than a laser, so check the rail top with the angle gauge at each cross plate and grind or shim any seat that is off before welding.",
            "Ring slots LF-205: each 1/2 in side plate drops into the slotted ears on cross plates 1 to 3 and stands on the W6 flange. The upper and lower 1/2 x 1.92 in strips push their 3 tabs through the side plate slots, which sets the 5.31 in slot height (within the slot play). Then the 4 end gussets. The ring lugs clear the strips by 0.66 in above and below and the side plate by 0.70 in.",

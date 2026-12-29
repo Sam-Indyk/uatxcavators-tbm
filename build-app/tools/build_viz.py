@@ -415,6 +415,9 @@ J('N06', 'PJ-113 PJ-114 PJ-111', [weld('PJ-113 PJ-114', 'PJ-111', label='Blocks 
 J('N07', RING + ' PJ-115 CYL', [simple('inspect', RING, ref=['N05', 'N06'], label='Gauge every weld'), fit(RING, [0, 40, 0], label='Hang the ring on the 4 cylinders')])
 # L: launch frame (not in the 3D model)
 J('L01', anims=[simple('setup', icon='can')], note=LF_NOTE)
+J('L10', anims=[simple('setup', icon='can')], note=LF_NOTE)
+J('L11', anims=[simple('setup', icon='can')], note=LF_NOTE)
+J('L12', anims=[simple('setup', icon='grinder')], note=LF_NOTE)
 J('L02', anims=[simple('setup', icon='sop')], note=LF_NOTE)
 J('L03', anims=[simple('setup', icon='grinder')], note=LF_NOTE)
 for id in ('L04', 'L05', 'L06', 'L07'):

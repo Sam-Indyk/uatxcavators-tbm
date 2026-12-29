@@ -142,6 +142,31 @@ def gusset():
     return [(0.0, 0.0), (4.0, 0.0), (0.0, 6.0)]
 
 
+# Simple flat parts read from the LF-200 model (Dec 29, v12): (key, file stem, qty, W, H, holes, note).
+# Holes are (x, y, dia) from the lower-left corner, in. They go on layer HOLES: 11/16 in in 1/2 plate is
+# near the smallest hole a hand plasma cuts cleanly, so cut them only if the test coupon looks good,
+# otherwise centre-punch and drill 11/16.
+HB = 0.6875
+FLAT = [
+    ("LF-201-EC", "end-cap", 8, 8.000, 7.995, [(4.000, 5.998, HB)],
+     "LF-201 beam end cap, 1/2 A36, qty 8 (2 per beam). Hole 2.0 in below the top edge as installed"),
+    ("LF-203F-RB", "foot-rib", 4, 7.500, 3.442, [],
+     "LF-203F wall foot rib, 1/2 A36, qty 4"),
+    ("LF-208-TC", "kicker-top-clip", 2, 5.000, 6.400, [(1.25, 4.92, HB), (3.75, 4.92, HB)],
+     "LF-208 kicker top clip, 1/2 A36, qty 2 (L and R are the same)"),
+    ("LF-208-BC", "kicker-bottom-clip", 2, 5.000, 12.000,
+     [(0.75, 1.2, HB), (4.25, 1.2, HB), (0.75, 10.8, HB), (4.25, 10.8, HB)],
+     "LF-208 kicker bottom clip, 1/2 A36, qty 2 (L and R are the same)"),
+    ("LF-209-PD", "jack-pad", 2, 2.000, 2.000, [],
+     "LF-209 leveling jack pad, 1/2 A36, qty 2"),
+]
+MODEL_FLAT = {"LF-201-EC": 63.589, "LF-203F-RB": 25.814, "LF-208-TC": 31.258, "LF-208-BC": 58.515, "LF-209-PD": 4.000}
+
+
+def flat_area(W, H, holes):
+    return W * H - sum(math.pi * d * d / 4 for (_, _, d) in holes)
+
+
 def area(pts):
     return 0.5 * sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]))
 
@@ -152,7 +177,7 @@ def shift(pts):
     return [(x - x0, y - y0) for (x, y) in pts], (x0, y0)
 
 
-def write(path, outer, holes=(), note=""):
+def write(path, outer, holes=(), note="", circles=()):
     doc = ezdxf.new("R2010", setup=False)
     doc.header["$INSUNITS"] = 1          # inches
     doc.header["$MEASUREMENT"] = 0
@@ -161,6 +186,8 @@ def write(path, outer, holes=(), note=""):
     msp.add_lwpolyline(outer_s, close=True, dxfattribs={"layer": "CUT"})
     for h in holes:
         msp.add_lwpolyline([(x - x0, y - y0) for (x, y) in h], close=True, dxfattribs={"layer": "CUT"})
+    for (cx, cy, d) in circles:
+        msp.add_circle((cx - x0, cy - y0), d / 2, dxfattribs={"layer": "HOLES"})
     if note:
         msp.add_text(note, height=0.15, dxfattribs={"layer": "NOTES"}).set_placement((0, -0.5))
     doc.saveas(path)
@@ -220,6 +247,8 @@ def main():
         print(f"side plate: {ar:8.3f}  model 461.955 (model slots 2.02 x 0.52, notches 0.51 x 0.75)")
         print(f"strip: {abs(area(strip())):8.3f}  model 68.144")
         print(f"gusset: {abs(area(gusset())):8.3f}  model 12.000")
+        for k, _, _, W, H, holes, _ in FLAT:
+            print(f"{k}: {flat_area(W, H, holes):8.3f}  model {MODEL_FLAT[k]:8.3f}")
         return
 
     c = a.clr
@@ -242,6 +271,10 @@ def main():
     fn = "LF-205-GU_end-gusset_qty4_A36-0.50.dxf"
     write(os.path.join(a.out, fn), gusset(), note="LF-205 end gusset, 1/2 A36, qty 4")
     parts.append((fn, 4, abs(area(gusset()))))
+    for k, stem, q, W, H, holes, note in FLAT:
+        fn = f"{k}_{stem}_qty{q}_A36-0.50.dxf"
+        write(os.path.join(a.out, fn), [(0, 0), (W, 0), (W, H), (0, H)], note=note, circles=holes)
+        parts.append((fn, q, flat_area(W, H, holes)))
     clrs = [0.015, 0.030, 0.045, 0.060]
     o, h = coupon(clrs)
     write(os.path.join(a.out, "TEST-COUPON_slot-fit_qty1_A36-0.50.dxf"), o, h,

@@ -182,6 +182,7 @@ function runThumbs() {
   if (thumbBusy || !thumbQ.length || !viewer || view === 'job' || view === 'parts' || view === 'build') return;
   thumbBusy = true;
   setTimeout(() => {
+    if (view === 'job' || view === 'parts' || view === 'build') { thumbBusy = false; return; } // a 3D page opened meanwhile: a snapshot now would undo its camera
     const id = thumbQ.shift(); try { thumbs[thumbKey(id)] = viewer.snapshot(VIZ[id], builtFor(id)); } catch (e) { console.warn(e); }
     $$(`[data-th="${CSS.escape(id)}"]`).forEach(el => { const i = document.createElement('img'); i.className = 'thumb'; i.src = thumbs[thumbKey(id)] || ''; el.replaceWith(i); });
     thumbBusy = false; runThumbs();

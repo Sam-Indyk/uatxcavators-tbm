@@ -101,9 +101,6 @@ Expected: `174 checks, 1 below requirement` (CH-7, a known open item).
 
 - **Progress in the driver is not the real progress.** The fake sheet starts from `data/seed-ticks.json` (5 jobs done, Dec 18).
   The real ticks are only in the Google Sheet.
-- **Opening a job from Today before its thumbnails finish gives a wrong 3D view** (zoomed out, animation at the end).
-  This is an app bug: `runThumbs()` in `app.js` takes one more snapshot after the view has changed. `ss` on Today waits for the
-  thumbnails, so put one before `job`, or run `job` again.
 - **"Tap again to mark it done anyway" forgets the first tap** if the 20 s sync redraws the box in between. `tick` retries.
 - **WebGL is software-rendered, about 5 frames/s**, and every Playwright click waits on frames. The driver draws the build app's
   3D once a second and again for each `ss`, so don't measure frame rate through it.

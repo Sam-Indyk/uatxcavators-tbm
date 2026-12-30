@@ -127,7 +127,7 @@ job("R02","R","H","Receive laser batch 1: count and check every part", hrs=2, pp
 job("R03","R","H","Mark every laser part with its part number and orientation", hrs=1, ppl=2, dep=["R02"],
     steps=["Paint-marker the part number on every part. SH-103, SH-112, SH-104 and both SH-105 are all Ø19.88 in and look alike; SH-117 is Ø20.00. Mark them before anything else.","On every plate mark FRONT FACE and 12 o'clock (breather side on the bulkhead plates).","Bag and label the CH-103 slices (16) and CH-110 layers so they don't get lost. Mark CH-112 'NOT USED'."])
 job("R25","R","X","Speedy Metals delivery: tubes, flat bar, square blocks (order S1157802)", eta="2026-12-30",
-    steps=["Due Wed Dec 30 (Sam called Central Transport, Dec 29). PRO 455443630.","BOM-001 square tubes, BOM-230 blocks (58 pieces, already sawn to 2.5 in cubes), BOM-225 flat bar 1/4 x 1/2 (bought for the dropped grate bars: spare)."])
+    steps=["Arrived Wed Dec 30 (Sam). The pieces still have to be counted: R04. PRO 455443630.","BOM-001 square tubes, BOM-230 blocks (58 pieces, already sawn to 2.5 in cubes), BOM-225 flat bar 1/4 x 1/2 (bought for the dropped grate bars: spare)."])
 job("R04","R","H","Receive and count the Speedy Metals steel", hrs=1, ppl=1, dep=["R25"],
     steps=["BOM-001: 8 tubes at 20.50 in, 8 struts at 4.65 in, 8 struts at 3.10 in (HSS 2x2x1/4, a square steel tube).","BOM-230: 58 cubes, 2.5 in: 2 for the socket ring, 56 for the 14 pipes.","Find the mill cert: the tubes should be A500 Gr C (most stock is dual B/C). Tell Sam if it says Gr B only."])
 job("R05","R","H","Receive and tag the pipe", hrs=0.5, ppl=1,

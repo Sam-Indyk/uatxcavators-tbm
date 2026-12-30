@@ -321,7 +321,7 @@ J('C03', HEAD, [simple('mark', HEAD, label='Mark lam1 / lam2 / lam3 and the rest
 J('C27', 'CH-101 CH-102 CH-114', [edges('CH-101 CH-102 CH-114', label='Bevels: shallow beside the pockets and holes')])
 J('C25', 'CH-101', [simple('decide', 'CH-101', label='Groove depth beside the nut pockets')])
 J('C04', 'CH-101', [simple('laminate', 'CH-101', label='lam1 front, lam2, lam3 rear; pin the holes; clamp every 4 in')])
-J('C05', 'CH-101', [wpath(seams, label='Both layer seams, 5/16 V, all round, alternating sides')], view='head')
+J('C05', 'CH-101', [wpath(seams, label='Both layer seams, 3/8 V, 1/8 beside pockets and holes')], view='head')
 J('C06', 'CH-113', [simple('laminate', 'CH-113', label='10 rings on the wooden mandrel'), fit('CH-113', [0, 0, 12])], view='head')
 J('C26', 'CH-113', [wpath(hub_seams, label='9 ring seams, 3/16 V, flush')], view='head')
 J('C07', 'CH-113 CH-101', [weld('CH-113', 'CH-101', label='Hub to bar: 1/4 groove outside, 1/4 fillet in front')], view='head')

@@ -3179,7 +3179,7 @@
 "dep": [],
 "steps": [
 "Approved by Sam Dec 21, 2026. The sizes are in C03 to C11, C26 and C27. Numbers: Google Doc 'Cutterhead and thrust ring welds (C02, N05, N06)' in the Drive.",
-"Bar layer seams: V groove 5/16 in deep, all round, except beside the nut pockets and bolt holes (open again Dec 30, see C25). Hub ring seams: V groove 3/16 in deep, flush. Hub to bar: 1/4 in groove at the hub outside, flush, plus 1/4 in fillet at the front.",
+"Bar layer seams: V groove 3/8 in deep, all round, but 1/8 in beside the nut pockets and bolt holes (Sam, Dec 30: changed from 5/16 in, see C25). Hub ring seams: V groove 3/16 in deep, flush. Hub to bar: 1/4 in groove at the hub outside, flush, plus 1/4 in fillet at the front.",
 "Paddle pairs: V groove 3/16 in deep. Paddles to bar and hub: 1/4 in grooves, flush, BEFORE the gussets go on. Gussets: 5/16 in flush groove at the bar, because a fillet there would hit the 7/16 nuts.",
 "Mount slices and gap blocks: 3/16 in, but in new places: the nut slots, bolt heads and plate ends block the old ones.",
 "The bar layer seams under the hub count on the 12 M10 bolts being at full torque."
@@ -3277,9 +3277,9 @@
 "C03"
 ],
 "steps": [
-"Bar layers, all round the outside: lam1 rear edge, lam2 both edges, lam3 front edge. Bevel at 30 deg from the plate's edge, so two layers together make a 60 deg V. Full depth is 5/16 in, measured in from the edge; that takes about 3/16 in off the thickness.",
-"STOP SHORT AT THE HOLES. The 8 nut pockets in lam1 are only 0.244 in from the edge, and the 8 bolt holes (15/32 in) in all 3 layers only 0.216 in. A 5/16 in bevel would cut into them. Before grinding, stack the layers and mark every pocket and hole on the edge of all 3.",
-"Next to each mark grind only 1/8 in deep: 1/2 in each side of a pocket's centre, 3/8 in each side of a hole's centre, no longer, because the length of these spots decides the strength. 5/16 in everywhere else (Sam may choose 3/8 in, see C25). Do this on both layers of a seam. Too shallow can be ground deeper later; too deep can't be undone.",
+"Bar layers, all round the outside: lam1 rear edge, lam2 both edges, lam3 front edge. Bevel at 30 deg from the plate's edge, so two layers together make a 60 deg V. Full depth is 3/8 in, measured in from the edge; that takes a little under 1/4 in off the thickness. lam2 is bevelled on both sides, so its edge comes down to about 1/16 in thick: stop there.",
+"STOP SHORT AT THE HOLES. The 8 nut pockets in lam1 are only 0.244 in from the edge, and the 8 bolt holes (15/32 in) in all 3 layers only 0.216 in. A 3/8 in bevel would cut into them. Before grinding, stack the layers and mark every pocket and hole on the edge of all 3.",
+"Next to each mark grind only 1/8 in deep: 1/2 in each side of a pocket's centre, 3/8 in each side of a hole's centre, no longer, because the length of these spots decides the strength. 3/8 in everywhere else. Do this on both layers of a seam. Too shallow can be ground deeper later; too deep can't be undone.",
 "Paddle plates: on the outer face, 1/4 in x 45 deg along the bar edge and the hub edge. On the inner face (where the two plates meet), 3/16 in x 45 deg along the top, the step and the tip.",
 "Gussets: 5/16 in x 45 deg on the outer face along the bar edge. Make 2 left and 2 right.",
 "Grind every edge that gets welded bright, then wipe with acetone."
@@ -3288,7 +3288,7 @@
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "The 1/8 in spots are waiting on Sam (C25).",
+"flag": "",
 "safety": "",
 "eta": "",
 "hold": false,
@@ -3298,21 +3298,21 @@
 "id": "C25",
 "ph": "C",
 "lane": "X",
-"t": "Bar seam next to the nut pockets and bolt holes decided by Sam",
+"t": "Bar seam depth beside the nut pockets and bolt holes decided by Sam",
 "hrs": 1.0,
 "ppl": 1,
 "dep": [],
 "steps": [
-"The approved 5/16 in groove doesn't fit beside the 8 nut pockets (0.244 in from the edge) and the 8 bolt holes (0.216 in). Found Dec 30 by measuring the ordered cut files.",
-"Options with Sam: 3/8 in deep everywhere except 1/8 in beside the pockets and holes (recommended), keep 5/16 in with the same shallow spots, or wait for a full re-check."
+"The first approved groove, 5/16 in all round, would have cut into the 8 nut pockets (0.244 in from the edge) and the 8 bolt holes (0.216 in). Found Dec 30 by measuring the ordered cut files.",
+"Decided by Sam, Dec 30: 3/8 in deep everywhere, 1/8 in beside each pocket and hole. By a hand estimate the lowest factor of safety is about 1.04 on the weld alone; the stress model was not run again."
 ],
 "check": "",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Do not weld the bar (C05) before this is ticked. Dec 31 is an assumed date.",
+"flag": "",
 "safety": "",
-"eta": "2026-12-31",
+"eta": "2026-12-30",
 "hold": false,
 "opt": false
 },
@@ -3346,7 +3346,7 @@
 "ph": "C",
 "lane": "W",
 "t": "Weld the bar layer seams",
-"hrs": 4,
+"hrs": 5.5,
 "ppl": 1,
 "dep": [
 "C04",
@@ -3355,10 +3355,10 @@
 "S25"
 ],
 "steps": [
-"First try one 6 in V on scrap 1/2 in plate, same bevel. Saw it across: the weld must reach the bottom of the V. Write the settings on the welder card (S25 only covered fillets).",
+"BEFORE THE REAL BAR: weld one 6 in V on scrap 1/2 in plate, same bevel and 3/8 in deep. Saw it across: the weld must reach the bottom of the V. Write the settings on the welder card (S25 only covered fillets).",
 "Tack both seams every 4 in, 3/4 in long, moving the clamps as you go. Take the alignment bolts out before welding near them.",
 "Fill both V grooves all the way round, including both ends of the bar. The ends matter: they nearly double the strength outside the paddles.",
-"About 2 passes. Runs of 3 in at most, swapping between the two seams and between opposite sides, so the bar stays flat. Go light beside the nut pockets and bolt holes, so the weld doesn't burn through into them.",
+"About 3 passes at full depth, 1 beside the pockets and holes. Wire-brush between passes. Runs of 3 in at most, swapping between the two seams and between opposite sides, so the bar stays flat. Go light beside the nut pockets and bolt holes, so the weld doesn't burn through into them.",
 "Grind flush. No weld on the front or rear face.",
 "Check flatness of the rear face with the straightedge between runs."
 ],
@@ -3368,11 +3368,11 @@
 "weld": [
 {
 "j": "CH-101 layer seams (2 seams, full perimeter)",
-"s": "V groove 5/16 in deep, 60 deg, continuous, ground flush; shallower beside the 8 nut pockets and 8 bolt holes (depth from C25)",
+"s": "V groove 3/8 in deep, 60 deg, continuous, ground flush; 1/8 in deep beside the 8 nut pockets and 8 bolt holes",
 "n": "2 seams, about 51 in each"
 }
 ],
-"flag": "On hold until C25 is ticked.",
+"flag": "",
 "safety": "",
 "eta": "",
 "hold": false,
@@ -3434,7 +3434,7 @@
 "n": "9 ring welds, about 21 in each"
 }
 ],
-"flag": "The bar is not needed for this weld, so it can be done while C25 is open.",
+"flag": "The bar is not needed for this weld, so it can be done first.",
 "safety": "",
 "eta": "",
 "hold": false,

@@ -670,7 +670,7 @@
 "dep": [],
 "steps": [
 "Angle plate or a big machinist square clamped to F1 so the paddle plates stand square (within 1/2 deg) to the bar.",
-"A wooden mandrel, \u00d8140 mm (5.51 in) and 5 in long, to stack the 10 CH-113 hub rings on. Stacked plywood discs on a bolt work. Don't use the real rod."
+"Make this first, the hub rings (C06) wait only for it: a wooden mandrel, \u00d8140 mm (5.51 in) and 5 in long, to stack the 10 CH-113 hub rings on. Stacked plywood discs on a bolt work. Don't use the real rod."
 ],
 "check": "",
 "parts": "",
@@ -1113,7 +1113,7 @@
 "steps": [
 "The RS rings come in a UPS box (C01). Paint-marker them, caliper the 7-ring stack height at 4 places (nominal 3.500 in) and try a 23228 outer ring in each.",
 "Stack the 7 RS rings with the notches lined up and number them 1 to 7. Ring 1 goes against the rear plate.",
-"Seam 1 (between rings 1 and 2): grind a 30 deg bevel 1/4 in deep on both outside edges. Seams 2 to 6: the same, 3/16 in deep. Two bevels together make a V. No bevel in the pipe notch, and none on the bottom edge of ring 1 or the top edge of ring 7.",
+"Seam 1 (between rings 1 and 2): grind a 30 deg bevel 1/4 in deep on both outside edges. Beside the bolt hole nearest the notch, which is only 0.246 in from the edge, go 3/16 in deep instead so the bevel does not cut into it. Seams 2 to 6: the same bevel, 3/16 in deep all round. Two bevels together make a V. No bevel in the pipe notch, and none on the bottom edge of ring 1 or the top edge of ring 7.",
 "Do not touch the 250.15 mm bores.",
 "Seal parts RC2 and RC: drill the 8 bolt holes out from 0.406 to 17/32 in.",
 "Do NOT drill any holes in the rear plate SH-112: the rings are welded on, not bolted (Sam, Dec 21)."
@@ -1643,7 +1643,6 @@
 "dep": [
 "R29",
 "R20",
-"R17",
 "F01"
 ],
 "steps": [
@@ -1767,7 +1766,7 @@
 ],
 "steps": [
 "Stack the 6 BX-A rings on the sleeve. Disc A (F3) keeps the bores in line with the plate bore. Clamp the stack down.",
-"4 tacks per seam, then weld each seam all round in short, opposite runs. Preheat the sleeve seam to 200 F.",
+"4 tacks per seam, then take disc A out (it is wood and would burn). Weld each seam all round in short, opposite runs. Preheat the sleeve seam to 200 F.",
 "Grind every seam flush so the ribs sit flat.",
 "Let the joint cool to hand-warm before the next weld in the sequence. Try disc A after each seam.",
 "Welding shrinks the bore a few thousandths. If the bearing ring gets tight, dress the bore with a flap wheel a little at a time, trying the bearing often."
@@ -3179,8 +3178,8 @@
 "ppl": 1,
 "dep": [],
 "steps": [
-"Approved by Sam Dec 21, 2026. The sizes are in C03 to C11. Numbers: Google Doc 'Cutterhead and thrust ring welds (C02, N05, N06)' in the Drive.",
-"Bar layer seams: V groove 5/16 in deep, all round. Hub ring seams: V groove 3/16 in deep, flush. Hub to bar: 1/4 in groove at the hub outside, flush, plus 1/4 in fillet at the front.",
+"Approved by Sam Dec 21, 2026. The sizes are in C03 to C11, C26 and C27. Numbers: Google Doc 'Cutterhead and thrust ring welds (C02, N05, N06)' in the Drive.",
+"Bar layer seams: V groove 5/16 in deep, all round, except beside the nut pockets and bolt holes (open again Dec 30, see C25). Hub ring seams: V groove 3/16 in deep, flush. Hub to bar: 1/4 in groove at the hub outside, flush, plus 1/4 in fillet at the front.",
 "Paddle pairs: V groove 3/16 in deep. Paddles to bar and hub: 1/4 in grooves, flush, BEFORE the gussets go on. Gussets: 5/16 in flush groove at the bar, because a fillet there would hit the 7/16 nuts.",
 "Mount slices and gap blocks: 3/16 in, but in new places: the nut slots, bolt heads and plate ends block the old ones.",
 "The bar layer seams under the hub count on the 12 M10 bolts being at full torque."
@@ -3242,8 +3241,8 @@
 "id": "C03",
 "ph": "C",
 "lane": "H",
-"t": "Receive, mark and prep the cutterhead parts",
-"hrs": 4,
+"t": "Count and mark the cutterhead parts, bevel the hub rings",
+"hrs": 2,
 "ppl": 2,
 "dep": [
 "C01",
@@ -3251,20 +3250,69 @@
 "C02"
 ],
 "steps": [
-"Count and mark every part. lam1 is the FRONT layer (it has the long nut pockets), lam2 the middle, lam3 the REAR (no small wedge holes).",
-"The parts arrive deburred: file off any burr left. Degrease, then grind weld zones bright on all edges that get welded.",
-"Grind the weld bevels while the parts are loose. Bar layers, all round the outside: lam1 rear edge, lam2 both edges, lam3 front edge, 30 deg and 5/16 in deep, so two layers together make a 60 deg V.",
-"Hub rings: 3/16 in x 45 deg on both outside edges of all 10. On the ring that sits on the bar, make the bar-side edge 1/4 in.",
-"Paddle plates: on the outer face, 1/4 in x 45 deg along the bar edge and the hub edge. On the inner face (where the two plates meet), 3/16 in x 45 deg along the top, the step and the tip.",
-"Gussets: 5/16 in x 45 deg on the outer face along the bar edge. Make 2 left and 2 right."
+"Count every part before grinding: CH-101 lam1, lam2, lam3; CH-113 hub ring x10; CH-102 paddle x4; CH-114 gusset x4; CH-115 mount plate x2; CH-117 spacer. Tell Sam the same day if one is missing.",
+"Mark them. lam1 is the FRONT layer (it has the 8 long nut pockets), lam2 the middle, lam3 the REAR (no small wedge holes).",
+"The parts arrive deburred: file off any burr left, then wipe off the oil with acetone.",
+"Hub rings: grind 3/16 in x 45 deg on both outside edges of all 10. Pick the ring that will sit on the bar, make its bar-side edge 1/4 in and mark it BAR. On the ring at the other end, leave the outer (REAR) edge square and mark it REAR: the bearing sits against that face.",
+"Grind the outside of each ring bright next to the bevels."
 ],
-"check": "",
+"check": "All 24 pieces here. 10 rings bevelled, BAR and REAR rings marked.",
 "parts": "",
 "tools": "",
 "weld": [],
 "flag": "",
 "safety": "",
 "eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "C27",
+"ph": "C",
+"lane": "H",
+"t": "Bevel the bar layers, paddle plates and gussets",
+"hrs": 3,
+"ppl": 2,
+"dep": [
+"C03"
+],
+"steps": [
+"Bar layers, all round the outside: lam1 rear edge, lam2 both edges, lam3 front edge. Bevel at 30 deg from the plate's edge, so two layers together make a 60 deg V. Full depth is 5/16 in, measured in from the edge; that takes about 3/16 in off the thickness.",
+"STOP SHORT AT THE HOLES. The 8 nut pockets in lam1 are only 0.244 in from the edge, and the 8 bolt holes (15/32 in) in all 3 layers only 0.216 in. A 5/16 in bevel would cut into them. Before grinding, stack the layers and mark every pocket and hole on the edge of all 3.",
+"Next to each mark grind only 1/8 in deep: 0.7 in each side of a pocket's centre, 0.5 in each side of a hole's centre. 5/16 in everywhere else. Do this on both layers of a seam. Too shallow can be ground deeper later; too deep can't be undone.",
+"Paddle plates: on the outer face, 1/4 in x 45 deg along the bar edge and the hub edge. On the inner face (where the two plates meet), 3/16 in x 45 deg along the top, the step and the tip.",
+"Gussets: 5/16 in x 45 deg on the outer face along the bar edge. Make 2 left and 2 right.",
+"Grind every edge that gets welded bright, then wipe with acetone."
+],
+"check": "No bevel touches a nut pocket or a bolt hole. 2 left and 2 right gussets.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "The 1/8 in spots are waiting on Sam (C25).",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "C25",
+"ph": "C",
+"lane": "X",
+"t": "Bar seam next to the nut pockets and bolt holes decided by Sam",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"The approved 5/16 in groove doesn't fit beside the 8 nut pockets (0.244 in from the edge) and the 8 bolt holes (0.216 in). Found Dec 30 by measuring the ordered cut files.",
+"The strength with shallow spots is being worked out. Sam then confirms the depth."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Do not weld the bar (C05) before this is ticked. Dec 31 is an assumed date.",
+"safety": "",
+"eta": "2026-12-31",
 "hold": false,
 "opt": false
 },
@@ -3276,14 +3324,14 @@
 "hrs": 1,
 "ppl": 2,
 "dep": [
-"C03",
-"F05"
+"C27",
+"F01"
 ],
 "steps": [
-"lam1 front, lam2, lam3 rear. Line up the 12 \u00d810.5 mm holes with 3 M10 bolts and the 15/32 in holes with 2 bolts; clamp every 4 in with C-clamps so there is no gap between plates.",
+"lam1 front, lam2, lam3 rear, on the flat table. Line up the 12 small holes (\u00d810.5 mm) with 3 M10 bolts, and the 15/32 in holes with 2 of the 7/16 in bolts (or drill shanks that fit snugly). Clamp every 4 in with C-clamps so there is no gap between plates.",
 "Feeler the seams: no gap over 0.010 in."
 ],
-"check": "",
+"check": "0.010 in blade does not enter either seam. Bolts still slide out by hand.",
 "parts": "",
 "tools": "",
 "weld": [],
@@ -3303,25 +3351,28 @@
 "dep": [
 "C04",
 "C02",
+"C25",
 "S25"
 ],
 "steps": [
+"First try one 6 in V on scrap 1/2 in plate, same bevel. Saw it across: the weld must reach the bottom of the V. Write the settings on the welder card (S25 only covered fillets).",
+"Tack both seams every 4 in, 3/4 in long, moving the clamps as you go. Take the alignment bolts out before welding near them.",
 "Fill both V grooves all the way round, including both ends of the bar. The ends matter: they nearly double the strength outside the paddles.",
-"About 2 passes. Runs of 3 in at most, swapping between the two seams and between opposite sides, so the bar stays flat.",
+"About 2 passes. Runs of 3 in at most, swapping between the two seams and between opposite sides, so the bar stays flat. Go light beside the nut pockets and bolt holes, so the weld doesn't burn through into them.",
 "Grind flush. No weld on the front or rear face.",
 "Check flatness of the rear face with the straightedge between runs."
 ],
-"check": "",
+"check": "Bar flat: 0.004 in blade does not pass under a straightedge on the rear face inside the 12-hole circle. Every nut pocket and bolt hole is clear of weld.",
 "parts": "",
 "tools": "",
 "weld": [
 {
 "j": "CH-101 layer seams (2 seams, full perimeter)",
-"s": "V groove 5/16 in deep, 60 deg, continuous, ground flush",
-"n": "2 seams, about 57 in each"
+"s": "V groove 5/16 in deep, 60 deg, continuous, ground flush; shallower beside the 8 nut pockets and 8 bolt holes (depth from C25)",
+"n": "2 seams, about 51 in each"
 }
 ],
-"flag": "",
+"flag": "On hold until C25 is ticked.",
 "safety": "",
 "eta": "",
 "hold": false,
@@ -3340,6 +3391,7 @@
 ],
 "steps": [
 "10 rings, 140.5 mm bore, on the wooden mandrel. The hub is 5 in long and stands on the bar's REAR face.",
+"BAR ring at the bottom, REAR ring on top. Only the wooden mandrel from F05 is needed, not the squaring fixture.",
 "Never use the real 140 mm rod as the welding mandrel: no heat, arc or spatter on it."
 ],
 "check": "",
@@ -3353,33 +3405,63 @@
 "opt": false
 },
 {
-"id": "C07",
+"id": "C26",
 "ph": "C",
 "lane": "W",
-"t": "Weld the hub ring stack and the stack to the bar",
-"hrs": 3.5,
+"t": "Weld the 9 seams of the hub ring stack",
+"hrs": 2,
 "ppl": 1,
 "dep": [
-"C05",
-"C06"
+"C06",
+"C02",
+"S25"
 ],
 "steps": [
-"Weld the 9 ring seams on the outside: short runs, opposite sides, turn as you go. Keep the heat low, the wall is only 0.53 in. Grind flush.",
-"Set the stack on the bar, centred on the 12 bolt holes. The hub is wider than the bar's middle, so it only sits on the bar along two arcs, about 4.3 in each.",
-"Outside: fill the 1/4 in groove along both arcs and grind it flush. The paddles and gussets sit right against it.",
-"Front side: 1/4 in fillet in the corner between the bar's round middle and the front face of the first ring, and along the short straight bar edges. Reach it from the front, top and bottom.",
-"After cooling, check the bore with calipers at 4 depths. Welding can shrink it. File or flap-wheel high spots until a 140.2 mm gauge disc passes.",
-"File the outside of the last 1 in at the rear end smooth, with no step or pinhole at the seam: the front seal V-ring sits there."
+"Clamp the stack tight. Tack each seam at 4 places, 1/2 in long.",
+"Pull the wooden mandrel OUT before the full welds: it would burn, smoke and spoil the weld. Slide it back in cold to check the line-up.",
+"Weld the 9 seams on the outside only: short runs on opposite sides, turning the stack so you weld on top. Go round all 9 seams, not one seam at a time. Keep the heat low, the wall is only 0.53 in.",
+"Grind flush.",
+"When cold, check the bore with calipers at 4 depths. Welding can shrink it. File or flap-wheel high spots until it reads 140.2 mm or more everywhere.",
+"File the outside of the last 1 in at the REAR end smooth, with no step or pinhole at the seam: the front seal V-ring sits there."
 ],
-"check": "Bore over 140.1 mm at every depth, so the rod slides in. Rear end of the hub flat (it pushes on the front bearing).",
+"check": "Bore 140.2 mm or more at 4 depths. Rear end flat (it pushes on the front bearing). No weld on either end face.",
 "parts": "",
 "tools": "",
 "weld": [
 {
 "j": "CH-113 ring-to-ring seams (9)",
 "s": "V groove 3/16 in deep, ground flush",
-"n": "9 ring welds"
+"n": "9 ring welds, about 21 in each"
+}
+],
+"flag": "The bar is not needed for this weld, so it can be done while C25 is open.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
 },
+{
+"id": "C07",
+"ph": "C",
+"lane": "W",
+"t": "Weld the hub to the bar",
+"hrs": 1.5,
+"ppl": 2,
+"dep": [
+"C05",
+"C26"
+],
+"steps": [
+"Set the stack on the bar's REAR face, BAR ring down. Centre it on the 12 bolt holes: from the edge of each hole to the hub's bore should be about 0.68 in. Measure at 4 opposite holes.",
+"The hub is wider than the bar's middle, so it only sits on the bar along two arcs, about 4.3 in each. Clamp, tack each arc at 2 places, then measure the 4 holes again and check the hub is square to the bar.",
+"Outside: fill the 1/4 in groove along both arcs, swapping sides, and grind it flush. The paddles and gussets sit right against it.",
+"Front side: 1/4 in fillet in the corner between the bar's round middle and the front face of the first ring, and along the short straight bar edges. Reach it from the front, top and bottom.",
+"When cold, check the bore again at the bar end."
+],
+"check": "Hub centred on the 12 holes within 1/32 in. Bore 140.2 mm or more. No weld inside the bore: the rod has to sit flat on the bar.",
+"parts": "",
+"tools": "",
+"weld": [
 {
 "j": "CH-113 stack to bar, hub outside",
 "s": "1/4 in groove, ground flush",
@@ -3391,7 +3473,7 @@
 "n": "2 places x 5.6 in"
 }
 ],
-"flag": "",
+"flag": "The 1/32 in is a suggestion: the rod's holes are drilled through this bar later (J14), so they will match.",
 "safety": "",
 "eta": "",
 "hold": false,
@@ -3433,6 +3515,7 @@
 "C08"
 ],
 "steps": [
+"Tack each paddle at both ends, check it is still square to the bar (1/2 deg), then weld. Turn the head so the groove you are filling faces up where you can.",
 "Paddle pair: fill the V along the top, the step and the tip. Leave it flush.",
 "Paddles to bar and to hub: fill the 1/4 in grooves on both sides. Grind flush, because the gussets sit flat over them.",
 "Clamp the 4 gussets on (helper). The outer edge at the hub is up to 1/8 in open: that is normal, fill it.",
@@ -4918,15 +5001,36 @@
 "ppl": 1,
 "dep": [],
 "steps": [
-"Ordered before Dec 16 (Sam). About 75 lb."
+"Not here yet (Sam, Dec 30). About 75 lb."
 ],
 "check": "",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "No order number or arrival date in the records. Tick it if the motor is already here.",
+"flag": "Sam expects much of the hydraulics in late January. Jan 29 is an assumed date. For a spin test by Jan 28 it has to be here by Jan 26.",
 "safety": "",
-"eta": "",
+"eta": "2027-01-29",
+"hold": false,
+"opt": false
+},
+{
+"id": "D10",
+"ph": "D",
+"lane": "X",
+"t": "Hydraulic power unit and valves on site (BOM-051, 054)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"25 hp power unit, donated by the hydraulics sponsor, plus the directional and unloading valves (24 V coils)."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Sam expects much of the hydraulics in late January. Jan 29 is an assumed date. For a spin test by Jan 28 it has to be here by Jan 26.",
+"safety": "",
+"eta": "2027-01-29",
 "hold": false,
 "opt": false
 },
@@ -4961,16 +5065,18 @@
 "id": "D06",
 "ph": "D",
 "lane": "X",
-"t": "Hydraulic hoses and fittings (BOM-055), 480 V power for the pump unit (BOM-202)",
+"t": "Hydraulic hoses and fittings (BOM-055)",
 "hrs": 1.0,
 "ppl": 1,
 "dep": [],
-"steps": [],
+"steps": [
+"Motor hoses, motor case-drain hose and thrust cylinder hoses. Sizes and lengths come from Eitan. Proof-test each hose at 1.5 times its working pressure and tag it."
+],
 "check": "",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Hoses not bought; the 3-phase power is waiting on a quote. No date.",
+"flag": "No supplier and no order, so no date. If the sponsor sends them with the rest, expect late January. For a spin test by Jan 28 they have to be here by Jan 26.",
 "safety": "",
 "eta": "",
 "hold": false,
@@ -5141,7 +5247,7 @@
 "id": "X01",
 "ph": "L",
 "lane": "X",
-"t": "Thrust cylinders on site and plumbed (BOM-056, Bailey)",
+"t": "4 thrust cylinders on site (BOM-056)",
 "hrs": 1.0,
 "ppl": 1,
 "dep": [],
@@ -5150,7 +5256,7 @@
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Jan 8 is the date from the older plan; not re-confirmed.",
+"flag": "The BOM says received, but nobody has confirmed it at the lab. Tick this if they are there. Jan 8 is an assumed date.",
 "safety": "",
 "eta": "2027-01-08",
 "hold": false,
@@ -5809,6 +5915,32 @@
 "opt": false
 },
 {
+"id": "X09",
+"ph": "X",
+"lane": "H",
+"t": "Set up the hydraulic power unit and power it on",
+"hrs": 4,
+"ppl": 2,
+"dep": [
+"D10",
+"D06",
+"S03"
+],
+"steps": [
+"Set the power unit and valves in place, fill with oil, connect the 480 V plug and the 24 V valve coils.",
+"Check the pump turns the right way with a quick bump, then run it with no load. Look for leaks and set the reliefs low before anything is connected to the machine."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Hours are an estimate. Eitan's procedure takes over if it differs.",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
 "id": "X03",
 "ph": "X",
 "lane": "H",
@@ -5817,7 +5949,8 @@
 "ppl": 3,
 "dep": [
 "X02",
-"D07"
+"D07",
+"X09"
 ],
 "steps": [
 "Spin the cutterhead both directions at low flow. Listen for rubbing; watch the bearing area temperature (IR) every 10 min; check the rear seal for weeping."
@@ -5844,7 +5977,7 @@
 "N07"
 ],
 "steps": [
-"Uses the launch frame, the thrust ring and the 4 cylinders. Give the cutterhead end something solid to push on.",
+"Uses the launch frame, the thrust ring and the 4 cylinders. Connect the cylinder hoses to the power unit and check for leaks at low pressure first. Give the cutterhead end something solid to push on.",
 "Step 25 / 50 / 75 / 100 % up to the 1,700 psi relief (593.9 kN), hold 1 minute each. This is the frame proof load: it seats the shimmed tube ends and the thrust plug.",
 "Verify the 50 bar retract relief; do NOT load-test retraction."
 ],

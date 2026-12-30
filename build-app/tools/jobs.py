@@ -407,13 +407,13 @@ job("C03","C","H","Count and mark the cutterhead parts, bevel the hub rings", hr
 job("C27","C","H","Bevel the bar layers, paddle plates and gussets", hrs=3, ppl=2, dep=["C03"],
     steps=["Bar layers, all round the outside: lam1 rear edge, lam2 both edges, lam3 front edge. Bevel at 30 deg from the plate's edge, so two layers together make a 60 deg V. Full depth is 5/16 in, measured in from the edge; that takes about 3/16 in off the thickness.",
            "STOP SHORT AT THE HOLES. The 8 nut pockets in lam1 are only 0.244 in from the edge, and the 8 bolt holes (15/32 in) in all 3 layers only 0.216 in. A 5/16 in bevel would cut into them. Before grinding, stack the layers and mark every pocket and hole on the edge of all 3.",
-           "Next to each mark grind only 1/8 in deep: 0.7 in each side of a pocket's centre, 0.5 in each side of a hole's centre. 5/16 in everywhere else. Do this on both layers of a seam. Too shallow can be ground deeper later; too deep can't be undone.",
+           "Next to each mark grind only 1/8 in deep: 1/2 in each side of a pocket's centre, 3/8 in each side of a hole's centre, no longer, because the length of these spots decides the strength. 5/16 in everywhere else (Sam may choose 3/8 in, see C25). Do this on both layers of a seam. Too shallow can be ground deeper later; too deep can't be undone.",
            "Paddle plates: on the outer face, 1/4 in x 45 deg along the bar edge and the hub edge. On the inner face (where the two plates meet), 3/16 in x 45 deg along the top, the step and the tip.",
            "Gussets: 5/16 in x 45 deg on the outer face along the bar edge. Make 2 left and 2 right.","Grind every edge that gets welded bright, then wipe with acetone."],
     check="No bevel touches a nut pocket or a bolt hole. 2 left and 2 right gussets.",
     flag="The 1/8 in spots are waiting on Sam (C25).")
 job("C25","C","X","Bar seam next to the nut pockets and bolt holes decided by Sam", eta="2026-12-31",
-    steps=["The approved 5/16 in groove doesn't fit beside the 8 nut pockets (0.244 in from the edge) and the 8 bolt holes (0.216 in). Found Dec 30 by measuring the ordered cut files.","The strength with shallow spots is being worked out. Sam then confirms the depth."],
+    steps=["The approved 5/16 in groove doesn't fit beside the 8 nut pockets (0.244 in from the edge) and the 8 bolt holes (0.216 in). Found Dec 30 by measuring the ordered cut files.","Options with Sam: 3/8 in deep everywhere except 1/8 in beside the pockets and holes (recommended), keep 5/16 in with the same shallow spots, or wait for a full re-check."],
     flag="Do not weld the bar (C05) before this is ticked. Dec 31 is an assumed date.")
 job("C04","C","H","Stack and clamp the 3 bar layers", hrs=1, ppl=2, dep=["C27","F01"],
     steps=["lam1 front, lam2, lam3 rear, on the flat table. Line up the 12 small holes (Ø10.5 mm) with 3 M10 bolts, and the 15/32 in holes with 2 of the 7/16 in bolts (or drill shanks that fit snugly). Clamp every 4 in with C-clamps so there is no gap between plates.","Feeler the seams: no gap over 0.010 in."],

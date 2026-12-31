@@ -57,7 +57,7 @@ job("S07","S","X","Prep and assembly consumables on hand", eta="2026-12-18",
 job("S08","S","X","Torque wrench picked up from the Union in Austin (Abolox AB126999)", eta="2026-12-21",
     steps=["It was delivered to the Union on W 24th St on Dec 17 instead of the Bastrop lab. Someone has to collect it.","Also check the lab has a 3/8 in drive wrench for the small bolts (5 to 30 ft-lb)."])
 job("S09","S","X","Taps, drills and cutters on hand", eta="2026-12-18",
-    steps=["Taps (plug and bottoming) + tap wrenches: 1/4-20, 3/8-16, 1/2-13. Matching drills: #7 (0.201), 5/16, 27/64. Clearance drills: 0.266 (H), 0.413 (Z) for the M10 holes, 17/32.","82 deg countersink for the runners and the wedge.","Annular cutter about 1-5/16 in for the mag drill (socket-ring pin blocks, and later the pipe front blocks). Check the exact size against the SH-117 pin hole.","The M10 tap for the rod is separate: J12.","For the water jets (R33, U05): 3/8-18 NPT pipe tap, 37/64 in drill (both BOM-370, not bought), 5/16 in drill, 11/64 in drill, centre drill."])
+    steps=["Taps (plug and bottoming) + tap wrenches: 1/4-20, 3/8-16, 1/2-13. Matching drills: #7 (0.201), 5/16, 27/64. Clearance drills: 0.266 (H), 0.413 (Z) for the M10 holes, 17/32.","82 deg countersink for the runners and the wedge.","Annular cutter about 1-5/16 in for the mag drill (socket-ring pin blocks, and later the pipe front blocks). Check the exact size against the SH-117 pin hole.","The M10 tap for the rod is separate: J12.","For the water jets (R33, U05): 3/8-18 NPT pipe tap, 37/64 in drill (tap BOM-370, due Jan 4; drill BOM-433, not bought), 5/16 in drill, 11/64 in drill, centre drill."])
 job("S10","S","X","Plasma table (Langmuir) set up and cutting", eta="2026-12-21",
     steps=["Needed for the 6 o'clock notch in intermediate ring 1, the pipe jig, and the wedge blade if it is cut from plate.","Test-cut 1/2 in scrap and check kerf and bevel."])
 job("S11","S","X","Hoist on site (Global 29524293)", eta="2026-12-22",
@@ -168,10 +168,10 @@ job("R32","R","H","Cut the 3 in outtake pipe from the long length", hrs=1, ppl=2
     flag="The delivery paperwork lists a 10-1/8 in piece already cut, but Sam doesn't think it is here (Dec 22). If it turns up and measures right, use it and skip the cut.")
 job("R18","R","H","Cut and prep the small stubs", hrs=2, ppl=1, dep=["R05","S05"],
     steps=["Saw the breather SH-122 from 2 NPS at 10.10 in (skip it if it came cut). The 4 nozzle stubs and the intake-jet lateral are no longer cut from the 1/2 NPS pipe: they come from thick-wall nipples (R33, U05).","The pressure-port stub SH-124 (1/4 NPS, 7.10 in) is cut the same way when its pipe arrives (R28). It is only needed at B16.","The outtake SH-109 has its own job (R32).","Deburr ID and OD. "+GRIND+" On each stub grind a band where it passes through each plate."])
-job("R34","R","X","Water-jet stub and plug parts: nipples, hex plugs, tap, drill (BOM-368, 369, 370)", eta="2026-12-31",
+job("R34","R","X","Water-jet stub and plug parts: nipples, hex plugs, tap, drill (BOM-368, 369, 370)", eta="2027-01-06",
     steps=["6 black steel nipples, 1/2 NPT x 8 in, Schedule 80 (thick wall: 0.840 in outside, 0.546 in bore): 4 stubs, 1 intake-jet lateral, 1 spare. Schedule 40 will NOT do: its bore is bigger than the 3/8 NPT tap drill, so there is nothing to cut threads in.","4 solid steel hex head pipe plugs, 3/8 NPT, class 3000 (2 are spares).","3/8-18 NPT tap and 37/64 in drill."],
     check="Bore of each nipple is under 37/64 in (0.578).",
-    flag="Zoro order: here or due Thu Dec 31 (Sam). The 37/64 drill was NOT ordered: check the lab for one.")
+    flag="Nipples and plugs are here (Dec 31): count 6 and 4. Tap due Mon Jan 4. The 37/64 drill is not at the lab and not ordered (BOM-433): Jan 6 is an assumed date.")
 job("R35","R","X","2 fan spray tips, Spraying Systems H3/8U-5040 (BOM-144, 1 spare)", eta="2027-01-05",
     steps=["3/8 NPT male, brass, 11/16 in hex, 0.153 in opening. They throw a flat fan of water, 4 gpm at 40 psi."],
     flag="Not bought, waiting on Sam's OK. Jan 5 is an assumed date.")
@@ -393,12 +393,12 @@ job("C02","C","X","Cutterhead weld sizes confirmed by Sam", eta="2026-12-21",
            "Paddle pairs: V groove 3/16 in deep. Paddles to bar and hub: 1/4 in grooves, flush, BEFORE the gussets go on. Gussets: 5/16 in flush groove at the bar, because a fillet there would hit the 7/16 nuts.",
            "Mount slices and gap blocks: 3/16 in, but in new places: the nut slots, bolt heads and plate ends block the old ones.",
            "The bar layer seams under the hub count on the 12 M10 bolts being at full torque."])
-job("C18","C","X","Cutter mount hardware (BOM-358) and F436 washers (BOM-040)", eta="2026-12-31",
+job("C18","C","X","Cutter mount hardware (BOM-358) and F436 washers (BOM-040)", eta="2027-01-04",
     steps=["8 heavy hex nuts 1/2-13; 8 socket screws 1/2-13 x 2; 8 hex bolts 7/16-14 x 2-1/2 Grade 8 with nuts; 4 flat head screws 1/2-13 x 2; F436 washers for the cutters.","The screws already bought (1/2-13 x 1-3/4 cutter, x 1-1/2 wedge) are too short for the new mount."],
-    flag="Zoro order: here or due Thu Dec 31 (Sam). Check all the pieces are in before ticking.")
-job("C20","C","X","Flat bar 1/2 x 3/4 for the gap blocks CH-116", eta="2026-12-31",
+    flag="The 1/2 in nuts are here (Dec 31); check the other bags. The 1/2 in washers are due Mon Jan 4.")
+job("C20","C","X","Flat bar 1/2 x 3/4 for the gap blocks CH-116", eta="2027-01-04",
     steps=["About 12 in of 1/2 x 3/4 in A36 flat bar makes the 8 blocks with saw waste. SendCutSend can't cut this part."],
-    flag="Zoro order (BOM-372): due Thu Dec 31 (Sam).")
+    flag="Zoro order (BOM-372): shipped, due Mon Jan 4.")
 job("C03","C","H","Count and mark the cutterhead parts, bevel the hub rings", hrs=2, ppl=2, dep=["C01","S05","C02"],
     steps=["Count every part before grinding: CH-101 lam1, lam2, lam3; CH-113 hub ring x10; CH-102 paddle x4; CH-114 gusset x4; CH-115 mount plate x2; CH-117 spacer. Tell Sam the same day if one is missing.",
            "Mark them. lam1 is the FRONT layer (it has the 8 long nut pockets), lam2 the middle, lam3 the REAR (no small wedge holes).","The parts arrive deburred: file off any burr left, then wipe off the oil with acetone.",
@@ -487,9 +487,9 @@ job("C17","C","H","Coat the cutters with anti-stick coating", hrs=0.5, ppl=1, de
 # ---------------- J: spindle rod ----------------
 job("J11","J","X","140 mm chrome rod delivered (CRC, 17 in, BOM-348)", eta="2026-12-30",
     steps=["Induction-hardened chrome rod, 140 mm, 17 in long, about 115 lb, by Old Dominion freight.","Old Dominion wrote on Dec 29 that delivery is set up for Wed Dec 30. Have 2 people there to unload, and check the crate and the chrome for damage before signing."])
-job("J12","J","X","M10 tap set and 8.5 mm drill bits (BOM-354)", eta="2027-01-02",
+job("J12","J","X","M10 tap set and 8.5 mm drill bits (BOM-354)", eta="2027-01-06",
     steps=["M10 x 1.5 plug and bottoming taps, 1/2-13 bottoming tap, and 2 x 8.5 mm bits."],
-    flag="Taps shipped Dec 29: Sam expects them Dec 31, Zoro says Sat Jan 2. The 8.5 mm bits were NOT ordered: check the lab for one.")
+    flag="Taps due by Sat Jan 2. The 8.5 mm bits are not at the lab and not ordered (BOM-433): Jan 6 is an assumed date.")
 job("J13","J","H","Receive and measure the rod", hrs=1, ppl=2, dep=["J11","S11"],
     steps=["OD with a micrometer at 6 places (140 mm). Look for dents in the chrome.","Check both sawn ends with a square. There is no lathe to face them, and the cutterhead bar seats on the front end: pick the squarer, flatter end as the FRONT.","The model shows 16.6 in; the rod is 17 in. The extra 0.4 in stays on at the REAR, so tell whoever does the motor mount."],
     check="Front end square within 0.005 in across the face. If not, file it flat with a straightedge and marking blue before drilling.",
@@ -547,10 +547,10 @@ job("M15","M","H","Hold point: re-check the bearing seats after frame welding", 
 # ---------------- A: spindle assembly ----------------
 job("A18","A","X","Rear seal, Loctite and seat bolts (BOM-351, 352, 353)", eta="2027-01-11",
     steps=["Lip seal 140 x 170 x 15 mm.","Loctite 641 (holds the inner rings on the rod) and Loctite 660 (fills the gap around the outer rings).","Front seat: 12 socket screws 3/8-16 x 2-1/4 in. Seal cap: 8 socket screws 1/2-13 x 1-3/4 in with hardened washers. The 6 cutter screws already bought (BOM-239) are this size and are no longer used on the cutters."],
-    flag="Zoro order: bolts and Loctite 641 here or due Dec 31 (Sam), seal due Mon Jan 4. Loctite 660 has not shipped as of Dec 30: due by Jan 11.")
+    flag="Zoro order: Loctite 641 is here (Dec 31); check the bags for the 3/8-16 screws. Seal due Mon Jan 4. Loctite 660 due by Jan 11.")
 job("A25","A","X","Front seal parts: cover ring and V-ring (BOM-365, 366, 367)", eta="2027-01-04",
     steps=["Seal cover: 0.074 in (14 ga) steel, 10.20 in OD, 6.75 in bore, 6 holes. Check it is flat and has no burr on the bore.","2 rubber V-rings, type 170 VL (one is a spare).","1 tube of RTV silicone sealant."],
-    flag="V-rings and sealant ordered Dec 29. The cover ring is NOT ordered yet. Jan 4 is an assumed date.")
+    flag="V-rings and sealant are here (Dec 31). The cover ring is NOT ordered yet. Jan 4 is an assumed date.")
 job("A19","A","X","Breather duckbill valve (BOM-151)", eta="2027-01-04", flag="Not bought. Jan 4 is an assumed date.")
 job("A01","A","H","Clean everything for the bearing assembly", hrs=1, ppl=1, dep=["J17","M15","S07"],
     steps=["All welding on the frame and box must be finished first. Never weld with the bearings in: the current goes through the rollers.","Do NOT wash the new Koyo bearings: their preservative is compatible with grease. Wipe only the bore and the outside, where the Loctite goes.","Clean the rod, the seat rings and the box with solvent and lint-free rags. Loctite only holds on bare, dry metal.","Work on a clean bench covered with paper. No grinding nearby while bearings are open."])
@@ -598,9 +598,9 @@ job("A17","A","H","Bolt on the 8 cutters", hrs=0.5, ppl=1, dep=["A15","C17","C18
     check="This is gate W2. The wedge can follow later if its blade is late.")
 
 # ---------------- D: drive bay ----------------
-job("D01","D","X","8020 chain coupling delivered (Sam buys, MROSupply)", eta="2026-12-30",
-    steps=["Motor: Chief BMK6-1000, straight onto the rod with no gearbox (Sam, Dec 21).","Coupling: 2 x Martin 8020 hubs with 1-1/2 in bore + 8020CHN double chain, $680.64 from MROSupply (BOM-053). Released Dec 21; Sam pays."],
-    flag="Assumed date: no order confirmation seen yet (Dec 22).")
+job("D01","D","X","8020 chain coupling delivered (Sam buys, MROSupply)", eta="2026-12-31",
+    steps=["Motor: Chief BMK6-1000, straight onto the rod with no gearbox (Sam, Dec 21).","Coupling: 2 x Martin 8020 hubs with 1-1/2 in bore + 8020CHN double chain, $680.64 from MROSupply (BOM-053). Ordered Dec 29."],
+    flag="Arrived (Sam, Dec 31). Check: 2 hubs and 1 chain.")
 job("D02","D","X","Motor mount steel and bolts on hand (BOM-361)", dep=["D01"], eta="2026-12-23",
     steps=["Design done Dec 22 (Rev I Fusion, DR-000).","1/2 in A36 offcut for a 13.25 in plate; 11 in of 3 x 2 x 1/4 angle (3 in of it is the water manifold bracket).","8 x 1/2-13 x 2-3/4 SHCS Gr 8 (hub to rod), 4 x 1/2-13 x 2-1/4 hex bolts Gr 8 + nuts (motor to plate), 4 x 1/2-13 x 1-1/2 hex bolts Gr 8 + nuts (plate to brackets), 16 washers, 13/16 counterbore, Loctite 660 (BOM-352)."],
     flag="Assumed date: BOM-361 not bought yet; mostly offcuts and local hardware.")
@@ -760,7 +760,7 @@ job("P01","P","H","Deburr and mark 56 pipe pin blocks (full 2.5 in, no grinding 
     check="Every block measured and marked PIPE SIDE.", flag="3 h is an estimate (about 3 min a block).")
 job("P02","P","H","Drill the 28 front (clearance) blocks Ø1.3125", hrs=5, ppl=1, dep=["P01","S09"],
     steps=["Mag drill or drill press, annular cutter. The mag drill cuts 2 in deep at most and the block is 2.5 in, so on the mag drill cut from one end, flip, and finish from the other. Hole centre 1.23 in from the PIPE SIDE face (1.27 in from the inner face), midway across the width."])
-job("P07","P","X","1-1/4-7 tap, 1-1/8 drill and big tap wrench (BOM-363)", eta="2027-01-02", flag="Tap and wrench shipped Dec 29: Sam expects them Dec 31, Zoro says Sat Jan 2. The 1-1/8 drill was NOT ordered: check the lab for one.")
+job("P07","P","X","1-1/4-7 tap, 1-1/8 drill and big tap wrench (BOM-363)", eta="2027-01-06", flag="Tap and wrench due by Sat Jan 2. The 1-1/8 drill is not at the lab and not ordered (BOM-433): Jan 6 is an assumed date.")
 job("P03","P","H","Drill and tap the 28 rear blocks 1-1/4-7", hrs=6, ppl=1, dep=["P01","S09","P07"],
     steps=["Same hole position as the front blocks: 1.23 in from the PIPE SIDE face, midway across the width.","Drill press: pilot about 1/2 in, then 1-1/8 in right through. Keep the block clamped and square.","Tap 1-1/4-7 right through. Start the tap straight in the drill press chuck, turned by hand, then finish with the long tap wrench. Cutting oil, back off every half turn.","Do ONE block first and run a bolt through it before drilling the other 27. If tapping is too hard by hand, stop and tell Sam: the hole can still be opened to 1-5/16 in for a welded nut."],
     check="A 1-1/4-7 bolt runs in by hand at least 2 in.")

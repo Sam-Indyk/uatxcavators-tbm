@@ -441,7 +441,7 @@ job("C07","C","W","Weld the hub to the bar", hrs=1.5, ppl=2, dep=["C05","C26"],
           ("CH-113 first ring to the bar's round middle, front side","1/4 in fillet","2 places x 5.6 in")],
     check="Hub centred on the 12 holes within 1/32 in. Bore 140.2 mm or more. No weld inside the bore: the rod has to sit flat on the bar.",
     flag="The 1/32 in is a suggestion: the rod's holes are drilled through this bar later (J14), so they will match.")
-job("C08","C","H","Fit the 4 paddle plates on F5", hrs=1, ppl=2, dep=["C07"],
+job("C08","C","H","Fit the 4 paddle plates on F5", hrs=1, ppl=2, dep=["C07","C27"],
     steps=["2 paddle plates per arm side by side make each 1 in paddle, on the bar's rear face, from R 3.30 to 7.95 in. The 1/4 in bevels face out. Clamp the pair tight together.","Square to the bar within 1/2 deg with F5.","Keep the gussets off for now: they cover the paddle welds. Check that each one sits flat against its paddle, then set it aside."])
 job("C09","C","W","Weld the paddles, then the gussets", hrs=5.5, ppl=2, dep=["C08"],
     steps=["Tack each paddle at both ends, check it is still square to the bar (1/2 deg), then weld. Turn the head so the groove you are filling faces up where you can.","Paddle pair: fill the V along the top, the step and the tip. Leave it flush.",

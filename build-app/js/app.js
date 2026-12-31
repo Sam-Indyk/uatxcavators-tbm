@@ -5,7 +5,7 @@ import {SYNC_URL, COMP_WEEK} from './config.js?v=20261222d';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const LANE = {W: 'Welder', H: 'Free hands', X: 'Waiting on'};
-const OFF = new Set(['2026-12-24', '2026-12-25', '2027-01-01']);
+const OFF = new Set(['2026-12-24', '2026-12-25']);
 const GATES = [['W1', 'B19', 'Bulkhead box welded'], ['W1b', 'T15', 'Thrust box'], ['Frame', 'M15', 'Frame welded'], ['W2', 'A17', 'Head on'], ['Shell', 'Z09', 'Shell closed'], ['W3', 'X08', 'Tests done']];
 const BUILD_ANIMS = new Set(['weld', 'tack', 'fit', 'bolt']);
 const OPNAME = {drill: 'Drill', tap: 'Tap', annular: 'Mag drill', csk: 'Countersink', plug: 'Plug holes', weld: 'Weld', tack: 'Tack', grind: 'Grind', scribe: 'Scribe', reach: 'Gun-reach trial', deburr: 'Deburr', plasma: 'Plasma cut', hose: 'Run hoses',

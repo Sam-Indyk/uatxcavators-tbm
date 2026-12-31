@@ -241,7 +241,7 @@ J('R32', 'SH-109', [simple('measure', 'SH-109', label='Check 3.50 in outside, 0.
 SMALL = 'SH-122 SH-124'
 J('R18', SMALL, [saw(SMALL, label='Saw stubs to length'), grind(SMALL, 'SH-103 SH-112', label='Grind weld zones bright')])
 J('R20', 'SH-103 SH-112 SH-116', [grind('SH-103 SH-112', 'SH-119 SH-116 ' + CORE + ' ' + STUBS, label='Strut footprints, rib lines, sleeve band, stub holes'), grind('SH-116', 'SH-103 SH-112 ' + CORE, label='Rib edges')])
-J('R26', 'BOX-SLEEVE', [saw('BOX-SLEEVE', label='Cut to longest strut minus the BX-A stack (~3.150 in)'), simple('measure', 'BOX-SLEEVE', label='Check against the longest strut')])
+J('R26', 'BOX-SLEEVE', [saw('BOX-SLEEVE', label='Cut to longest strut minus the BX-A stack (~3.210 in, provisional)'), simple('measure', 'BOX-SLEEVE', label='Check against the longest strut')])
 J('R21', CORE, [grind(CORE, 'SH-103 SH-112 SH-116', label='Bevel the sleeve rear end, V on the ring edges')])
 J('R22', 'SH-103 SH-112', [scribe('SH-103 SH-112', 'SH-119 SH-116 ' + CORE, label='Scribe strut and rib positions')])
 J('R23', TBOX + ' ' + SOCK, [grind('SH-104 SH-117', 'SH-111 SH-114 SH-106 SH-118@Socket', label='Strut footprints, band and gusset lines, socket circle'), grind('SH-114 SH-106', 'SH-104 SH-117', label='Welded edges')])
@@ -277,7 +277,7 @@ for id, ln in [('B09', '1,5'), ('B10', '3,7'), ('B11', '2,6'), ('B12', '4,8')]:
 J('B13', 'SH-116 SH-119 SH-112 ' + CORE, [weld('SH-116', 'SH-112', label='1) Ribs to SH-112, 1/4 in both sides'),
                                           weld('SH-119', 'SH-112', label='2) Struts to SH-112, 3/16 all round')], view='rear')
 J('B14', BOX, [simple('flip', BOX, label='Flip the box front-plate down (2 people)')])
-J('B15', 'SH-116 SH-119 SH-103 ' + CORE, [weld('SH-116', 'SH-103', label='Ribs to SH-103'), weld('SEAT-BOX', 'SH-103', label='Front seat ring to SH-103'), weld('SH-119', 'SH-103', label='Struts to SH-103')], view='front')
+J('B15', 'SH-116 SH-119 SH-103 ' + CORE, [weld('SH-116', 'SH-103', label='Ribs to SH-103, 1/4 in + the gap (~0.39 in)'), weld('SEAT-BOX', 'SH-103', label='Front seat ring to SH-103'), weld('SH-119', 'SH-103', label='Struts to SH-103')], view='front')
 J('B27', 'SEAT-REAR', [fit('SEAT-REAR', [0, 0, 25], label='Stack the 7 rings, line up the bores, clamp')], props=['table'], view='rear')
 J('B28', 'SEAT-REAR', [wpath(rear_seams[:3], label='Seams 1 to 3, all round except the notch'), wpath(rear_stitch, label='Seams 4 to 6, 8 stitches x 2 in')], view='rear')
 J('B29', 'SEAT-REAR', [simple('bore', 'SEAT-REAR', label='Try the bearing, dress the bore'), hole_list(ring_bolts(REAR8, ZR + 8.9, -1), op='drill', dia=0.4219 * IN, label='Drill 27/64, 1-1/8 in deep'), hole_list(ring_bolts(REAR8, ZR + 8.9, -1), op='tap', dia=0.5 * IN, label='Tap 1/2-13')], view='rear')

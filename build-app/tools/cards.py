@@ -93,7 +93,7 @@ CARDS = {
         joins="Bolted to the rod with 12 x M10 x 60 12.9. Welded: hub CH-113, paddles CH-102, gussets CH-114. Bolted: 2 cutter mount plates CH-115 (8 x 7/16-14 Gr 8).",
         weldTo=['CH-113', 'CH-102'], status=B2, pending=False),
     'CH-113': dict(name="Cutterhead hub (ring stack)", what="10 x 1/2 in laser rings, 6.60 in OD x 140.5 mm bore, welded into a hub that slips over the rod.",
-        stock="1/2 in A36", bom="BOM-319", supplier="SendCutSend (batch 2)", make="Laser cut.", work="Stack on a wooden mandrel, weld the seams, weld to the bar's rear face. Its rear end pushes on the front bearing's inner ring.",
+        stock="1/2 in A36", bom="BOM-319", supplier="SendCutSend (batch 2)", make="Laser cut.", work="Line up on the shaft, clamp, take the shaft out, weld the seams, weld to the bar's rear face. Its rear end pushes on the front bearing's inner ring.",
         joins="Ring seams 3/16 in V groove, flush. To the bar: 1/4 in groove outside, 1/4 in fillet in front. Paddles and gussets weld to its side.", weldTo=['CH-101', 'CH-102'], status=B2, pending=False),
     'CH-102': dict(name="Paddles CH-102 (Daniel)", grp=H, qty=2, what="Two 1 in paddles (2 x 1/2 in plates each) behind the bar, braced by 4 gussets CH-114.",
         stock="1/2 in A36: 4 paddle plates", bom="BOM-319", supplier="SendCutSend (batch 2)", make="Laser cut.", work="Stitch each plate pair, weld to the bar and hub.",

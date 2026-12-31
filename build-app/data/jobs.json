@@ -670,7 +670,7 @@
 "dep": [],
 "steps": [
 "Angle plate or a big machinist square clamped to F1 so the paddle plates stand square (within 1/2 deg) to the bar.",
-"Make this first, the hub rings (C06) wait only for it: a wooden mandrel, \u00d8140 mm (5.51 in) and 5 in long, to stack the 10 CH-113 hub rings on. Stacked plywood discs on a bolt work. Don't use the real rod."
+"Only if the hub rings (C06) won't stay lined up without a core: a wooden plug, \u00d8140 mm (5.51 in) and 5 in long. Stacked plywood discs on a bolt work."
 ],
 "check": "",
 "parts": "",
@@ -1125,6 +1125,30 @@
 "flag": "",
 "safety": "",
 "eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R36",
+"ph": "R",
+"lane": "X",
+"t": "Find the missing bearing rings: 2 rear (RS) and 1 front (FS)",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"Counted Dec 31: 5 of 7 rear rings (one flat edge, 8 holes) and 2 of 3 front rings (no flat edge, 12 holes). All are 1/2 in thick, about 12 in outside, with a 9.85 in hole.",
+"Look in the FedEx box (front rings) and the 4 UPS boxes (rear rings), under the paper and stuck to other rings.",
+"If they are not there, tell Sam: SendCutSend has to send new ones.",
+"Tick this when all 7 rear and all 3 front rings are here."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Jan 4 is an assumed date: it only holds if the rings turn up in the lab. The rear stack can't be welded with 5 rings.",
+"safety": "",
+"eta": "2027-01-04",
 "hold": false,
 "opt": false
 },
@@ -2247,12 +2271,14 @@
 "hrs": 0.7,
 "ppl": 2,
 "dep": [
-"R27"
+"R27",
+"R36"
 ],
 "steps": [
-"Work on the flat table, not on the box. Ring 1 at the bottom, notches and holes lined up.",
-"Line up the bores: slide a clean 23228 outer ring or disc A (F3) through all 7, then take it out before welding.",
-"Clamp hard with 4 or more C-clamps, or 3/8 threaded rod and nuts through the bolt holes."
+"Work on the flat table, not on the box. All 7 rings must be here. Ring 1 at the bottom, notches and holes lined up.",
+"Line up the bores: slide a clean 23228 bearing or disc A (F3) through all 7 and tap the rings with a rubber mallet until it slides freely.",
+"Clamp hard with 4 or more C-clamps, or 3/8 threaded rod and nuts through the bolt holes.",
+"Take the bearing OUT before any tack or weld: welding current and spatter ruin it."
 ],
 "check": "A 0.002 in feeler does not go between any two rings. The bearing outer ring slides through by hand.",
 "parts": "",
@@ -3382,19 +3408,21 @@
 "id": "C06",
 "ph": "C",
 "lane": "H",
-"t": "Stack the 10 CH-113 hub rings on the mandrel",
+"t": "Line up the 10 CH-113 hub rings on the shaft and clamp them",
 "hrs": 0.5,
-"ppl": 1,
+"ppl": 2,
 "dep": [
 "C03",
-"F05"
+"J11"
 ],
 "steps": [
-"10 rings, 140.5 mm bore, on the wooden mandrel. The hub is 5 in long and stands on the bar's REAR face.",
-"BAR ring at the bottom, REAR ring on top. Only the wooden mandrel from F05 is needed, not the squaring fixture.",
-"Never use the real 140 mm rod as the welding mandrel: no heat, arc or spatter on it."
+"Shaft for lining up only, no welding or tacking on it. Wipe the 140 mm chrome rod and the ring bores (140.5 mm) clean, then slide the 10 rings on: BAR ring at one end, REAR ring at the other.",
+"Tap the rings with a rubber mallet until they are even all round and pushed tight together.",
+"Clamp the stack from end to end on the ring walls with 3 or more C-clamps, clear of the hole.",
+"Slide the shaft OUT and put it away from the welding. An arc strike or spatter pits the chrome, and the rings shrink as they cool and can lock onto it.",
+"If the stack slips without the shaft, lay it in a length of angle iron or use a wooden plug instead."
 ],
-"check": "",
+"check": "No gap between rings. The shaft slid out by hand, and slides back in after clamping. Take it out again before the first tack.",
 "parts": "",
 "tools": "",
 "weld": [],
@@ -3417,11 +3445,11 @@
 "S25"
 ],
 "steps": [
-"Clamp the stack tight. Tack each seam at 4 places, 1/2 in long.",
-"Pull the wooden mandrel OUT before the full welds: it would burn, smoke and spoil the weld. Slide it back in cold to check the line-up.",
+"Shaft out and well away first. With the stack clamped, tack each seam at 4 places, 1/2 in long.",
+"If you used a wooden plug, pull it out before the full welds: it would burn and spoil the weld.",
 "Weld the 9 seams on the outside only: short runs on opposite sides, turning the stack so you weld on top. Go round all 9 seams, not one seam at a time. Keep the heat low, the wall is only 0.53 in.",
 "Grind flush.",
-"When cold, check the bore with calipers at 4 depths. Welding can shrink it. File or flap-wheel high spots until it reads 140.2 mm or more everywhere.",
+"Only when the stack is cold, check the bore with calipers at 4 depths. Welding can shrink it. File or flap-wheel high spots until it reads 140.2 mm or more everywhere.",
 "File the outside of the last 1 in at the REAR end smooth, with no step or pinhole at the seam: the front seal V-ring sits there."
 ],
 "check": "Bore 140.2 mm or more at 4 depths. Rear end flat (it pushes on the front bearing). No weld on either end face.",
@@ -4508,7 +4536,8 @@
 "A01",
 "B19",
 "R29",
-"R30"
+"R30",
+"R36"
 ],
 "steps": [
 "End play is how far the shaft can slide back and forth. The target is 0.004 to 0.008 in.",

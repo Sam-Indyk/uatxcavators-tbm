@@ -1245,9 +1245,9 @@
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Ordered Dec 29 from Zoro: nipples and plugs due Dec 30, tap by Jan 6. The 37/64 drill was NOT ordered: check the lab for one.",
+"flag": "Zoro order: here or due Thu Dec 31 (Sam). The 37/64 drill was NOT ordered: check the lab for one.",
 "safety": "",
-"eta": "2027-01-06",
+"eta": "2026-12-31",
 "hold": false,
 "opt": false
 },
@@ -2717,7 +2717,7 @@
 "dep": [],
 "steps": [
 "4 heavy hex nuts (BOM-345): US Cargo Control is sending a replacement by FedEx (USPS couldn't deliver the first box).",
-"2 bolts 1-1/4-7 to hold the nuts while they are welded: the pipe bolts (BOM-232, Zoro) are due by Jan 4 to 6. Any plain 1-1/4-7 bolt or threaded rod works."
+"2 bolts 1-1/4-7 to hold the nuts while they are welded: the pipe bolts (BOM-232, Zoro) are here or due Thu Dec 31. Any plain 1-1/4-7 bolt or threaded rod works."
 ],
 "check": "",
 "parts": "",
@@ -3210,9 +3210,9 @@
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Ordered Dec 29 from Zoro: hardware due Dec 30, washers by Jan 6.",
+"flag": "Zoro order: here or due Thu Dec 31 (Sam). Check all the pieces are in before ticking.",
 "safety": "",
-"eta": "2027-01-06",
+"eta": "2026-12-31",
 "hold": false,
 "opt": false
 },
@@ -3231,9 +3231,9 @@
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Ordered Dec 29 from Zoro (BOM-372), due by Jan 5.",
+"flag": "Zoro order (BOM-372): due Thu Dec 31 (Sam).",
 "safety": "",
-"eta": "2027-01-05",
+"eta": "2026-12-31",
 "hold": false,
 "opt": false
 },
@@ -3859,9 +3859,9 @@
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Taps ordered Dec 29 from Zoro, due by Jan 6. The 8.5 mm bits were NOT ordered: check the lab for one.",
+"flag": "Taps shipped Dec 29: Sam expects them Dec 31, Zoro says Sat Jan 2. The 8.5 mm bits were NOT ordered: check the lab for one.",
 "safety": "",
-"eta": "2027-01-06",
+"eta": "2027-01-02",
 "hold": false,
 "opt": false
 },
@@ -4421,7 +4421,7 @@
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Ordered Dec 29 from Zoro: bolts and Loctite 641 due Dec 30, seal by Jan 7, Loctite 660 by Jan 11.",
+"flag": "Zoro order: bolts and Loctite 641 here or due Dec 31 (Sam), seal due Mon Jan 4. Loctite 660 has not shipped as of Dec 30: due by Jan 11.",
 "safety": "",
 "eta": "2027-01-11",
 "hold": false,
@@ -6147,9 +6147,9 @@
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Tap and wrench ordered Dec 29 from Zoro, due by Jan 6. The 1-1/8 drill was NOT ordered: check the lab for one.",
+"flag": "Tap and wrench shipped Dec 29: Sam expects them Dec 31, Zoro says Sat Jan 2. The 1-1/8 drill was NOT ordered: check the lab for one.",
 "safety": "",
-"eta": "2027-01-06",
+"eta": "2027-01-02",
 "hold": false,
 "opt": false
 },

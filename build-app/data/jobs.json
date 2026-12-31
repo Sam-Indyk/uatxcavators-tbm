@@ -927,7 +927,7 @@
 "R08"
 ],
 "steps": [
-"All 16 struts were measured on Dec 31 (Google Sheet 'Strut Lengths (measured)', Drive, Mechanical folder). Still to do: the 8 frame tubes, and three struts again after filing their burrs: bulkhead strut B4, thrust box struts 6 and 7.",
+"All 16 struts were measured on Dec 31 (Google Sheet 'Strut Lengths (measured)', Drive, Mechanical folder). Still to do: the 8 frame tubes, and four struts again after filing their burrs: bulkhead struts B4 and B1, thrust box struts 6 and 7.",
 "Caliper each piece at all 4 corners. Write the readings on the piece. Struts go in that sheet, frame tubes in the shim record sheet (Frame shim and tack procedure doc).",
 "The longest of each set sets the gap. Write the longest bulkhead strut length big: the box sleeve is cut to match it (R26). Provisional: 4.710 in (119.63 mm, strut B4)."
 ],
@@ -1368,7 +1368,7 @@
 "R29"
 ],
 "steps": [
-"Length = longest bulkhead strut (R09) minus the measured height of the 6 BX-A rings (R29). Provisional: 4.710 - 1.500 = 3.210 in. Don't cut until strut B4 is filed and measured again and the 6 rings are measured as a clamped stack.",
+"Length = longest bulkhead strut (R09) minus the measured height of the 6 BX-A rings (R29). Provisional: 4.710 - 1.500 = 3.210 in. Don't cut until struts B4 and B1 are filed and measured again and the 6 rings are measured as a clamped stack.",
 "Mark the cut with a pipe wrap or a band clamp as a guide. Band saw it just long, then flap-disc down to the line. The pipe is 5 in long, so there is one spare try if the first cut is near one end.",
 "Check it on the flat table, with the BX-A rings stacked on it, against the longest strut."
 ],
@@ -1621,7 +1621,7 @@
 "dep": [],
 "steps": [
 "Steel ring, 8.75 in inside x 9.25 in outside, cold rolled sheet. Provisional thickness 0.135 in (not the 0.074 in quoted before). It sits between BX-T1 and the rear plate so the thrust goes straight into the plate.",
-"Before ordering, file strut B4 and measure it again. If the longest strut is still 4.707 in (119.56 mm) or more, order 0.135 in. If it is shorter, order 0.119 in.",
+"Before ordering, file struts B4 and B1 and measure both again. B1 read 119.57 mm, right at the limit. If the longest of all 8 is still 4.707 in (119.56 mm) or more, order 0.135 in. If it is shorter, order 0.119 in.",
 "Why: the ring must be thinner than the longest strut minus 4.567 in. That is 0.143 in with today's readings.",
 "Caliper the ring when it arrives. Steel shim stock (BOM-240) makes up the rest."
 ],

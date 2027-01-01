@@ -622,7 +622,7 @@
 "R29"
 ],
 "steps": [
-"Disc A (bearing seat in the bulkhead box): plywood or MDF, two steps, cut with a router circle jig. Lower step a slip fit in the BX-T2 bore (150 mm), upper step a slip fit in the 250.15 mm seat bore, tall enough to line up BX-A and the front plate.",
+"Disc A (bearing seat in the bulkhead box): plywood or MDF, two steps, cut with a router circle jig. Lower step a slip fit in the BX-T2 bore (150 mm), upper step a slip fit in the front bore of the shop-made pipe SH-131 (9.855 in), tall enough to line up the pipe and the front plate. Sand it to the real pipe when it comes.",
 "Disc B (socket ring on SH-117): lower step a slip fit in the SH-117 bore (13.48 in), upper step a slip fit in the 20 in pipe ID (about 19.25 in; make it slightly big and sand it to the real ring).",
 "Mark the 12 o'clock on each disc."
 ],
@@ -876,19 +876,17 @@
 "dep": [
 "R05"
 ],
-"steps": [
-"ID at 12, 3, 6 and 9 o'clock at BOTH ends (8 readings), OD, wall at 4 places. Look for deep pitting (it is 'less than prime' stock with no mill cert).",
-"The sleeve goes around the thrust bearing, which is 240 mm (9.449 in) outside, and the thrust disc BX-T1, which is 9.70 in outside. The nominal ID is 9.75 in."
-],
-"check": "Every ID reading over 9.70 in, so BX-T1 drops in. If not, grind the high spots inside or tell Sam.",
+"steps": [],
+"check": "",
 "parts": "",
 "tools": "",
 "weld": [],
 "flag": "",
 "safety": "",
 "eta": "",
-"hold": true,
-"opt": false
+"hold": false,
+"opt": false,
+"cancel": "Replaced Jan 1, 2027: an outside shop makes the whole pipe to size (SH-131, job R37). The 10 in pipe we have is not used for the box."
 },
 {
 "id": "R08",
@@ -927,9 +925,9 @@
 "R08"
 ],
 "steps": [
-"All 16 struts were measured on Dec 31 (Google Sheet 'Strut Lengths (measured)', Drive, Mechanical folder). Still to do: the 8 frame tubes, and four struts again after filing their burrs: bulkhead struts B4 and B1, thrust box struts 6 and 7.",
+"All 16 struts were measured on Dec 31 (Google Sheet 'Strut Lengths (measured)', Drive, Mechanical folder). Still to do: the 8 frame tubes, and two struts again after filing them square: thrust box struts 6 and 7. Also file bulkhead strut B4 square (its corners differ by 0.62 mm).",
 "Caliper each piece at all 4 corners. Write the readings on the piece. Struts go in that sheet, frame tubes in the shim record sheet (Frame shim and tack procedure doc).",
-"The longest of each set sets the gap. Write the longest bulkhead strut length big: the box sleeve is cut to match it (R26). Provisional: 4.710 in (119.63 mm, strut B4)."
+"The longest thrust box strut sets the thrust box gap. In the bulkhead box the shop-made pipe sets it (4.720 in, R37), so every bulkhead strut must be shorter than that. The longest reads 4.710 in (119.63 mm, strut B4)."
 ],
 "check": "",
 "parts": "",
@@ -1055,11 +1053,11 @@
 "S05"
 ],
 "steps": [
-"15 pieces from the FedEx box: FR x1, FS x3, BX-A x6, BX-T1 x1, BX-T2 x1, RC2 x1, RC x1, BR x1. The 7 RS rings come later in a UPS box and are checked in R27. Paint-marker the code on each.",
-"BX-T1: grind a 3/16 in x 45 deg corner off ONE outer edge, all the way round, and mark that face REAR. It has to clear the weld inside the sleeve.",
+"15 pieces from the FedEx box: FR x1, FS x3, BX-A x6 (spare since Jan 1, not used), BX-T1 x1, BX-T2 x1, RC2 x1, RC x1, BR x1. The 7 RS rings come later in a UPS box and are checked in R27. Paint-marker the code on each.",
+"BX-T1: grind a 3/16 in x 45 deg corner off ONE outer edge, all the way round, and mark that face REAR. It has to clear the weld inside the bulkhead pipe.",
 "They arrive deburred: check both faces and the bores, and file off only what is left. Do not enlarge the 250.15 mm bores: they are the bearing seats. Wipe with acetone.",
-"Stack each set and caliper the height at 4 places: FS x3 (nominal 1.500 in), BX-A x6 (1.500). Write the real heights down: they set the sleeve length and the end-play shim.",
-"Try a 23228 bearing outer ring in FS and BX-A."
+"Stack each set and caliper the height at 4 places: FS x3 (nominal 1.500 in). Write the real height down: it sets the end-play shim.",
+"Try a 23228 bearing outer ring in FS."
 ],
 "check": "The bearing outer ring slides into every seat ring by hand. A ring that is tight gets its laser burr filed, nothing more.",
 "parts": "",
@@ -1109,9 +1107,11 @@
 "R29",
 "C01",
 "S05",
-"S09"
+"S09",
+"R38"
 ],
 "steps": [
+"On hold until Sam picks the rings (R38).",
 "The RS rings come in a UPS box (C01). Paint-marker them, caliper the 7-ring stack height at 4 places (nominal 3.500 in) and try a 23228 outer ring in each.",
 "Stack the 7 RS rings with the notches lined up and number them 1 to 7. Ring 1 goes against the rear plate.",
 "Seam 1 (between rings 1 and 2): grind a 30 deg bevel 1/4 in deep on both outside edges. Beside the bolt hole nearest the notch, which is only 0.246 in from the edge, go 3/16 in deep instead so the bevel does not cut into it. Seams 2 to 6: the same bevel, 3/16 in deep all round. Two bevels together make a V. No bevel in the pipe notch, and none on the bottom edge of ring 1 or the top edge of ring 7.",
@@ -1340,9 +1340,9 @@
 ],
 "steps": [
 "Flap disc (60-80 grit) to bright metal 1 in back from every weld line, both sides. Mill scale, laser oxide, paint and oil all cause porosity.",
-"SH-103 and SH-112: 8 strut footprints, 16 rib lines, a 1 in band around the sleeve and seat-ring position, the SH-112 bore edge (for BX-T2), and around each stub hole.",
+"SH-103 and SH-112: 8 strut footprints, 16 rib lines, a 1 in band around the bulkhead pipe position (10.75 in outside), the SH-112 bore edge (for BX-T2), and around each stub hole.",
 "SH-116 ribs x16: the 3 edges that get welded (laser oxide on the edges must come off).",
-"Ribs: cut a 3/8 in x 45 deg corner off the inner REAR corner of each one, so it clears the sleeve weld (B25). Mark that end REAR.",
+"Ribs: cut a 3/8 in x 45 deg corner off the inner REAR corner of each one, so it clears the pipe weld (B25). Mark that end REAR.",
 "Caliper the height of one rib, plate edge to plate edge, and write it down. The drawing says 4.567 in. It decides the weld size at the front plate (B15)."
 ],
 "check": "",
@@ -1367,20 +1367,17 @@
 "R09",
 "R29"
 ],
-"steps": [
-"Length = longest bulkhead strut (R09) minus the measured height of the 6 BX-A rings (R29). Provisional: 4.710 - 1.500 = 3.210 in. Don't cut until struts B4 and B1 are filed and measured again and the 6 rings are measured as a clamped stack.",
-"Mark the cut with a pipe wrap or a band clamp as a guide. Band saw it just long, then flap-disc down to the line. The pipe is 5 in long, so there is one spare try if the first cut is near one end.",
-"Check it on the flat table, with the BX-A rings stacked on it, against the longest strut."
-],
-"check": "Sleeve plus the 6 BX-A rings within 0.010 in of the longest strut at 4 places. The rest is shimmed (B03).",
+"steps": [],
+"check": "",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "The 0.010 in target is a suggestion. The drawings say 3.150 in, but the real struts came about 0.06 in long, so don't use the drawing length.",
+"flag": "",
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Replaced Jan 1, 2027: an outside shop makes the whole pipe to size (SH-131, job R37). Don't cut the 10 in pipe."
 },
 {
 "id": "R21",
@@ -1393,20 +1390,91 @@
 "R26",
 "S05"
 ],
-"steps": [
-"Sleeve, REAR end: grind a 45 deg bevel from the OUTSIDE through the wall, leaving about 1/16 in of flat at the inside edge. Mark it REAR. The length must not change.",
-"Grind the sleeve bright 1 in back from each end, and 1 in up the inside at the rear end.",
-"The 6 BX-A rings and the sleeve's front end: grind a small bevel on the outside edges so each seam makes a V 1/8 in deep.",
-"Keep grit and spatter off the BX-A bores."
-],
-"check": "Sleeve length still right at 4 places; it stands square on the flat table.",
+"steps": [],
+"check": "",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "The 1/16 in flat is a shop suggestion, not from the stress check.",
+"flag": "",
 "safety": "",
 "eta": "",
 "hold": false,
+"opt": false,
+"cancel": "Replaced Jan 1, 2027: an outside shop makes the whole pipe to size (SH-131, job R37). It comes already bevelled, and the 6 thin BX-A rings are not used."
+},
+{
+"id": "R37",
+"ph": "R",
+"lane": "X",
+"t": "Bulkhead pipe SH-131 made by an outside shop and delivered",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"One steel pipe that replaces the lab-cut 10 in pipe and the 6 thin BX-A rings. It sits between the two bulkhead plates, holds the front bearing and sets the distance between the plates.",
+"Sizes on the drawing: 10.750 in outside (+0.005/-0.015), 4.720 in long (+/-0.005). The front 1.520 in is bored to 9.855 in (+/-0.002) for the bearing, the rest to 9.750 in. The rear end has a 45 deg bevel.",
+"The shop supplies weldable steel with a mill certificate and writes the measured bore and length on the packing slip.",
+"Quotes were asked from 3 shops on Jan 1, with replies due Wed Jan 6. Nothing is ordered yet."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Jan 21 is an assumed date: ordered Thu Jan 7, then 2 weeks. No shop has given a price or a delivery time yet. Each week more or less moves the box by about a week.",
+"safety": "",
+"eta": "2027-01-21",
+"hold": false,
+"opt": false
+},
+{
+"id": "R38",
+"ph": "R",
+"lane": "X",
+"t": "Sam picks the bearing rings: one-piece from the shop, or our laser-cut rings",
+"hrs": 1.0,
+"ppl": 1,
+"dep": [],
+"steps": [
+"The shops also quote two optional rings: SH-132 (one 3.500 in thick rear ring instead of the 7 RS rings, with the 8 bolt holes already tapped) and SH-133 (one 1.500 in front ring instead of the 3 FS rings).",
+"Until Sam picks, do NOT bevel, clamp or weld the 7 rear rings.",
+"Laser-cut rings picked: R27, B27, B28 and B29 go ahead as written.",
+"One-piece rear ring picked: R27 (except the seal part holes), B27, B28 and the drilling in B29 are not needed."
+],
+"check": "",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Jan 7 is an assumed date: the day after the quotes are due.",
+"safety": "",
+"eta": "2027-01-07",
+"hold": false,
+"opt": false
+},
+{
+"id": "R39",
+"ph": "R",
+"lane": "H",
+"t": "Check the shop-made pipe SH-131",
+"hrs": 0.5,
+"ppl": 1,
+"dep": [
+"R37",
+"S06"
+],
+"steps": [
+"Compare the packing slip with the drawing: bore 9.853 to 9.857 in, length 4.715 to 4.725 in. Keep the mill certificate.",
+"Caliper the length at 4 places and write the biggest and smallest on the pipe.",
+"Slide a clean 23228 outer ring into the front bore. It should drop in by hand with a little play: the bore is made slightly big because welding shrinks it.",
+"Wipe it clean. Keep grit and spatter off the bore."
+],
+"check": "Longer than the longest bulkhead strut (4.710 in on Dec 31) at all 4 places. Bearing ring goes in by hand.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "If a strut is longer than the pipe, file that strut down. Do not shim the pipe.",
+"safety": "",
+"eta": "",
+"hold": true,
 "opt": false
 },
 {
@@ -1620,18 +1688,17 @@
 "ppl": 1,
 "dep": [],
 "steps": [
-"Steel ring, 8.75 in inside x 9.25 in outside, cold rolled sheet. Provisional thickness 0.135 in (not the 0.074 in quoted before). It sits between BX-T1 and the rear plate so the thrust goes straight into the plate.",
-"Before ordering, file struts B4 and B1 and measure both again. B1 read 119.57 mm, right at the limit. If the longest of all 8 is still 4.707 in (119.56 mm) or more, order 0.135 in. If it is shorter, order 0.119 in.",
-"Why: the ring must be thinner than the longest strut minus 4.567 in. That is 0.143 in with today's readings.",
-"Caliper the ring when it arrives. Steel shim stock (BOM-240) makes up the rest."
+"Steel ring, 8.75 in inside x 9.25 in outside, cold rolled sheet, 0.135 in thick. It sits between BX-T1 and the rear plate so the thrust goes straight into the plate.",
+"The order is on hold until Sam orders the shop-made pipe (R37), because the pipe sets the space: 4.720 - 4.567 = 0.153 in. That is the 0.135 in ring plus about 0.018 in of steel shim stock (BOM-240).",
+"Caliper the ring when it arrives."
 ],
 "check": "",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Not bought yet. Jan 11 is an assumed date: ordered Jan 4, then about a week from SendCutSend.",
+"flag": "Not bought, order on hold. Jan 14 is an assumed date: ordered Jan 7, then about a week.",
 "safety": "",
-"eta": "2027-01-11",
+"eta": "2027-01-14",
 "hold": false,
 "opt": false
 },
@@ -1646,8 +1713,8 @@
 "steps": [
 "Approved by Sam Dec 21, 2026. Numbers: Google Doc 'Bulkhead box welds and thrust plug check (B21)' in the Drive.",
 "Plug to rear plate: 3/16 in deep groove, both faces, plug flush (B22, B23).",
-"Sleeve to rear plate: full penetration + 1/4 in fillet outside + 3/16 in inside, on the bench (B24, B25).",
-"BX-A seams: 1/8 in groove, ground flush (B26). BX-A to the front plate: 1/4 in fillet on the outside (B15).",
+"Bulkhead pipe (then called the sleeve) to rear plate: full penetration + 1/4 in fillet outside + 3/16 in inside, on the bench (B24, B25).",
+"The BX-A seams (B26) are gone since Jan 1: the shop-made pipe is one piece. Pipe to the front plate: 1/4 in fillet on the outside (B15).",
 "A shim ring under BX-T1 carries the thrust into the rear plate (R30, A20)."
 ],
 "check": "",
@@ -1724,20 +1791,20 @@
 "id": "B24",
 "ph": "B",
 "lane": "H",
-"t": "Fit the sleeve on the rear plate (on the bench)",
+"t": "Fit the bulkhead pipe on the rear plate (on the bench)",
 "hrs": 0.7,
 "ppl": 2,
 "dep": [
 "B23",
 "F03",
-"R21",
+"R39",
 "R22"
 ],
 "steps": [
 "SH-112 flat on F1, REAR face down, clocked to the table lines and clamped so it stays flat.",
-"Stand the sleeve on it, bevelled REAR end down, centred on the bore. No struts and no ribs yet: the weld has to be reached from outside and inside."
+"Stand the shop-made pipe SH-131 on it, bevelled REAR end down, bearing bore up, centred on the plate bore. No struts and no ribs yet: the weld has to be reached from outside and inside."
 ],
-"check": "Sleeve concentric with the plate bore within 1/32 in and square to the plate.",
+"check": "Pipe concentric with the plate bore within 1/32 in and square to the plate.",
 "parts": "",
 "tools": "",
 "weld": [],
@@ -1751,7 +1818,7 @@
 "id": "B25",
 "ph": "B",
 "lane": "W",
-"t": "Weld the sleeve to the rear plate, outside and inside",
+"t": "Weld the bulkhead pipe to the rear plate, outside and inside",
 "hrs": 2.5,
 "ppl": 1,
 "dep": [
@@ -1759,18 +1826,18 @@
 "S25"
 ],
 "steps": [
-"Preheat the joint to 200 F (temp stick) before every pass: this pipe has no mill cert.",
+"Preheat the joint to 200 F (temp stick) before every pass.",
 "4 tacks at 12, 6, 3, 9 o'clock.",
 "Fill the outside bevel in several passes, in opposite quarters (12-3, 6-9, 3-6, 9-12), then add a 1/4 in fillet on top.",
 "From inside, grind the root until only clean, solid weld shows, then weld a 3/16 in fillet all round inside. Do not make it bigger: the disc BX-T1 has to clear it.",
 "Let the joint cool to hand-warm before the next weld in the sequence."
 ],
-"check": "BX-T1 on shims as thick as the shim ring (R30) drops in without touching the inside weld. Inside weld toe stays outside a 9.35 in circle (the shim ring is 9.25 in). Plate still flat within 1/32 in.",
+"check": "BX-T1 on shims as thick as the shim ring (R30) drops in without touching the inside weld. Inside weld toe stays outside a 9.35 in circle (the shim ring is 9.25 in). Plate still flat within 1/32 in. The bearing outer ring still goes into the front bore by hand.",
 "parts": "",
 "tools": "",
 "weld": [
 {
-"j": "Sleeve to rear plate SH-112",
+"j": "Bulkhead pipe SH-131 to rear plate SH-112",
 "s": "Full penetration from the outside bevel + 1/4 in fillet outside + 3/16 in fillet inside, 200 F preheat",
 "n": "1 ring weld in 4 quarters, both sides"
 }
@@ -1791,28 +1858,17 @@
 "dep": [
 "B25"
 ],
-"steps": [
-"Stack the 6 BX-A rings on the sleeve. Disc A (F3) keeps the bores in line with the plate bore. Clamp the stack down.",
-"4 tacks per seam, then take disc A out (it is wood and would burn). Weld each seam all round in short, opposite runs. Preheat the sleeve seam to 200 F.",
-"Grind every seam flush so the ribs sit flat.",
-"Let the joint cool to hand-warm before the next weld in the sequence. Try disc A after each seam.",
-"Welding shrinks the bore a few thousandths. If the bearing ring gets tight, dress the bore with a flap wheel a little at a time, trying the bearing often."
-],
-"check": "Disc A and a clean 23228 outer ring still slide into the bore by hand.",
+"steps": [],
+"check": "",
 "parts": "",
 "tools": "",
-"weld": [
-{
-"j": "BX-A ring seams and BX-A to sleeve (OD side)",
-"s": "Groove weld 1/8 in deep, all round, ground flush",
-"n": "6 seams"
-}
-],
+"weld": [],
 "flag": "",
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Replaced Jan 1, 2027: an outside shop makes the whole pipe to size (SH-131, job R37). The bearing bore is part of it, so there are no rings to stack or weld."
 },
 {
 "id": "B01",
@@ -1822,16 +1878,16 @@
 "hrs": 1,
 "ppl": 2,
 "dep": [
-"B26",
+"B25",
 "R12",
 "R17",
 "R09"
 ],
 "steps": [
-"SH-112 with the sleeve and rings welded on, flat on F1, REAR face down, clocked to the table lines.",
+"SH-112 with the bulkhead pipe welded on, flat on F1, REAR face down, clocked to the table lines.",
 "Stand the 8 struts B1-B8 on their footprints, numbered end up as marked."
 ],
-"check": "Seat stack height against the longest strut at 4 places, written down.",
+"check": "No strut stands higher than the pipe. Straightedge across the pipe, over each strut.",
 "parts": "",
 "tools": "",
 "weld": [],
@@ -1852,9 +1908,9 @@
 "B01"
 ],
 "steps": [
-"Lower SH-103 (FRONT face up) onto the struts and the BX-A stack.",
+"Lower SH-103 (FRONT face up) onto the bulkhead pipe. The pipe carries it; the struts are a little shorter.",
 "Clock it to SH-112: slide the breather stub and the outtake stub through both plates as alignment pins.",
-"Push disc A through the front plate bore into BX-A so the front seat lines up.",
+"Push disc A through the front plate bore into the pipe so the front seat lines up.",
 "Clamp with F2 at 4 places, light pressure."
 ],
 "check": "Plate gap measured at 8 places is within 0.005 in of each other.",
@@ -1871,7 +1927,7 @@
 "id": "B03",
 "ph": "B",
 "lane": "H",
-"t": "Shim every strut and the seat stack to bear",
+"t": "Shim every strut to the bulkhead pipe",
 "hrs": 1.5,
 "ppl": 2,
 "dep": [
@@ -1879,7 +1935,8 @@
 "S06"
 ],
 "steps": [
-"Feeler each strut top at all 4 sides and the BX-A stack at 4 places. Record the biggest blade that enters on the record sheet.",
+"First check the plate sits down on the pipe all round. The pipe sets the gap, so the pipe is never shimmed.",
+"Feeler each strut top at all 4 sides. Every strut needs a shim: about 0.010 in on the longest, more on the others. Record it on the record sheet.",
 "Stack full 2 x 2 in steel shims to that reading and slide them in. No strips or part pads.",
 "Re-check: a 0.002 in blade must not enter at any strut."
 ],
@@ -1904,7 +1961,7 @@
 "B03"
 ],
 "steps": [
-"With the welder's gun (no arc), try to reach every joint inside the 4.7 in slot between the plates: rib to sleeve and BX-A, rib to plate, BX-A to front plate and the inner face of each strut.",
+"With the welder's gun (no arc), try to reach every joint inside the 4.7 in slot between the plates: rib to pipe, rib to plate, pipe to front plate and the inner face of each strut.",
 "Note which joints can't be reached with the box rear-down. Those are done after the box is flipped (B14). If a joint can't be reached in either position, STOP and tell Sam."
 ],
 "check": "",
@@ -1921,7 +1978,7 @@
 "id": "B05",
 "ph": "B",
 "lane": "W",
-"t": "Tack the struts and the front seat ring",
+"t": "Tack the struts and the bulkhead pipe",
 "hrs": 1,
 "ppl": 1,
 "dep": [
@@ -1931,7 +1988,7 @@
 "steps": [
 "Tacks: 3/4 to 1 in long, same wire and settings as the final weld, ground at the ends (feather) so the final pass blends over them.",
 "Struts: 2 tacks per end on opposite flats, top and bottom, in opposite pairs 1-5, 3-7, 2-6, 4-8.",
-"BX-A: 4 tacks at the front plate, between the rib lines."
+"Bulkhead pipe: 4 tacks at the front plate, between the rib lines."
 ],
 "check": "",
 "parts": "",
@@ -1943,7 +2000,7 @@
 "n": "32 tacks"
 },
 {
-"j": "BX-A to SH-103",
+"j": "Bulkhead pipe to SH-103",
 "s": "Tacks only",
 "n": "4 tacks"
 }
@@ -1966,7 +2023,7 @@
 ],
 "steps": [
 "Feeler all 8 struts again. If any gap opened past 0.002 in: break that tack, re-shim, re-tack.",
-"Slide disc A or a clean 23228 outer ring into the BX-A bore. Take the bearing out again before any welding."
+"Slide disc A or a clean 23228 outer ring into the pipe's front bore. Take the bearing out again before any welding."
 ],
 "check": "0.002 in blade does not enter anywhere. The seat bore still takes the bearing by hand.",
 "parts": "",
@@ -1989,9 +2046,9 @@
 "B06"
 ],
 "steps": [
-"Slide the ribs in as pairs on each tube line, on the scribed lines, from the sleeve and BX-A OD to the strut. The trimmed corner goes to the REAR plate, over the sleeve weld.",
-"Push each rib tight against the REAR plate; any gap goes at the front. Expect about 0.14 in there, because the struts came long. Measure it at 3 or 4 ribs and write it down for B15.",
-"Check each rib touches the sleeve and both plates; a gap over 1/16 in gets the gap added to the fillet leg."
+"Slide the ribs in as pairs on each tube line, on the scribed lines, from the pipe to the strut. The trimmed corner goes to the REAR plate, over the pipe weld.",
+"Push each rib tight against the REAR plate; any gap goes at the front. Expect about 0.15 in there, because the pipe is 4.720 in long and the ribs are 4.567 in. Measure it at 3 or 4 ribs and write it down for B15.",
+"Check each rib touches the pipe and the rear plate; a gap over 1/16 in gets the gap added to the fillet leg."
 ],
 "check": "",
 "parts": "",
@@ -2015,14 +2072,14 @@
 ],
 "steps": [
 "Tacks: 3/4 to 1 in long, same wire and settings as the final weld, ground at the ends (feather) so the final pass blends over them.",
-"2 tacks per rib: one at the sleeve, one at a plate. Work in opposite pairs of lines."
+"2 tacks per rib: one at the pipe, one at a plate. Work in opposite pairs of lines."
 ],
 "check": "",
 "parts": "",
 "tools": "",
 "weld": [
 {
-"j": "Ribs SH-116 to sleeve and plates",
+"j": "Ribs SH-116 to bulkhead pipe and plates",
 "s": "Tacks only",
 "n": "32 tacks"
 }
@@ -2037,15 +2094,15 @@
 "id": "B09",
 "ph": "B",
 "lane": "W",
-"t": "Weld ribs on lines 1 and 5: rib to sleeve and seat rings",
+"t": "Weld ribs on lines 1 and 5: rib to bulkhead pipe",
 "hrs": 1.2,
 "ppl": 1,
 "dep": [
 "B08"
 ],
 "steps": [
-"Sleeve area preheated to 200 F before each weld (temp stick).",
-"Weld each rib to the sleeve and the BX-A rings on both sides, full depth (4.57 in, vertical-up in the slot). Start at the rear plate end.",
+"Pipe area preheated to 200 F before each weld (temp stick).",
+"Weld each rib to the pipe on both sides, full depth (4.57 in, vertical-up in the slot). Start at the rear plate end.",
 "Let the joint cool to hand-warm before the next weld in the sequence.",
 "Check the plate gap at 4 places after this step. If it closed more than 0.005 in anywhere, tell Sam before going on."
 ],
@@ -2054,7 +2111,7 @@
 "tools": "",
 "weld": [
 {
-"j": "Ribs on lines 1 and 5 (4 ribs) to sleeve and BX-A",
+"j": "Ribs on lines 1 and 5 (4 ribs) to bulkhead pipe",
 "s": "1/4 in fillet, both sides, full depth",
 "n": "8 welds x 4.57 in"
 }
@@ -2069,15 +2126,15 @@
 "id": "B10",
 "ph": "B",
 "lane": "W",
-"t": "Weld ribs on lines 3 and 7: rib to sleeve and seat rings",
+"t": "Weld ribs on lines 3 and 7: rib to bulkhead pipe",
 "hrs": 1.2,
 "ppl": 1,
 "dep": [
 "B09"
 ],
 "steps": [
-"Sleeve area preheated to 200 F before each weld (temp stick).",
-"Weld each rib to the sleeve and the BX-A rings on both sides, full depth (4.57 in, vertical-up in the slot). Start at the rear plate end.",
+"Pipe area preheated to 200 F before each weld (temp stick).",
+"Weld each rib to the pipe on both sides, full depth (4.57 in, vertical-up in the slot). Start at the rear plate end.",
 "Let the joint cool to hand-warm before the next weld in the sequence.",
 "Check the plate gap at 4 places after this step. If it closed more than 0.005 in anywhere, tell Sam before going on."
 ],
@@ -2086,7 +2143,7 @@
 "tools": "",
 "weld": [
 {
-"j": "Ribs on lines 3 and 7 (4 ribs) to sleeve and BX-A",
+"j": "Ribs on lines 3 and 7 (4 ribs) to bulkhead pipe",
 "s": "1/4 in fillet, both sides, full depth",
 "n": "8 welds x 4.57 in"
 }
@@ -2101,15 +2158,15 @@
 "id": "B11",
 "ph": "B",
 "lane": "W",
-"t": "Weld ribs on lines 2 and 6: rib to sleeve and seat rings",
+"t": "Weld ribs on lines 2 and 6: rib to bulkhead pipe",
 "hrs": 1.2,
 "ppl": 1,
 "dep": [
 "B10"
 ],
 "steps": [
-"Sleeve area preheated to 200 F before each weld (temp stick).",
-"Weld each rib to the sleeve and the BX-A rings on both sides, full depth (4.57 in, vertical-up in the slot). Start at the rear plate end.",
+"Pipe area preheated to 200 F before each weld (temp stick).",
+"Weld each rib to the pipe on both sides, full depth (4.57 in, vertical-up in the slot). Start at the rear plate end.",
 "Let the joint cool to hand-warm before the next weld in the sequence.",
 "Check the plate gap at 4 places after this step. If it closed more than 0.005 in anywhere, tell Sam before going on."
 ],
@@ -2118,7 +2175,7 @@
 "tools": "",
 "weld": [
 {
-"j": "Ribs on lines 2 and 6 (4 ribs) to sleeve and BX-A",
+"j": "Ribs on lines 2 and 6 (4 ribs) to bulkhead pipe",
 "s": "1/4 in fillet, both sides, full depth",
 "n": "8 welds x 4.57 in"
 }
@@ -2133,15 +2190,15 @@
 "id": "B12",
 "ph": "B",
 "lane": "W",
-"t": "Weld ribs on lines 4 and 8: rib to sleeve and seat rings",
+"t": "Weld ribs on lines 4 and 8: rib to bulkhead pipe",
 "hrs": 1.2,
 "ppl": 1,
 "dep": [
 "B11"
 ],
 "steps": [
-"Sleeve area preheated to 200 F before each weld (temp stick).",
-"Weld each rib to the sleeve and the BX-A rings on both sides, full depth (4.57 in, vertical-up in the slot). Start at the rear plate end.",
+"Pipe area preheated to 200 F before each weld (temp stick).",
+"Weld each rib to the pipe on both sides, full depth (4.57 in, vertical-up in the slot). Start at the rear plate end.",
 "Let the joint cool to hand-warm before the next weld in the sequence.",
 "Check the plate gap at 4 places after this step. If it closed more than 0.005 in anywhere, tell Sam before going on."
 ],
@@ -2150,7 +2207,7 @@
 "tools": "",
 "weld": [
 {
-"j": "Ribs on lines 4 and 8 (4 ribs) to sleeve and BX-A",
+"j": "Ribs on lines 4 and 8 (4 ribs) to bulkhead pipe",
 "s": "1/4 in fillet, both sides, full depth",
 "n": "8 welds x 4.57 in"
 }
@@ -2234,8 +2291,8 @@
 ],
 "steps": [
 "Same order at the FRONT plate, in opposite pairs of lines:",
-"1) Ribs to SH-103, both sides, full 2.33 in. Weld leg = 1/4 in + the gap measured in B07: about 0.39 in with the expected 0.14 in gap. Two or more passes, brushed clean between them. If any gap is over 3/16 in, STOP and tell Sam.",
-"2) Front BX-A ring to SH-103, 1/4 in on the outside, between the ribs, 4 quarters. The 12 front bolt holes come through right beside this ring: stop the weld 3/16 in each side of every hole so no thread gets welded.",
+"1) Ribs to SH-103, both sides, full 2.33 in. Weld leg = 1/4 in + the gap measured in B07: about 0.40 in with the expected 0.15 in gap. Two or more passes, brushed clean between them. If any gap is over 3/16 in, STOP and tell Sam.",
+"2) Front end of the bulkhead pipe to SH-103, 1/4 in on the outside, between the ribs, 4 quarters. The 12 front bolt holes come through right beside this pipe: stop the weld 3/16 in each side of every hole so no thread gets welded.",
 "3) Struts to SH-103, 3/16 in all round.",
 "Also finish any rear-plate joints that could not be reached in B13 (flip back if needed).",
 "Let the joint cool to hand-warm before the next weld in the sequence. Check the gap at 8 places after each pair."
@@ -2246,11 +2303,11 @@
 "weld": [
 {
 "j": "16 ribs to front plate SH-103",
-"s": "Fillet, 1/4 in + the gap: about 0.39 in (provisional), both sides, full length (2.33 in)",
+"s": "Fillet, 1/4 in + the gap: about 0.40 in (provisional until B07 is measured), both sides, full length (2.33 in)",
 "n": "32 welds"
 },
 {
-"j": "BX-A front ring to front plate SH-103",
+"j": "Bulkhead pipe to front plate SH-103",
 "s": "1/4 in fillet, outside, between the ribs, stopping 3/16 in each side of the 12 bolt holes",
 "n": "1 ring weld in 4 quarters"
 },
@@ -2275,9 +2332,11 @@
 "ppl": 2,
 "dep": [
 "R27",
-"R36"
+"R36",
+"R38"
 ],
 "steps": [
+"Only for the laser-cut rings (R38).",
 "Work on the flat table, not on the box. All 7 rings must be here. Ring 1 at the bottom, notches and holes lined up.",
 "Line up the bores: slide a clean 23228 bearing or disc A (F3) through all 7 and tap the rings with a rubber mallet until it slides freely.",
 "Clamp hard with 4 or more C-clamps, or 3/8 threaded rod and nuts through the bolt holes.",
@@ -2305,6 +2364,7 @@
 "S25"
 ],
 "steps": [
+"Only for the laser-cut rings (R38).",
 "Tack every seam at 4 places, then weld in short runs on opposite sides. Weld from notch edge to notch edge, not inside the pipe notch.",
 "Seam 1: fill the 1/4 in V. Seams 2 and 3: fill the 3/16 in V. All of the way round.",
 "Seams 4, 5 and 6: fill the 3/16 in V in 8 stitches, each 2 in long, evenly spaced. Two of them end at the notch edges.",
@@ -2518,9 +2578,9 @@
 "R30"
 ],
 "steps": [
-"No boring any more: the box has to work as welded. Slide a clean 23228 outer ring through the front plate and into BX-A. File any high spot.",
-"Drop the shim ring and BX-T1 (REAR face down) through the sleeve: BX-T1 must sit flat on the ring and touch neither the plug nor the inside weld.",
-"Shim ring pack = measured plate gap minus 4.567 in. Write it down for A02.",
+"No boring any more: the box has to work as welded. Slide a clean 23228 outer ring through the front plate and into the pipe's front bore. Welding shrinks the bore a few thousandths: if it is tight, dress the high spots with a flap wheel, a little at a time. If it is a little loose, that is fine: Loctite 660 fills it (A09).",
+"Drop the shim ring and BX-T1 (REAR face down) through the pipe: BX-T1 must sit flat on the ring and touch neither the plug nor the inside weld.",
+"Shim ring pack = measured plate gap minus 4.567 in, about 0.153 in (0.135 ring + 0.018 stock). Write it down for A02.",
 "Try FS x3 on the front with 2 bolts. Slide the bearing outer ring into the welded rear seat, and try RC2 and RC on it with 2 screws.",
 "Plate parallelism: gap at 8 places. Front face flatness with the straightedge in 4 directions. Record it, photograph the box and every weld group.",
 "Wipe the seats with light oil and cover them."
@@ -3163,7 +3223,7 @@
 "dep": [],
 "steps": [
 "FedEx 387257107583, delivered Dec 23, 2:08 PM.",
-"In the box (matched by size on the SendCutSend tracker): BX-A x6, FS x3, BX-T1, BX-T2, BR, FR, RC, RC2. The 7 RS rear seat rings are NOT in it: they come with C01."
+"In the box (matched by size on the SendCutSend tracker): BX-A x6 (spare since Jan 1), FS x3, BX-T1, BX-T2, BR, FR, RC, RC2. The 7 RS rear seat rings are NOT in it: they come with C01."
 ],
 "check": "",
 "parts": "",
@@ -4572,7 +4632,7 @@
 ],
 "steps": [
 "Box and frame standing with the front up. Everything goes in from the FRONT.",
-"Shim ring and its shim stock through the sleeve, flat on the REAR PLATE around the plug, centred. Then BX-T1 on it, ground corner to the rear.",
+"Shim ring and its shim stock through the bulkhead pipe, flat on the REAR PLATE around the plug, centred. Then BX-T1 on it, ground corner to the rear.",
 "The 29328 outer ring (240 mm) on BX-T1, raceway facing the FRONT."
 ],
 "check": "0.0015 in feeler does not enter under BX-T1 (at the shim ring) or under the bearing ring. BX-T1 does not touch the plug.",
@@ -4625,7 +4685,7 @@
 ],
 "steps": [
 "Work grease (BOM-027) into the rollers from both sides and turn them. Keep grease off the outer ring OD where the 660 goes.",
-"Fill the space around the thrust bearing in the sleeve about one third full."
+"Fill the space around the thrust bearing in the bulkhead pipe about one third full."
 ],
 "check": "",
 "parts": "",
@@ -4650,7 +4710,7 @@
 ],
 "steps": [
 "Lift with an eye bolt in one of the rod's front M10 holes only if it is rated for the load; a soft sling round the rod is safer. The assembly is well over 150 lb.",
-"Loctite 660 in the BX-A bore. Lower slowly: the rear of the rod goes through BX-T1, BX-T2 and the rear plate, the front bearing goes into the front plate and BX-A.",
+"Loctite 660 in the front bore of the bulkhead pipe. Lower slowly: the rear of the rod goes through BX-T1, BX-T2 and the rear plate, the front bearing goes into the front plate and the pipe.",
 "The rollers of the thrust bearing seat in its outer ring by themselves."
 ],
 "check": "",
@@ -4762,7 +4822,7 @@
 "Press the 140 x 170 x 15 seal into RC with a flat plate (Loctite on its OD), lip facing the bearing. RC2 goes on first, then RC with the seal; tape the rod's edge and holes so they can't cut the lip.",
 "8 x 1/2-13 x 1-3/4 screws with hardened washers through RC and RC2 into the RS stack, criss-cross in 3 stages to about 120 ft-lb, dry threads. Tight screws help stiffen the rings next to the pipe notch."
 ],
-"check": "Shaft still turns freely. The rod sticks out behind the seal (about 0.1 in in the model, about 0.44 in with the 17 in rod and the longer struts). Must be done BEFORE the motor mount and skin.",
+"check": "Shaft still turns freely. The rod sticks out behind the seal (about 0.1 in in the model, about 0.43 in with the 17 in rod and the 4.720 in pipe). Must be done BEFORE the motor mount and skin.",
 "parts": "",
 "tools": "",
 "weld": [],

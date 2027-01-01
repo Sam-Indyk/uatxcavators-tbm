@@ -298,7 +298,7 @@ J('G07', 'CH-110@Blade', [simple('deliver', 'CH-110@Blade', label='Hardfacing wi
 J('G05', 'CH-110@Blade', [wpath([front_edge], label='Thin hardfacing passes on the chamfered edges')])
 J('G06', 'CH-110', [simple('inspect', 'CH-110', ref=['G04', 'G05'], label='No cracks; FHCS sits flush')])
 # T: thrust box
-J('T01', 'SH-118@Pin', [edges('SH-118@Pin', label='Deburr, mark the pipe side'), holes('BOLT-PIN#0,6', 'SH-117', op='annular', dia=1.3125 * IN, length=8.5, back=-3, axis=[0, 0, 1], label='Ø1-5/16 clearance, mag drill + annular cutter')], view='rear')
+J('T01', 'SH-118@Pin', [edges('SH-118@Pin', label='Deburr, mark the pipe side'), holes('BOLT-PIN#0,6', 'SH-117', op='drill', dia=1.125 * IN, length=8.5, back=-3, axis=[0, 0, 1], label='Drill 1-1/8, tap 1-1/4-7 right through')], view='rear')
 J('T16', 'BOLT-PIN#0,6', [simple('deliver', 'BOLT-PIN#0,6', label='4 heavy hex nuts, 2 bolts 1-1/4-7')])
 J('T02', 'SH-117', [fit('SH-117', None), holes('BOLT-PIN#0,6', 'SH-104', op='plug', dia=1.25 * IN, length=2.5, axis=[0, 0, -1], back=-1.5)], props=['nuts'], view='thrustin')
 J('T03', 'SH-117', [wpath(nut_paths, label='Nuts to the inside face, around the flats')], props=['nuts'], view='thrustin')
@@ -313,7 +313,7 @@ J('T11', 'SH-118@Socket PJ-101@Pipe', [simple('deliver', 'SH-118@Socket PJ-101@P
 J('T12', 'SH-118@Socket', [simple('square', 'SH-118@Socket', label='Ends square within 1/32 in'), grind('SH-118@Socket', 'SH-117 SH-118@Pin', label='Grind OD and pin-block spots')])
 J('T13', TBOX + ' ' + SOCK, [simple('flip', TBOX, label='Flip: SH-117 rear face up'), fit('SH-118', [0, 0, 25]), holes('BOLT-PIN#0,6', 'SH-104', op='plug', dia=1.25 * IN, length=6, axis=[0, 0, -1], back=-6)], view='rear')
 J('T14', SOCK + ' SH-117', [weld('SH-118@Socket', 'SH-117', label='Ring OD to SH-117 all round'), weld('SH-118@Pin', 'SH-118@Socket SH-117', label='Pin blocks to the bore and plate')], view='rear')
-J('T15', TBOX + ' ' + SOCK, [simple('inspect', TBOX + ' ' + SOCK, ref=['T03', 'T08', 'T10', 'T14'], label='Gauge every weld; bolts run in by hand')])
+J('T15', TBOX + ' ' + SOCK, [simple('inspect', TBOX + ' ' + SOCK, ref=['T08', 'T10', 'T14'], label='Gauge every weld; bolts run in by hand')])
 # C: cutterhead
 B2 = HEAD + ' ' + SEATS + ' PJ-112'
 J('C24', SEATS.replace(' SEAT-REAR', ''), [simple('deliver', SEATS.replace(' SEAT-REAR', ''), label='SK637269 FedEx box: seat rings (no RS)')])

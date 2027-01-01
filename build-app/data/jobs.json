@@ -1516,7 +1516,7 @@
 ],
 "steps": [
 "Flap disc (60-80 grit) to bright metal 1 in back from every weld line, both sides. Mill scale, laser oxide, paint and oil all cause porosity.",
-"SH-117 and SH-104: 8 strut footprints, band lines, gusset lines, socket ring circle on SH-117 rear face, nut pads around the 2 pin holes on SH-117's inside face.",
+"SH-117 and SH-104: 8 strut footprints, band lines, gusset lines, socket ring circle and the 2 pin-block spots on SH-117's rear face.",
 "SH-114 bands x8 and SH-106 gussets x4: welded edges."
 ],
 "check": "",
@@ -2774,19 +2774,22 @@
 "id": "T01",
 "ph": "T",
 "lane": "H",
-"t": "Drill the 2 socket-ring pin blocks (clearance holes)",
+"t": "Drill and tap the 2 socket-ring pin blocks 1-1/4-7",
 "hrs": 1.5,
 "ppl": 1,
 "dep": [
 "R04",
-"S09"
+"S09",
+"P07"
 ],
 "steps": [
-"Take 2 of the 2.5 in cubes (BOM-230, already sawn). Leave them full size: no 1/4 in to grind off (Sam, Dec 21). Deburr, grind the weld edges bright, and mark one face PIPE SIDE.",
-"Drill a clearance hole through each, about \u00d81-5/16 in (match the SH-117 pin hole: measure it first), with the mag drill and annular cutter. Hole centre 1.23 in from the PIPE SIDE face (1.27 in from the inner face), midway across the width, so that it lines up with the SH-117 pin hole once the block sits on the bore.",
-"Deburr both ends of each hole."
+"Take 2 of the 2.5 in cubes (BOM-230, the same ones as the pipes). Leave them full size. Deburr, grind the weld edges bright, and mark one face PIPE SIDE.",
+"Hole centre 1.23 in from the PIPE SIDE face (1.27 in from the inner face), midway across the width, so it lines up with the pin hole in SH-117.",
+"Drill press: pilot about 1/2 in, then 1-1/8 in right through. Keep the block clamped and square.",
+"Tap 1-1/4-7 right through. Start the tap straight in the drill press chuck, turned by hand, then finish with the long tap wrench. Cutting oil, back off every half turn.",
+"Same job as the 28 rear pipe blocks (P03): these 2 are the practice pieces."
 ],
-"check": "A 1-1/4 in bolt passes through freely.",
+"check": "A 1-1/4-7 bolt runs in by hand right through the block.",
 "parts": "",
 "tools": "",
 "weld": [],
@@ -2804,19 +2807,17 @@
 "hrs": 1.0,
 "ppl": 1,
 "dep": [],
-"steps": [
-"4 heavy hex nuts (BOM-345): US Cargo Control is sending a replacement by FedEx (USPS couldn't deliver the first box).",
-"2 bolts 1-1/4-7 to hold the nuts while they are welded: the pipe bolts (BOM-232, Zoro) are here or due Thu Dec 31. Any plain 1-1/4-7 bolt or threaded rod works."
-],
+"steps": [],
 "check": "",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Jan 5 is an assumed date: no tracking number for the nuts yet.",
+"flag": "",
 "safety": "",
 "eta": "2027-01-05",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Dropped Jan 1, 2027 (Sam): the 2 pin blocks are threaded instead (T01), so no nuts go inside the thrust box. The 4 nuts are spares."
 },
 {
 "id": "T02",
@@ -2830,10 +2831,7 @@
 "R03",
 "T16"
 ],
-"steps": [
-"Run a 1-1/4-7 bolt through each pin hole from the REAR face and thread a heavy hex nut (BOM-345, 4 bought) on the INSIDE face, snug. The bolt holds the nut square and centred.",
-"Coat the bolt threads with anti-spatter."
-],
+"steps": [],
 "check": "",
 "parts": "",
 "tools": "",
@@ -2842,7 +2840,8 @@
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Dropped Jan 1, 2027 (Sam): the 2 pin blocks are threaded instead (T01), so no nuts go inside the thrust box. They would also have hit the gussets at 3 and 9 o'clock, which sit right behind the pin holes."
 },
 {
 "id": "T03",
@@ -2855,25 +2854,17 @@
 "T02",
 "S25"
 ],
-"steps": [
-"Weld each nut to the inside face of SH-117 around its flats. Keep weld off the threads.",
-"Back the bolts out while still warm, then run them in and out again by hand."
-],
-"check": "Bolt runs in by hand through both nuts.",
+"steps": [],
+"check": "",
 "parts": "",
 "tools": "",
-"weld": [
-{
-"j": "2 heavy hex nuts 1-1/4-7 to SH-117 inside face",
-"s": "1/4 in fillet all round the nut",
-"n": "2 nuts"
-}
-],
+"weld": [],
 "flag": "",
 "safety": "",
 "eta": "",
 "hold": false,
-"opt": false
+"opt": false,
+"cancel": "Dropped Jan 1, 2027 (Sam): the 2 pin blocks are threaded instead (T01), so no nuts go inside the thrust box. "
 },
 {
 "id": "T04",
@@ -2883,7 +2874,7 @@
 "hrs": 1,
 "ppl": 2,
 "dep": [
-"T03",
+"R03",
 "R24",
 "R12",
 "R09",
@@ -2891,7 +2882,7 @@
 "F02"
 ],
 "steps": [
-"SH-117 down on F1, INSIDE face (nuts) up.",
+"SH-117 down on F1, INSIDE face up. Nothing has to be welded inside first: no nuts.",
 "Stand struts S1-S8 on their footprints, then lower SH-104 on top. Clamp lightly with F2."
 ],
 "check": "",
@@ -3025,7 +3016,7 @@
 ],
 "steps": [
 "Bands SH-114 between the struts, ends 0.083 in clear of the struts (use a 5/64 drill bit as a feeler). They are welded to the plates only, never to the struts.",
-"Gussets SH-106 from the ring-plate ID to the band face, at their CAD positions."
+"Gussets SH-106 from the ring-plate ID to the band face, at 12, 3, 6 and 9 o'clock. The ones at 3 and 9 cross the pin holes in SH-117: that is right, the bolts stop inside the blocks. Skip the weld over the hole."
 ],
 "check": "",
 "parts": "",
@@ -3134,10 +3125,10 @@
 ],
 "steps": [
 "Flip the box so SH-117's REAR face is up. Disc B (F3) centres the ring on the SH-117 bore.",
-"Set the 2 pin blocks inside the ring at 3 and 9 o'clock, PIPE SIDE face against the ring bore, flush on SH-117 over the pin holes. The full 2.5 in blocks reach 1/4 in further toward the middle than the old 2.25 in ones; the hole line stays at R 8.3125 in. Run a 1-1/4-7 bolt through block, plate and into the welded nut to line them up.",
+"Set the 2 pin blocks inside the ring at 3 and 9 o'clock, PIPE SIDE face against the ring bore, flush on SH-117 over the pin holes. The full 2.5 in blocks reach 1/4 in further toward the middle than the old 2.25 in ones; the hole line stays at R 8.3125 in. Run a 1-1/4-7 bolt right through each threaded block until its end drops into the SH-117 pin hole: that lines it up.",
 "Measure the gap between each block's flat face and the curved bore at the centre (about 0.08 in expected)."
 ],
-"check": "Ring runout to the SH-117 OD within 1/32 in. Bolts run through both blocks into the nuts.",
+"check": "Ring runout to the SH-117 OD within 1/32 in. Bolts run through both blocks by hand and reach into the pin holes.",
 "parts": "",
 "tools": "",
 "weld": [],
@@ -3159,8 +3150,8 @@
 ],
 "steps": [
 "Tack the ring at 4 places, then weld its OD to SH-117 all round. Leave the INSIDE clear: it is the pipe spigot seat.",
-"Pin blocks: weld to the ring bore (2 x 2.5 in sides + 2.5 in along the bore) and to the SH-117 face. Where the block-to-bore gap at the centre is over 1/16 in, add the gap to the leg (so about 3/8 in there).",
-"Keep the bolts in while welding so the holes stay lined up (anti-spatter on them)."
+"Pin blocks: weld to the ring bore (2 x 2.5 in sides + 2.5 in along the bore) and to the SH-117 face (both sides and the inner edge). These face welds now carry most of the bolt pull: don't skip any, and go round the corners without stopping. On the inner edge the plate sticks out only 0.30 in, so keep that one at 1/4 in. Where the block-to-bore gap at the centre is over 1/16 in, add the gap to the leg (so about 3/8 in there).",
+"Keep the bolts in while welding so the holes stay lined up (anti-spatter on them). Back them out while warm, then run them in and out again by hand."
 ],
 "check": "",
 "parts": "",
@@ -3178,11 +3169,11 @@
 },
 {
 "j": "2 pin blocks to SH-117 face",
-"s": "5/16 in fillet",
+"s": "5/16 in fillet on both sides, 1/4 in on the inner edge",
 "n": "2 blocks"
 }
 ],
-"flag": "",
+"flag": "Strength check Jan 1: at the full 50 bar pull-back (95 kN per bolt) the block welds have a factor of safety of 2.2, by hand calculation. Without the face welds it would be 0.5.",
 "safety": "",
 "eta": "",
 "hold": false,
@@ -3200,7 +3191,7 @@
 ],
 "steps": [
 "Wire-brush, fillet-gauge every weld, mark repairs.",
-"Bolts still run in by hand through both pin blocks into the nuts.",
+"A bolt still runs in by hand through both threaded pin blocks.",
 "Record the box's end faces flatness (straightedge across SH-104)."
 ],
 "check": "",

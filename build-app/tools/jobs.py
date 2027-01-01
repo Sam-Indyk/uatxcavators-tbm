@@ -198,7 +198,7 @@ job("R39","R","H","Check the shop-made pipe SH-131", hrs=0.5, ppl=1, dep=["R37",
 job("R22","R","H","Lay out the strut and rib positions on both bulkhead plates", hrs=1.5, ppl=2, dep=["R20"],
     steps=[CLOCK,"Use the breather hole (12 o'clock) and outtake hole (6 o'clock) as the clock reference on each plate.","Scribe each 2 x 2 in strut footprint centred on R 8.864 in on its tube line, and the paired rib lines either side of each tube line from R 5.43 to R 7.75 in. Centre-punch the corners.","Do the SAME layout on both plates and check the two match by laying one on the other (front faces out)."])
 job("R23","R","H","Grind weld zones on the thrust box parts", hrs=2, ppl=2, dep=["R14","S05"],
-    steps=[GRIND,"SH-117 and SH-104: 8 strut footprints, band lines, gusset lines, socket ring circle on SH-117 rear face, nut pads around the 2 pin holes on SH-117's inside face.","SH-114 bands x8 and SH-106 gussets x4: welded edges."])
+    steps=[GRIND,"SH-117 and SH-104: 8 strut footprints, band lines, gusset lines, socket ring circle and the 2 pin-block spots on SH-117's rear face.","SH-114 bands x8 and SH-106 gussets x4: welded edges."])
 job("R24","R","H","Lay out the thrust box strut, band and gusset positions", hrs=1, ppl=2, dep=["R23"],
     steps=[CLOCK,"Struts on SH-117 and SH-104 at R 8.864 on the 8 tube lines. Bands between struts with ends 0.083 in clear of the struts. Gussets from the ring-plate ID to the band face (positions from the CAD).","Pin holes on SH-117 are at 3 and 9 o'clock: they set the clock."])
 
@@ -337,20 +337,14 @@ job("G06","G","H","Inspect the wedge, clean the countersinks", hrs=0.3, ppl=1, d
     steps=["Countersinks still clean and a 1/2-13 FHCS sits flush. No cracks.","The CH-117 spacer (1/2 in, batch 2) goes under the wedge: check its holes line up."])
 
 # ---------------- T: thrust box ----------------
-job("T01","T","H","Drill the 2 socket-ring pin blocks (clearance holes)", hrs=1.5, ppl=1, dep=["R04","S09"],
-    steps=["Take 2 of the 2.5 in cubes (BOM-230, already sawn). Leave them full size: no 1/4 in to grind off (Sam, Dec 21). Deburr, grind the weld edges bright, and mark one face PIPE SIDE.","Drill a clearance hole through each, about Ø1-5/16 in (match the SH-117 pin hole: measure it first), with the mag drill and annular cutter. Hole centre 1.23 in from the PIPE SIDE face (1.27 in from the inner face), midway across the width, so that it lines up with the SH-117 pin hole once the block sits on the bore.","Deburr both ends of each hole."],
-    check="A 1-1/4 in bolt passes through freely.")
-job("T16","T","X","1-1/4-7 nuts and 2 bolts on hand (BOM-345, BOM-232)", eta="2027-01-05",
-    steps=["4 heavy hex nuts (BOM-345): US Cargo Control is sending a replacement by FedEx (USPS couldn't deliver the first box).","2 bolts 1-1/4-7 to hold the nuts while they are welded: the pipe bolts (BOM-232, Zoro) are here or due Thu Dec 31. Any plain 1-1/4-7 bolt or threaded rod works."],
-    flag="Jan 5 is an assumed date: no tracking number for the nuts yet.")
-job("T02","T","H","Fit the 2 heavy hex nuts over the SH-117 pin holes", hrs=0.5, ppl=1, dep=["R23","R03","T16"],
-    steps=["Run a 1-1/4-7 bolt through each pin hole from the REAR face and thread a heavy hex nut (BOM-345, 4 bought) on the INSIDE face, snug. The bolt holds the nut square and centred.","Coat the bolt threads with anti-spatter."])
-job("T03","T","W","Weld the 2 nuts inside SH-117 (do first: unreachable later)", hrs=0.5, dep=["T02","S25"],
-    steps=["Weld each nut to the inside face of SH-117 around its flats. Keep weld off the threads.","Back the bolts out while still warm, then run them in and out again by hand."],
-    weld=[("2 heavy hex nuts 1-1/4-7 to SH-117 inside face","1/4 in fillet all round the nut","2 nuts")],
-    check="Bolt runs in by hand through both nuts.")
-job("T04","T","H","Fit-up: SH-117, struts and SH-104 on F1", hrs=1, ppl=2, dep=["T03","R24","R12","R09","F01","F02"],
-    steps=["SH-117 down on F1, INSIDE face (nuts) up.","Stand struts S1-S8 on their footprints, then lower SH-104 on top. Clamp lightly with F2."])
+job("T01","T","H","Drill and tap the 2 socket-ring pin blocks 1-1/4-7", hrs=1.5, ppl=1, dep=["R04","S09","P07"],
+    steps=["Take 2 of the 2.5 in cubes (BOM-230, the same ones as the pipes). Leave them full size. Deburr, grind the weld edges bright, and mark one face PIPE SIDE.","Hole centre 1.23 in from the PIPE SIDE face (1.27 in from the inner face), midway across the width, so it lines up with the pin hole in SH-117.","Drill press: pilot about 1/2 in, then 1-1/8 in right through. Keep the block clamped and square.","Tap 1-1/4-7 right through. Start the tap straight in the drill press chuck, turned by hand, then finish with the long tap wrench. Cutting oil, back off every half turn.","Same job as the 28 rear pipe blocks (P03): these 2 are the practice pieces."],
+    check="A 1-1/4-7 bolt runs in by hand right through the block.")
+job("T16","T","X","1-1/4-7 nuts and 2 bolts on hand (BOM-345, BOM-232)", eta="2027-01-05", cancel="Dropped Jan 1, 2027 (Sam): the 2 pin blocks are threaded instead (T01), so no nuts go inside the thrust box. The 4 nuts are spares.")
+job("T02","T","H","Fit the 2 heavy hex nuts over the SH-117 pin holes", hrs=0.5, ppl=1, dep=["R23","R03","T16"], cancel="Dropped Jan 1, 2027 (Sam): the 2 pin blocks are threaded instead (T01), so no nuts go inside the thrust box. They would also have hit the gussets at 3 and 9 o'clock, which sit right behind the pin holes.")
+job("T03","T","W","Weld the 2 nuts inside SH-117 (do first: unreachable later)", hrs=0.5, dep=["T02","S25"], cancel="Dropped Jan 1, 2027 (Sam): the 2 pin blocks are threaded instead (T01), so no nuts go inside the thrust box. ")
+job("T04","T","H","Fit-up: SH-117, struts and SH-104 on F1", hrs=1, ppl=2, dep=["R03","R24","R12","R09","F01","F02"],
+    steps=["SH-117 down on F1, INSIDE face up. Nothing has to be welded inside first: no nuts.","Stand struts S1-S8 on their footprints, then lower SH-104 on top. Clamp lightly with F2."])
 job("T05","T","H","Shim the thrust-box struts (0.002 in)", hrs=1.5, ppl=2, dep=["T04","S06"],
     steps=["Feeler each strut top at all 4 sides, record the biggest blade that enters.","Stack full 2 x 2 in shims to that reading. Re-check: 0.002 in must not enter anywhere. These are the most gap-sensitive struts in the machine."],
     check="0.002 in blade does not enter at any strut.")
@@ -363,7 +357,7 @@ job("T08","T","W","Weld the thrust-box struts", hrs=2.5, dep=["T07"],
     steps=["Opposite pairs S1-S5, S3-S7, S2-S6, S4-S8. Both ends of each strut, all round.","Joints you can't reach at the bottom: flip the box (2 people) and do them from the other side.",COOL],
     weld=[("8 struts SH-111 to SH-104 and SH-117","3/16 in fillet, all round","16 ends x 8 in")])
 job("T09","T","H","Fit the 8 bands and 4 gussets", hrs=1, ppl=2, dep=["T08"],
-    steps=["Bands SH-114 between the struts, ends 0.083 in clear of the struts (use a 5/64 drill bit as a feeler). They are welded to the plates only, never to the struts.","Gussets SH-106 from the ring-plate ID to the band face, at their CAD positions."])
+    steps=["Bands SH-114 between the struts, ends 0.083 in clear of the struts (use a 5/64 drill bit as a feeler). They are welded to the plates only, never to the struts.","Gussets SH-106 from the ring-plate ID to the band face, at 12, 3, 6 and 9 o'clock. The ones at 3 and 9 cross the pin holes in SH-117: that is right, the bolts stop inside the blocks. Skip the weld over the hole."])
 job("T10","T","W","Weld the bands and gussets", hrs=3, dep=["T09"],
     steps=["Tack all, then weld in opposite pairs around the box. Bands to both plates along both edges. Gussets to both plates and to the band face.",COOL],
     weld=[("8 bands SH-114 to SH-104 and SH-117","3/16 in fillet (AISC minimum governs)","32 welds x 5.25 in"),
@@ -373,15 +367,16 @@ job("T11","T","X","Cierra pipe pieces delivered (BOM-031)", eta="2026-12-23",
 job("T12","T","H","Prep the socket ring", hrs=1, ppl=1, dep=["T11","S05"],
     steps=["Check the 3.00 in ring: ends square within 1/32 in (it is used as cut). Deburr.",GRIND+" OD at the plate end; inside at the 2 pin-block spots (3 and 9 o'clock)."])
 job("T13","T","H","Fit the socket ring and pin blocks on SH-117", hrs=1, ppl=2, dep=["T12","T10","T01","F03"],
-    steps=["Flip the box so SH-117's REAR face is up. Disc B (F3) centres the ring on the SH-117 bore.","Set the 2 pin blocks inside the ring at 3 and 9 o'clock, PIPE SIDE face against the ring bore, flush on SH-117 over the pin holes. The full 2.5 in blocks reach 1/4 in further toward the middle than the old 2.25 in ones; the hole line stays at R 8.3125 in. Run a 1-1/4-7 bolt through block, plate and into the welded nut to line them up.","Measure the gap between each block's flat face and the curved bore at the centre (about 0.08 in expected)."],
-    check="Ring runout to the SH-117 OD within 1/32 in. Bolts run through both blocks into the nuts.")
+    steps=["Flip the box so SH-117's REAR face is up. Disc B (F3) centres the ring on the SH-117 bore.","Set the 2 pin blocks inside the ring at 3 and 9 o'clock, PIPE SIDE face against the ring bore, flush on SH-117 over the pin holes. The full 2.5 in blocks reach 1/4 in further toward the middle than the old 2.25 in ones; the hole line stays at R 8.3125 in. Run a 1-1/4-7 bolt right through each threaded block until its end drops into the SH-117 pin hole: that lines it up.","Measure the gap between each block's flat face and the curved bore at the centre (about 0.08 in expected)."],
+    check="Ring runout to the SH-117 OD within 1/32 in. Bolts run through both blocks by hand and reach into the pin holes.")
 job("T14","T","W","Weld the socket ring and pin blocks", hrs=2.5, dep=["T13"],
-    steps=["Tack the ring at 4 places, then weld its OD to SH-117 all round. Leave the INSIDE clear: it is the pipe spigot seat.","Pin blocks: weld to the ring bore (2 x 2.5 in sides + 2.5 in along the bore) and to the SH-117 face. Where the block-to-bore gap at the centre is over 1/16 in, add the gap to the leg (so about 3/8 in there).","Keep the bolts in while welding so the holes stay lined up (anti-spatter on them)."],
+    steps=["Tack the ring at 4 places, then weld its OD to SH-117 all round. Leave the INSIDE clear: it is the pipe spigot seat.","Pin blocks: weld to the ring bore (2 x 2.5 in sides + 2.5 in along the bore) and to the SH-117 face (both sides and the inner edge). These face welds now carry most of the bolt pull: don't skip any, and go round the corners without stopping. On the inner edge the plate sticks out only 0.30 in, so keep that one at 1/4 in. Where the block-to-bore gap at the centre is over 1/16 in, add the gap to the leg (so about 3/8 in there).","Keep the bolts in while welding so the holes stay lined up (anti-spatter on them). Back them out while warm, then run them in and out again by hand."],
     weld=[("Socket ring SH-118 OD to SH-117","1/4 in fillet, OD all round","1 ring weld"),
           ("2 pin blocks to the socket ring bore","5/16 in fillet (+ gap where over 1/16 in), both faces","2 blocks"),
-          ("2 pin blocks to SH-117 face","5/16 in fillet","2 blocks")])
+          ("2 pin blocks to SH-117 face","5/16 in fillet on both sides, 1/4 in on the inner edge","2 blocks")],
+    flag="Strength check Jan 1: at the full 50 bar pull-back (95 kN per bolt) the block welds have a factor of safety of 2.2, by hand calculation. Without the face welds it would be 0.5.")
 job("T15","T","H","Clean and inspect the thrust box", hrs=1, ppl=2, dep=["T14"], hold=True,
-    steps=["Wire-brush, fillet-gauge every weld, mark repairs.","Bolts still run in by hand through both pin blocks into the nuts.","Record the box's end faces flatness (straightedge across SH-104)."])
+    steps=["Wire-brush, fillet-gauge every weld, mark repairs.","A bolt still runs in by hand through both threaded pin blocks.","Record the box's end faces flatness (straightedge across SH-104)."])
 
 
 # ---------------- C: cutterhead ----------------

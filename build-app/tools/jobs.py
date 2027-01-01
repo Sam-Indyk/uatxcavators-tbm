@@ -363,12 +363,15 @@ job("T07","T","H","Re-feeler the struts after tacking", hrs=0.3, ppl=1, dep=["T0
 job("T08","T","W","Weld the thrust-box struts", hrs=2.5, dep=["T07"],
     steps=["Opposite pairs S1-S5, S3-S7, S2-S6, S4-S8. Both ends of each strut, all round.","Joints you can't reach at the bottom: flip the box (2 people) and do them from the other side.",COOL],
     weld=[("8 struts SH-111 to SH-104 and SH-117","3/16 in fillet, all round","16 ends x 8 in")])
-job("T09","T","H","Fit the 8 bands and 4 gussets", hrs=1, ppl=2, dep=["T08"],
-    steps=["Bands SH-114 between the struts, ends 0.083 in clear of the struts (use a 5/64 drill bit as a feeler). They are welded to the plates only, never to the struts.","Gussets SH-106 from the ring-plate ID to the band face, at 12, 3, 6 and 9 o'clock. The ones at 3 and 9 cross the pin holes in SH-117: that is right, the bolts stop inside the blocks. Skip the weld over the hole."])
-job("T10","T","W","Weld the bands and gussets", hrs=3, dep=["T09"],
-    steps=["Tack all, then weld in opposite pairs around the box. Bands to both plates along both edges. Gussets to both plates and to the band face.",COOL],
-    weld=[("8 bands SH-114 to SH-104 and SH-117","3/16 in fillet (AISC minimum governs)","32 welds x 5.25 in"),
-          ("4 gussets SH-106 to plates and band face","3/16 in fillet","12 welds")])
+job("T09","T","H","Fit the 8 bands and 4 gussets", hrs=1.5, ppl=2, dep=["T08"],
+    steps=["The bands (SH-114, 5.25 x 3.00 in) and gussets (SH-106, 2.28 x 3.00 in) were cut 3.00 in tall, but the plates sit about 3.145 in apart. So about 0.145 in is left over: split it evenly, about 0.07 in at each plate.","Stand each band and gusset on two 5/64 in drill bits laid flat on the lower plate. That makes the gap even top and bottom. Tack top and bottom, at least 1 in away from the bits, then pull the bits out.","Bands SH-114 between the struts, ends 0.083 in clear of the struts (a 5/64 drill bit also works as the feeler there). They are welded to the plates only, never to the struts.","Gussets SH-106 from the ring-plate ID to the band face, at 12, 3, 6 and 9 o'clock. The ones at 3 and 9 cross the pin holes in SH-117: that is right, the bolts stop inside the blocks. Skip the weld over the hole.","Measure the gap at both ends of every band with feelers and write down the biggest."],
+    check="Gap 0.06 to 0.09 in at both plates, on every band and gusset. Over 0.09 in: STOP and tell Sam, because the weld has to grow.")
+job("T10","T","W","Weld the bands and gussets", hrs=4, dep=["T09"],
+    steps=["Weld size is 5/16 in everywhere at the plates: 3/16 in for strength plus the gap, rounded up. One pass each. Watch that the arc gets into the gap and melts both the band edge and the plate.","Weld in opposite pairs around the box. Each band: both plates, inside AND outside. The inside welds are reached through the 13.5 in hole. Don't skip them: with one side only, the weld is too weak at the overload case.","Outside, the plate sticks out only 0.07 to 0.13 in past the band's ends. Taper the weld there to what fits, fill the gap, and keep it inside the plate edge so the skin sits flat.","Gussets: both sides to both plates, 5/16 in. Gusset to band face 3/16 in (no gap there).","Flip the box so each joint is welded lying flat where you can.",COOL],
+    weld=[("8 bands SH-114 to SH-104 and SH-117","5/16 in fillet, one pass, inside and outside (covers the gap of about 0.07 in)","32 welds x 5.25 in"),
+          ("4 gussets SH-106 to SH-104 and SH-117","5/16 in fillet, both sides","16 welds x 2.28 in"),
+          ("4 gussets SH-106 to the band face","3/16 in fillet, both sides","8 welds x 3 in")],
+    flag="Hand check Jan 1: factor of safety about 2.1 at the 594 kN thrust cap and 1.5 at 800 kN. With the old 3/16 in size and this gap it would drop to 1.1 and 0.8.")
 job("T11","T","X","Cierra pipe pieces delivered (BOM-031)", eta="2026-12-23",
     steps=["14 pipes at 18.00 in and 1 socket ring at 3.00 in, about 1,730 lb: forklift needed.","Delivered to the lab Wed Dec 23 (Sam). Count them and ask Cierra for the mill cert."])
 job("T12","T","H","Prep the socket ring", hrs=1, ppl=1, dep=["T11","S05"],

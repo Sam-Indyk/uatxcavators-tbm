@@ -1105,7 +1105,7 @@
 "id": "R27",
 "ph": "R",
 "lane": "H",
-"t": "Bevel the 7 rear seat rings (RS) and open the seal cap holes",
+"t": "Bevel the 7 rear seat rings (RS)",
 "hrs": 3,
 "ppl": 2,
 "dep": [
@@ -1121,7 +1121,6 @@
 "Stack the 7 RS rings with the notches lined up and number them 1 to 7. Ring 1 goes against the rear plate.",
 "Seam 1 (between rings 1 and 2): grind a 30 deg bevel 1/4 in deep on both outside edges. Beside the bolt hole nearest the notch, which is only 0.246 in from the edge, go 3/16 in deep instead so the bevel does not cut into it. Seams 2 to 6: the same bevel, 3/16 in deep all round. Two bevels together make a V. No bevel in the pipe notch, and none on the bottom edge of ring 1 or the top edge of ring 7.",
 "Do not touch the 250.15 mm bores.",
-"Seal parts RC2 and RC: drill the 8 bolt holes out from 0.406 to 17/32 in.",
 "Do NOT drill any holes in the rear plate SH-112: the rings are welded on, not bolted (Sam, Dec 21)."
 ],
 "check": "With the rings stacked, every seam shows an even V all round.",
@@ -1129,6 +1128,32 @@
 "tools": "",
 "weld": [],
 "flag": "",
+"safety": "",
+"eta": "",
+"hold": false,
+"opt": false
+},
+{
+"id": "R40",
+"ph": "R",
+"lane": "H",
+"t": "Open the 8 holes in the rear seal cap RC and lip ring RC2 to 17/32 in",
+"hrs": 0.7,
+"ppl": 1,
+"dep": [
+"R29",
+"S09"
+],
+"steps": [
+"These two rings hold the rear seal. Their 8 holes were cut at 0.406 in for the old 3/8 in screws; the 1/2-13 screws used now don't fit.",
+"Clamp RC and RC2 flat on the drill press table, one on the other with the holes lined up. Drill all 8 holes to 17/32 in, slowly, with cutting oil.",
+"Deburr both faces of each. Keep chips off the seal bore in RC."
+],
+"check": "A 1/2-13 screw drops through all 8 holes of the two rings together.",
+"parts": "",
+"tools": "",
+"weld": [],
+"flag": "Needed whichever rear bearing rings Sam picks (R38).",
 "safety": "",
 "eta": "",
 "hold": false,
@@ -1446,7 +1471,7 @@
 "The shops also quote two optional rings: SH-132 (one 3.500 in thick rear ring instead of the 7 RS rings, with the 8 bolt holes already tapped) and SH-133 (one 1.500 in front ring instead of the 3 FS rings).",
 "Until Sam picks, do NOT bevel, clamp or weld the 7 rear rings.",
 "Laser-cut rings picked: R27, B27, B28 and B29 go ahead as written.",
-"One-piece rear ring picked: R27 (except the seal part holes), B27, B28 and the drilling in B29 are not needed."
+"One-piece rear ring picked: R27, B27, B28 and the drilling in B29 are not needed."
 ],
 "check": "",
 "parts": "",
@@ -4813,7 +4838,8 @@
 "dep": [
 "A12",
 "A18",
-"B30"
+"B30",
+"R40"
 ],
 "steps": [
 "Work through the open sides of the frame and the 13.5 in ring-plate holes. Turn the frame so the rear of the box can be reached.",
@@ -5295,7 +5321,7 @@
 "steps": [
 "Set the front ring in place at Z 0 to 2. Sealant bead around the ring OD: the skin panels run the full 35.5 in from Z 0 and lap over the ring.",
 "1/4 in washers as spacers (drawn as SH-121 skin spacers) on the tube and strut faces, then the two rolled panels, plain 1 in lap at the seam with EPDM gasket tape on the lap, outer panel over the under panel.",
-"Strap the panels down. Drill \u00d80.201 (#7) through the skin into the tubes and struts at every screw station in the CAD (46 places, 10 of them into the front ring at Z 1.75).",
+"Strap the panels down. Drill \u00d80.201 (#7) through the skin into the tubes and struts at every screw station (46 places, 10 of them into the front ring at Z 1.75). Mark the stations from the real frame, not from older drawings: behind the front ring they sit further back than drawn, 0.035 in at the bulkhead box and 0.070 in behind it.",
 "Take the skin off, open the skin holes to \u00d80.266, tap 1/4-20 by hand into the tube and strut walls and the front ring with tapping oil, deburr.",
 "Refit and screw down with 1/4-20 x 1/2 BHCS over the washers."
 ],
@@ -5322,6 +5348,7 @@
 ],
 "steps": [
 "Runners on the 2 invert tube lines (4 and 5: 157.5 and 202.5 deg), front chamfer forward.",
+"Before drilling, check that every runner hole lands on solid tube or strut: behind the front ring the frame sits 0.035 to 0.070 in further back than the older drawings.",
 "Clamp, drill \u00d80.201 through each runner hole into the tubes, struts and front ring (at Z 1.75, into the rear laser layer). Tap 1/4-20.",
 "1/4-20 x 1 FHCS with blue threadlocker."
 ],

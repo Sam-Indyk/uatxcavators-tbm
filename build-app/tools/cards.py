@@ -48,8 +48,8 @@ CARDS = {
     'SH-122': dict(what="2 in breather at 12 o'clock: lets air from the drive bay into the top of the muck chamber. Holds the duckbill valve; its rear end stays open.",
         work="Plain pipe: no hole and no fitting (flush port dropped Dec 22). Duckbill slips in at assembly.", weldTo=['SH-103', 'SH-112']),
     # thrust box and frame
-    'SH-117': dict(work="No new holes and no nuts inside: the bolts thread into the 2 pin blocks on the rear face.", status=B1),
-    'SH-104': dict(status=B1),
+    'SH-117': dict(joins="Welded: struts SH-111 3/16 all round; bands SH-114 and gussets SH-106 5/16 (about 0.07 in gap); socket ring SH-118 1/4 on its OD; the 2 pin blocks 5/16 on the sides, 1/4 on the inner edge.", work="No new holes and no nuts inside: the bolts thread into the 2 pin blocks on the rear face.", status=B1),
+    'SH-104': dict(status=B1, joins="Welded: struts SH-111 3/16; bands and gussets 5/16 (about 0.07 in gap); frame tubes SH-101 3/16 all round."),
     'SH-114': dict(status=B1, joins="Welded to both plates only, 5/16 in inside and outside. 3.00 in tall, so about 0.07 in of gap at each plate."),
     'SH-106': dict(status=B1, joins="Welded to both plates 5/16 in (about 0.07 in gap at each), and to the band face 3/16 in."), 'SH-105': dict(status=B1, work="Plasma the same Ø3.75 in hose notch at 6 o'clock in both rings (M01, M03). Set on spacers at their stations on F4."),
     'SH-120': dict(status=B1), 'SH-111': dict(status=SPEEDY), 'SH-101': dict(status=SPEEDY),

@@ -11,7 +11,7 @@ PHASES = [
  ("R", "3. Receiving and metal prep", "Count, mark, measure, degrease and grind every part before it goes near the weld table."),
  ("U", "4. Sub-welds (stubs)", "Small welds that must be done before the stubs go through the bulkhead box."),
  ("B", "5. Bulkhead box", "The box that holds the bearings. The bearing seats are laser-cut rings, so nothing is bored."),
- ("G", "6. Centre wedge CH-110", "Hard steel blade on a laminated base. The blade is not cut or ordered yet."),
+ ("G", "6. Centre wedge CH-110", "Hard steel blade on a laminated base. The blade is in the SendCutSend cart, not ordered yet."),
  ("T", "7. Thrust box", "Rear box of the shell with the socket ring the first jacking pipe seats in."),
  ("C", "8. Cutterhead (Daniel's arms and cutter mount)", "Laminated bar, hub ring stack, paddles, gussets, and two bolt-on cutter plates with trapped nuts."),
  ("J", "9. Spindle rod", "140 mm chrome rod: drill and tap both ends on the drill press. No lathe, no welding on it."),
@@ -318,11 +318,11 @@ job("B19","B","H","W1 hold point: try the bearing seats, measure, photograph", h
     check="Bearing goes in by hand, BX-T1 does not rock on the shim ring, all bolt holes line up. This is gate W1.")
 
 # ---------------- G: wedge ----------------
-job("G01","G","X","CH-110 wedge blade: how it gets cut, and the plate for it (BOM-320)",
-    steps=["The blade is the 1/2 in hard-steel point at the centre of the cutterhead (7.5 x 2.09 in). It has not been cut or ordered.","Ways to get it: a laser-cut 1/2 in AR500 blank from SendCutSend (DXF ready in scs-batch2-combined-dec21/pending-card), with the bevels ground by hand (Sam's idea on Dec 21), or AR400 plate cut on the lab plasma table."],
-    flag="Not decided, not bought, so it has no date. Sam said 'neither for now' on Dec 21.")
-job("G02","G","H","Get the wedge blade to shape and grind the bevels", hrs=2.5, ppl=1, dep=["G01"],
-    steps=["If it is plate: plasma-cut the profile from the CH-110 blade DXF (needs S10). If it is a laser-cut blank: skip straight to grinding.","Grind the 45 degree bevels, 0.25 in, on the V edges. This steel is hard: use a hard grinding wheel, not a flap disc, and keep it cool.","Grind the weld edge bright."])
+job("G01","G","X","CH-110 wedge blade: laser-cut blank arrives (BOM-320)",
+    steps=["The blade is the 1/2 in hard-steel point at the centre of the cutterhead (blank 7.5 x 2.285 in).","It is a laser-cut 1/2 in AR500 blank from SendCutSend, and the bevels are ground by hand (G02). Cut file: CH-110 Wedge Blade RevD in scs-batch2-combined-dec21/pending-card. Do not use RevC: it is 0.19 in too short.","When it arrives, measure it: 7.5 in wide, 2.285 in from the flat back edge to the point, 1/2 in thick."],
+    flag="In the SendCutSend cart since Jan 1, not ordered yet, so it has no date. If ordered Jan 1, it arrives Jan 7 at the earliest.")
+job("G02","G","H","Grind the bevels on the wedge blade", hrs=2.5, ppl=1, dep=["G01"],
+    steps=["Grind a 45 degree bevel, 3/16 in, on both faces of the two V edges. This leaves a flat about 1/8 in wide along the edge. This steel is hard: use a hard grinding wheel, not a flap disc, and keep it cool.","Grind the weld edge bright."])
 job("G03","G","H","Prep the wedge base layers and open the countersinks", hrs=1, ppl=1, dep=["R14","S09"],
     steps=["The 1/2 in and 1/4 in CH-110 base layers arrive deburred: file off any burr left, then grind the weld zones bright.","Open the 4 countersinks to Ø1.010 in, 82 deg, so the heads sit flush. Go slowly: only about 0.08 in of wall is left at the outer edge.","Stack the layers and clamp in line with bolts through the countersunk holes."],
     check="A 1/2-13 flat head screw sits flush in all 4 holes.")

@@ -33,7 +33,7 @@
 {
 "k": "G",
 "n": "6. Centre wedge CH-110",
-"d": "Hard steel blade on a laminated base. The blade is not cut or ordered yet."
+"d": "Hard steel blade on a laminated base. The blade is in the SendCutSend cart, not ordered yet."
 },
 {
 "k": "T",
@@ -2599,19 +2599,20 @@
 "id": "G01",
 "ph": "G",
 "lane": "X",
-"t": "CH-110 wedge blade: how it gets cut, and the plate for it (BOM-320)",
+"t": "CH-110 wedge blade: laser-cut blank arrives (BOM-320)",
 "hrs": 1.0,
 "ppl": 1,
 "dep": [],
 "steps": [
-"The blade is the 1/2 in hard-steel point at the centre of the cutterhead (7.5 x 2.09 in). It has not been cut or ordered.",
-"Ways to get it: a laser-cut 1/2 in AR500 blank from SendCutSend (DXF ready in scs-batch2-combined-dec21/pending-card), with the bevels ground by hand (Sam's idea on Dec 21), or AR400 plate cut on the lab plasma table."
+"The blade is the 1/2 in hard-steel point at the centre of the cutterhead (blank 7.5 x 2.285 in).",
+"It is a laser-cut 1/2 in AR500 blank from SendCutSend, and the bevels are ground by hand (G02). Cut file: CH-110 Wedge Blade RevD in scs-batch2-combined-dec21/pending-card. Do not use RevC: it is 0.19 in too short.",
+"When it arrives, measure it: 7.5 in wide, 2.285 in from the flat back edge to the point, 1/2 in thick."
 ],
 "check": "",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Not decided, not bought, so it has no date. Sam said 'neither for now' on Dec 21.",
+"flag": "In the SendCutSend cart since Jan 1, not ordered yet, so it has no date. If ordered Jan 1, it arrives Jan 7 at the earliest.",
 "safety": "",
 "eta": "",
 "hold": false,
@@ -2621,15 +2622,14 @@
 "id": "G02",
 "ph": "G",
 "lane": "H",
-"t": "Get the wedge blade to shape and grind the bevels",
+"t": "Grind the bevels on the wedge blade",
 "hrs": 2.5,
 "ppl": 1,
 "dep": [
 "G01"
 ],
 "steps": [
-"If it is plate: plasma-cut the profile from the CH-110 blade DXF (needs S10). If it is a laser-cut blank: skip straight to grinding.",
-"Grind the 45 degree bevels, 0.25 in, on the V edges. This steel is hard: use a hard grinding wheel, not a flap disc, and keep it cool.",
+"Grind a 45 degree bevel, 3/16 in, on both faces of the two V edges. This leaves a flat about 1/8 in wide along the edge. This steel is hard: use a hard grinding wheel, not a flap disc, and keep it cool.",
 "Grind the weld edge bright."
 ],
 "check": "",

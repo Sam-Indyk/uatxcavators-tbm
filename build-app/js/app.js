@@ -276,7 +276,7 @@ function vPlan() {
 }
 function vDates() {
   const N = settings.hands;
-  let h = `<h3>Projected dates</h3><p class="lanehead">Weekdays only (no Dec 24-25 or Jan 1), 8 hours a day, one welder and <label>free hands on site: <select id="hands">${[1, 2, 3, 4, 5, 6, 8, 10].map(k => `<option${k == N ? ' selected' : ''}>${k}</option>`).join('')}</select></label>. Hours per job are rough estimates. Waiting items use their expected dates; one with no date holds everything after it.</p>`;
+  let h = `<h3>Projected dates</h3><p class="lanehead">Weekdays only, 8 hours a day, one welder and <label>free hands on site: <select id="hands">${[1, 2, 3, 4, 5, 6, 8, 10].map(k => `<option${k == N ? ' selected' : ''}>${k}</option>`).join('')}</select></label>. Hours per job are rough estimates. Waiting items use their expected dates; one with no date holds everything after it.</p>`;
   h += `<div class="scroll"><table class="stack"><thead><tr><th>Phase</th><th>Jobs left</th><th>Welder hours left</th><th>Projected finish</th></tr></thead><tbody>`;
   for (const p of D.phases) { const js = JOBS.filter(j => j.ph === p.k && live(j)); const f = Math.max(0, ...js.map(j => SCH[j.id]?.f ?? 0)); h += `<tr><td>${esc(p.n)}</td><td>${js.length}</td><td>${js.filter(j => j.lane === 'W').reduce((a, j) => a + j.hrs, 0).toFixed(1)}</td><td>${js.length ? (f === Infinity ? 'no date yet' : esc(fmt(SCH._day(f)))) : 'done'}</td></tr>`; }
   return h + `</tbody></table></div>`;

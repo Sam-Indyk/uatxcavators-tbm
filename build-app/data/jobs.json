@@ -870,23 +870,28 @@
 "id": "R06",
 "ph": "R",
 "lane": "H",
-"t": "Measure the 10 in pipe for the box sleeve (BOM-007)",
+"t": "Measure our 10 in pipe before it goes to the shop (BOM-007)",
 "hrs": 0.5,
 "ppl": 1,
 "dep": [
 "R05"
 ],
-"steps": [],
-"check": "",
+"steps": [
+"The shop makes the bulkhead pipe SH-131 out of this piece (Sam, Jan 1), so it has to be thick and round enough first.",
+"Pick the better end and mark it FRONT. Measure the inside there in 4 directions (12-6, 3-9 and the two diagonals) and write down the BIGGEST reading.",
+"Measure the wall at 4 places at that end, and the length at 4 places. Write down the smallest of each. Look for deep pits inside and out.",
+"At the other end, check that the inside is over 9.70 in everywhere, so the thrust disc BX-T1 can pass.",
+"Send Sam the numbers before the pipe leaves the lab."
+],
+"check": "Biggest inside reading 9.79 in or less, wall at least 0.48 in, length at least 4.78 in.",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "",
+"flag": "9.79 to 9.84 in inside: ask Sam first. Over 9.84 in: this pipe can't be used, because the bearing bore (9.855 in) would not clean up all round.",
 "safety": "",
 "eta": "",
-"hold": false,
-"opt": false,
-"cancel": "Replaced Jan 1, 2027: an outside shop makes the whole pipe to size (SH-131, job R37). The 10 in pipe we have is not used for the box."
+"hold": true,
+"opt": false
 },
 {
 "id": "R08",
@@ -1377,7 +1382,7 @@
 "eta": "",
 "hold": false,
 "opt": false,
-"cancel": "Replaced Jan 1, 2027: an outside shop makes the whole pipe to size (SH-131, job R37). Don't cut the 10 in pipe."
+"cancel": "Replaced Jan 1, 2027: an outside shop makes the whole pipe to size (SH-131, job R37). Don't cut the 10 in pipe: the shop needs all of it."
 },
 {
 "id": "R21",
@@ -1406,21 +1411,24 @@
 "id": "R37",
 "ph": "R",
 "lane": "X",
-"t": "Bulkhead pipe SH-131 made by an outside shop and delivered",
+"t": "Bulkhead pipe SH-131 machined by an outside shop from our 10 in pipe",
 "hrs": 1.0,
 "ppl": 1,
-"dep": [],
+"dep": [
+"R06"
+],
 "steps": [
-"One steel pipe that replaces the lab-cut 10 in pipe and the 6 thin BX-A rings. It sits between the two bulkhead plates, holds the front bearing and sets the distance between the plates.",
-"Sizes on the drawing: 10.750 in outside (+0.005/-0.015), 4.720 in long (+/-0.005). The front 1.520 in is bored to 9.855 in (+/-0.002) for the bearing, the rest to 9.750 in. The rear end has a 45 deg bevel.",
-"The shop supplies weldable steel with a mill certificate and writes the measured bore and length on the packing slip.",
+"One steel pipe that replaces the lab-cut sleeve and the 6 thin BX-A rings. It sits between the two bulkhead plates, holds the front bearing and sets the distance between the plates.",
+"We supply the steel: our own 10 in pipe (BOM-007), measured first (R06). It has no mill certificate.",
+"The shop faces it to 4.720 in long (+/-0.005), bores the front 1.520 in to 9.855 in (+/-0.002) for the bearing, and cuts a 45 deg bevel on the rear end. The outside and the rest of the inside stay as they are.",
+"The shop writes the measured bore and length on the packing slip.",
 "Quotes were asked from 3 shops on Jan 1, with replies due Wed Jan 6. Nothing is ordered yet."
 ],
 "check": "",
 "parts": "",
 "tools": "",
 "weld": [],
-"flag": "Jan 21 is an assumed date: ordered Thu Jan 7, then 2 weeks. No shop has given a price or a delivery time yet. Each week more or less moves the box by about a week.",
+"flag": "Jan 21 is an assumed date: pipe at the shop about Thu Jan 7, then 2 weeks. No shop has given a price or a delivery time yet. Each week more or less moves the box by about a week.",
 "safety": "",
 "eta": "2027-01-21",
 "hold": false,
@@ -1462,7 +1470,7 @@
 "S06"
 ],
 "steps": [
-"Compare the packing slip with the drawing: bore 9.853 to 9.857 in, length 4.715 to 4.725 in. Keep the mill certificate.",
+"Compare the packing slip with the drawing: bore 9.853 to 9.857 in, length 4.715 to 4.725 in.",
 "Caliper the length at 4 places and write the biggest and smallest on the pipe.",
 "Slide a clean 23228 outer ring into the front bore. It should drop in by hand with a little play: the bore is made slightly big because welding shrinks it.",
 "Wipe it clean. Keep grit and spatter off the bore."
@@ -1826,7 +1834,7 @@
 "S25"
 ],
 "steps": [
-"Preheat the joint to 200 F (temp stick) before every pass.",
+"Preheat the joint to 200 F (temp stick) before every pass: this pipe has no mill certificate.",
 "4 tacks at 12, 6, 3, 9 o'clock.",
 "Fill the outside bevel in several passes, in opposite quarters (12-3, 6-9, 3-6, 9-12), then add a 1/4 in fillet on top.",
 "From inside, grind the root until only clean, solid weld shows, then weld a 3/16 in fillet all round inside. Do not make it bigger: the disc BX-T1 has to clear it.",
